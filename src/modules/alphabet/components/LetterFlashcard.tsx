@@ -49,7 +49,7 @@ export function LetterFlashcard({
           initial={{ opacity: 0, scale: 0.96, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
-          className="rounded-[2.25rem] border-4 p-5 sm:p-8"
+          className="rounded-[2rem] border-4 p-4 sm:rounded-[2.25rem] sm:p-8"
           style={{
             backgroundColor: '#ffffff',
             borderColor: letter.color,
@@ -92,10 +92,10 @@ export function LetterFlashcard({
                 fontFamily: script.fontFamily,
               }}
             >
-              <div className="flex items-baseline justify-center gap-3 leading-none">
+              <div className="flex items-baseline justify-center gap-2 sm:gap-3 leading-none">
                 <span
                   data-testid="flashcard-primary"
-                  className="font-display text-8xl font-extrabold sm:text-9xl"
+                  className="font-display text-7xl font-extrabold sm:text-9xl"
                   style={{ color: letter.color }}
                 >
                   {letter.displayPrimary}
@@ -103,7 +103,7 @@ export function LetterFlashcard({
                 {script.hasCase && showBothCases && letter.displaySecondary && (
                   <span
                     data-testid="flashcard-secondary"
-                    className="font-display text-6xl font-bold sm:text-7xl"
+                    className="font-display text-5xl font-bold sm:text-7xl"
                     style={{ color: letter.colorDark }}
                   >
                     {letter.displaySecondary}
@@ -145,81 +145,81 @@ export function LetterFlashcard({
           </div>
 
           {/* Dedicated tactile sound buttons */}
-          <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-3">
+          <div className="mt-5 grid grid-cols-3 gap-2 sm:mt-6 sm:gap-3">
             <BigButton
               type="button"
-              size="md"
+              size="sm"
               color={letter.color}
               shadowColor={letter.colorDark}
               onClick={onPlayLetter}
               data-testid="btn-play-letter"
-              className="flex-col gap-1 px-2 py-3 text-sm sm:flex-row sm:text-base"
+              className="min-w-0 flex-col gap-1 !px-2 py-2.5 text-xs sm:min-h-14 sm:flex-row sm:gap-2 sm:!px-4 sm:py-3 sm:text-base"
             >
-              <Volume2 className="h-5 w-5" aria-hidden="true" />
-              <span>{t('alphabet.listenLetter')}</span>
+              <Volume2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="truncate max-w-full">{t('alphabet.listenLetter')}</span>
             </BigButton>
             <BigButton
               type="button"
-              size="md"
+              size="sm"
               color="var(--ll-secondary)"
               shadowColor="var(--ll-secondary-dark)"
               onClick={onPlayWord}
               data-testid="btn-play-word"
-              className="flex-col gap-1 px-2 py-3 text-sm sm:flex-row sm:text-base"
+              className="min-w-0 flex-col gap-1 !px-2 py-2.5 text-xs sm:min-h-14 sm:flex-row sm:gap-2 sm:!px-4 sm:py-3 sm:text-base"
             >
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              <span>{t('alphabet.listenWord')}</span>
+              <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="truncate max-w-full">{t('alphabet.listenWord')}</span>
             </BigButton>
             <BigButton
               type="button"
-              size="md"
+              size="sm"
               color="var(--ll-grape)"
               shadowColor="var(--ll-grape-dark)"
               onClick={onPlayPhonic}
               data-testid="btn-play-phonic"
-              className="flex-col gap-1 px-2 py-3 text-sm sm:flex-row sm:text-base"
+              className="min-w-0 flex-col gap-1 !px-2 py-2.5 text-xs sm:min-h-14 sm:flex-row sm:gap-2 sm:!px-4 sm:py-3 sm:text-base"
             >
-              <Ear className="h-5 w-5" aria-hidden="true" />
-              <span>{t('alphabet.listenPhonic')}</span>
+              <Ear className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="truncate max-w-full">{t('alphabet.listenPhonic')}</span>
             </BigButton>
           </div>
         </motion.div>
       </div>
 
       {/* Previous / Next navigation */}
-      <div className="flex w-full max-w-2xl items-center justify-between gap-4">
+      <div className="flex w-full max-w-2xl items-center justify-between gap-2.5 sm:gap-4">
         <BigButton
           type="button"
-          size="lg"
+          size="md"
           color="var(--ll-surface)"
           shadowColor="var(--ll-border)"
           textColor="var(--ll-ink)"
           onClick={onPrev}
           data-testid="btn-prev-letter"
-          className="flex-1 border-2 border-[var(--ll-border)]"
+          className="min-w-0 flex-1 border-2 border-[var(--ll-border)] !px-3 text-base sm:min-h-16 sm:!px-7 sm:text-xl"
         >
           {isRtl ? (
-            <ChevronRight className="h-7 w-7" aria-hidden="true" />
+            <ChevronRight className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" aria-hidden="true" />
           ) : (
-            <ChevronLeft className="h-7 w-7" aria-hidden="true" />
+            <ChevronLeft className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" aria-hidden="true" />
           )}
-          <span>{t('alphabet.previous')}</span>
+          <span className="truncate">{t('alphabet.previous')}</span>
         </BigButton>
 
         <BigButton
           type="button"
-          size="lg"
+          size="md"
           color="var(--ll-primary)"
           shadowColor="var(--ll-primary-dark)"
           onClick={onNext}
           data-testid="btn-next-letter"
-          className="flex-1"
+          className="min-w-0 flex-1 !px-3 text-base sm:min-h-16 sm:!px-7 sm:text-xl"
         >
-          <span>{t('alphabet.next')}</span>
+          <span className="truncate">{t('alphabet.next')}</span>
           {isRtl ? (
-            <ChevronLeft className="h-7 w-7" aria-hidden="true" />
+            <ChevronLeft className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" aria-hidden="true" />
           ) : (
-            <ChevronRight className="h-7 w-7" aria-hidden="true" />
+            <ChevronRight className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" aria-hidden="true" />
           )}
         </BigButton>
       </div>

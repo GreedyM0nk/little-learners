@@ -32,16 +32,16 @@ export function CalculatorDisplay({
 
   return (
     <div
-      className="relative overflow-hidden rounded-[2rem] border-4 border-[var(--ll-secondary)] bg-white p-4 sm:p-6"
+      className="relative overflow-hidden rounded-[1.75rem] border-4 border-[var(--ll-secondary)] bg-white p-3.5 sm:rounded-[2rem] sm:p-4"
       style={{
-        boxShadow: '0 10px 0 var(--ll-secondary-dark), 0 18px 30px -14px rgba(42, 45, 67, 0.2)',
+        boxShadow: '0 8px 0 var(--ll-secondary-dark), 0 14px 26px -14px rgba(42, 45, 67, 0.2)',
       }}
     >
       <CelebrateBurst triggerKey={celebrateKey} />
 
-      <div className="flex min-h-20 items-center justify-between gap-3 sm:min-h-24">
+      <div className="flex min-h-14 items-center justify-between gap-3 sm:min-h-16">
         <div
-          className="flex-1 overflow-x-auto font-display text-4xl font-extrabold tracking-tight text-[var(--ll-ink)] sm:text-6xl"
+          className="flex-1 overflow-x-auto font-display text-3xl font-extrabold tracking-tight text-[var(--ll-ink)] sm:text-5xl"
           data-testid="calculator-display"
           aria-live="polite"
         >

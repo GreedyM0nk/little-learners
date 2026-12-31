@@ -35,22 +35,22 @@ export function CalculatorKeypad({
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col gap-3 sm:gap-4" dir="ltr">
+    <div className="flex flex-col gap-2.5 sm:gap-3" dir="ltr">
       {/* Numbers 1–9 */}
-      <div className="grid grid-cols-3 gap-3 sm:gap-4">
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => {
           const palette = NUMBER_PALETTE[num];
           return (
             <BigButton
               key={num}
               type="button"
-              size="xl"
+              size="md"
               color={palette.bg}
               shadowColor={palette.dark}
               onClick={() => onNumber(num)}
               data-testid={`calc-num-${num}`}
               aria-label={String(num)}
-              className="min-h-18 text-4xl sm:min-h-22 sm:text-5xl"
+              className="min-h-14 !py-2 text-3xl sm:min-h-15 sm:text-4xl"
             >
               {num}
             </BigButton>
@@ -60,81 +60,81 @@ export function CalculatorKeypad({
         {/* Bottom number row: 0 and 10 spanning neatly */}
         <BigButton
           type="button"
-          size="xl"
+          size="md"
           color={NUMBER_PALETTE[0].bg}
           shadowColor={NUMBER_PALETTE[0].dark}
           onClick={() => onNumber(0)}
           data-testid="calc-num-0"
           aria-label="0"
-          className="min-h-18 text-4xl sm:min-h-22 sm:text-5xl"
+          className="min-h-14 !py-2 text-3xl sm:min-h-15 sm:text-4xl"
         >
           0
         </BigButton>
         <BigButton
           type="button"
-          size="xl"
+          size="md"
           color={NUMBER_PALETTE[10].bg}
           shadowColor={NUMBER_PALETTE[10].dark}
           onClick={() => onNumber(10)}
           data-testid="calc-num-10"
           aria-label="10"
-          className="min-h-18 text-4xl sm:min-h-22 sm:text-5xl"
+          className="min-h-14 !py-2 text-3xl sm:min-h-15 sm:text-4xl"
         >
           10
         </BigButton>
         <BigButton
           type="button"
-          size="xl"
+          size="md"
           color="#EF4444"
           shadowColor="#B91C1C"
           onClick={onClear}
           data-testid="calc-clear"
           aria-label={t('calculator.clear')}
-          className="min-h-18 sm:min-h-22"
+          className="min-h-14 !py-2 sm:min-h-15"
         >
-          <RotateCcw className="h-8 w-8" aria-hidden="true" />
+          <RotateCcw className="h-7 w-7" aria-hidden="true" />
         </BigButton>
       </div>
 
       {/* Big colorful operator & equals bar */}
-      <div className="grid grid-cols-3 gap-3 sm:gap-4">
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
         <BigButton
           type="button"
-          size="xl"
+          size="md"
           color="#2EC4B6"
           shadowColor="#158F83"
           onClick={() => onOperator('+')}
           data-testid="calc-add"
           aria-label={t('calculator.plus')}
           aria-pressed={activeOperator === '+'}
-          className={`min-h-18 sm:min-h-22 ${activeOperator === '+' ? 'ring-4 ring-white' : ''}`}
+          className={`min-h-14 !py-2 sm:min-h-15 ${activeOperator === '+' ? 'ring-4 ring-white' : ''}`}
         >
-          <Plus className="h-10 w-10 stroke-[3]" aria-hidden="true" />
+          <Plus className="h-8 w-8 stroke-[3]" aria-hidden="true" />
         </BigButton>
         <BigButton
           type="button"
-          size="xl"
+          size="md"
           color="#8B7CFF"
           shadowColor="#5D4ED1"
           onClick={() => onOperator('-')}
           data-testid="calc-sub"
           aria-label={t('calculator.minus')}
           aria-pressed={activeOperator === '-'}
-          className={`min-h-18 sm:min-h-22 ${activeOperator === '-' ? 'ring-4 ring-white' : ''}`}
+          className={`min-h-14 !py-2 sm:min-h-15 ${activeOperator === '-' ? 'ring-4 ring-white' : ''}`}
         >
-          <Minus className="h-10 w-10 stroke-[3]" aria-hidden="true" />
+          <Minus className="h-8 w-8 stroke-[3]" aria-hidden="true" />
         </BigButton>
         <BigButton
           type="button"
-          size="xl"
+          size="md"
           color="#22C55E"
           shadowColor="#15803D"
           onClick={onEquals}
           data-testid="calc-equals"
           aria-label={t('calculator.equals')}
-          className="min-h-18 sm:min-h-22"
+          className="min-h-14 !py-2 sm:min-h-15"
         >
-          <Equal className="h-10 w-10 stroke-[3]" aria-hidden="true" />
+          <Equal className="h-8 w-8 stroke-[3]" aria-hidden="true" />
         </BigButton>
       </div>
     </div>

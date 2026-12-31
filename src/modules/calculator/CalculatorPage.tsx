@@ -136,9 +136,9 @@ export function CalculatorPage() {
   }, [speakNumber, state.result]);
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-4 sm:gap-5">
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-3 sm:gap-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="font-display text-3xl font-extrabold text-[var(--ll-ink)] sm:text-4xl">
+        <h1 className="font-display text-2xl font-extrabold text-[var(--ll-ink)] sm:text-3xl">
           {t('calculator.title')}
         </h1>
         <span className="rounded-full bg-[var(--ll-surface-soft)] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wide text-[var(--ll-primary-dark)]">
