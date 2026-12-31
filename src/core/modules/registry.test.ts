@@ -8,25 +8,25 @@ describe('ModuleRegistry', () => {
     moduleRegistry.clear();
   });
 
-  it('registers all 5 built-in Phase 3 modules in order', () => {
+  it('registers all 6 built-in modules in order', () => {
     registerBuiltInModules();
     const ids = moduleRegistry.getAll().map((m) => m.id);
-    expect(ids).toEqual(['alphabet', 'numbers', 'calculator', 'colors', 'shapes']);
+    expect(ids).toEqual(['alphabet', 'numbers', 'calculator', 'colors', 'shapes', 'animals']);
   });
 
   it('allows dynamically registering a new module without modifying core code', () => {
     registerBuiltInModules();
     moduleRegistry.register({
-      id: 'animals',
-      route: '/animals',
-      order: 6,
-      titleKey: 'modules.animals.title',
-      shortTitleKey: 'modules.animals.short',
-      descriptionKey: 'modules.animals.desc',
+      id: 'stories',
+      route: '/stories',
+      order: 7,
+      titleKey: 'modules.stories.title',
+      shortTitleKey: 'modules.stories.short',
+      descriptionKey: 'modules.stories.desc',
       icon: BookOpen,
-      accentColor: '#10B981',
-      accentDark: '#047857',
-      accentTint: '#ECFDF5',
+      accentColor: '#6366F1',
+      accentDark: '#4338CA',
+      accentTint: '#EEF2FF',
       component: () => null,
     });
 
@@ -37,6 +37,7 @@ describe('ModuleRegistry', () => {
       'colors',
       'shapes',
       'animals',
+      'stories',
     ]);
   });
 
@@ -51,7 +52,8 @@ describe('ModuleRegistry', () => {
       'calculator',
       'colors',
       'shapes',
+      'animals',
     ]);
-    expect(moduleRegistry.getAll({ includeDisabled: true })).toHaveLength(5);
+    expect(moduleRegistry.getAll({ includeDisabled: true })).toHaveLength(6);
   });
 });

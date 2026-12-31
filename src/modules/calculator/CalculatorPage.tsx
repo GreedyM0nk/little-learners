@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Calculator, Shapes } from 'lucide-react';
 import { useApp } from '@/app/AppContext';
@@ -31,12 +31,6 @@ export function CalculatorPage() {
   const [feedback, setFeedback] = useState<string | null>(null);
 
   const effectiveMode: CalculatorMode = preferences.visualCountingMode ? mode : 'learning';
-
-  useEffect(() => {
-    if (!preferences.visualCountingMode && mode === 'visual') {
-      setMode('learning');
-    }
-  }, [mode, preferences.visualCountingMode]);
 
   const rules = useMemo(
     () =>

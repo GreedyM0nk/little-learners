@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Playful orange tiger">
+  <rect width="200" height="200" rx="36" fill="#FFF2E6"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <circle cx="58" cy="64" r="19" fill="#F97316"/><circle cx="58" cy="64" r="10" fill="#FED7AA"/>
+      <circle cx="142" cy="64" r="19" fill="#F97316"/><circle cx="142" cy="64" r="10" fill="#FED7AA"/>
+      <ellipse cx="100" cy="112" rx="54" ry="48" fill="#FB923C"/>
+      <path d="M88 68 V84 M100 64 V86 M112 68 V84" stroke="#2A2D43" stroke-width="5" stroke-linecap="round"/>
+      <path d="M52 108 H68 M54 122 H70 M132 108 H148 M130 122 H146" stroke="#2A2D43" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="100" cy="126" rx="22" ry="18" fill="#FFF7ED"/>
+      
+  <circle cx="80" cy="102" r="5.5" fill="#2A2D43"/>
+  <circle cx="120" cy="102" r="5.5" fill="#2A2D43"/>
+  <circle cx="78.2" cy="100.2" r="1.9249999999999998" fill="#fff"/>
+  <circle cx="118.2" cy="100.2" r="1.9249999999999998" fill="#fff"/>
+      <polygon points="100,116 92,124 108,124" fill="#EA580C"/>
+      <path d="M88 132 Q100 140 112 132" stroke="#2A2D43" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

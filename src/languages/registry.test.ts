@@ -45,6 +45,17 @@ describe('LanguageRegistry & Multi-Script Support', () => {
     expect(en.numbers.items).toHaveLength(21);
     expect(en.numbers.items[0].value).toBe(0);
     expect(en.numbers.items[20].value).toBe(20);
+
+    expect(en.animals.categories).toHaveLength(3);
+    expect(en.animals.items).toHaveLength(12);
+    expect(new Set(en.animals.items.map((a) => a.id)).size).toBe(12);
+    for (const animal of en.animals.items) {
+      expect(animal.imagePath).toMatch(/^\/assets\/animals\/[a-z]+\.svg$/);
+      expect(animal.audio.speechText).toBeTruthy();
+      expect(animal.secondaryAudio?.speechText).toBeTruthy();
+      expect(animal.description?.length).toBeGreaterThan(5);
+    }
+
     expect(en.calculator.countingSymbols.map((s) => s.id)).toContain('apple');
     expect(en.calculator.countingSymbols.map((s) => s.id)).toContain('ball');
     expect(en.calculator.countingSymbols.map((s) => s.id)).toContain('duck');

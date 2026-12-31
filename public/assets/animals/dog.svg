@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Friendly brown puppy dog">
+  <rect width="200" height="200" rx="36" fill="#FFF1E0"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <ellipse cx="48" cy="108" rx="22" ry="42" transform="rotate(14 48 108)" fill="#8D5A36"/>
+      <ellipse cx="152" cy="108" rx="22" ry="42" transform="rotate(-14 152 108)" fill="#8D5A36"/>
+      <circle cx="100" cy="104" r="52" fill="#C68B59"/>
+      <ellipse cx="100" cy="124" rx="26" ry="20" fill="#F3DEC4"/>
+      
+  <circle cx="80" cy="94" r="5.5" fill="#2A2D43"/>
+  <circle cx="120" cy="94" r="5.5" fill="#2A2D43"/>
+  <circle cx="78.2" cy="92.2" r="1.9249999999999998" fill="#fff"/>
+  <circle cx="118.2" cy="92.2" r="1.9249999999999998" fill="#fff"/>
+      <ellipse cx="100" cy="116" rx="10" ry="7" fill="#2A2D43"/>
+      <path d="M100 123 V130 M88 130 Q100 140 112 130" stroke="#2A2D43" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <path d="M96 135 Q100 148 106 135" fill="#FF758F"/>
+</svg>

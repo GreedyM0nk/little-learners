@@ -2,15 +2,16 @@
 
 A playful, modular, offline-ready, ad-free preschool learning platform for children aged 2–5.
 
-## What’s Included (Phase 3)
+## What’s Included (Phase 4)
 
-Five independently registered learning modules:
+Six independently registered learning modules:
 
 1. **ABC Learning (`/alphabet`)**: Explore grid (`A–Z`), interactive flashcards with separate **Letter / Word / Sound (Phonic) / Hear All** replay buttons, optional auto-pronunciation and auto-progression, and the Letter Recognition Game.
 2. **Numbers (`/numbers`)**: Numbers `0–20` with **Explore** (spoken numbers + shared counting objects), **Count** (count the objects), **Find** (number recognition by ear), and **Next** (simple sequence prediction).
 3. **Calculator (`/calculator`)**: Talking keypad (`0–10`, `+`, `−`, `=`, Backspace, Clear), toddler-safe non-negative mode, explorer mode (`0–20`), and **Count & See** visual equation mode (`2 + 3 = 5` apples/balls/stars/hearts/flowers/ducks).
 4. **Colors (`/colors`)**: 10 colors (`Red`, `Blue`, `Green`, `Yellow`, `Orange`, `Purple`, `Pink`, `Black`, `White`, `Brown`) with **Explore**, **Quiz**, and **Color Matching** modes. Every swatch includes a non-color pattern mark and text label so color is never the sole differentiator.
 5. **Shapes (`/shapes`)**: 8 scalable SVG shapes (`Circle`, `Square`, `Triangle`, `Rectangle`, `Oval`, `Star`, `Heart`, `Diamond`) with **Explore** (real-world associations + side hints), **Quiz**, and **Shape Matching** modes.
+6. **Animals (`/animals`)**: 12 domestic, wild, and bird friends (`dog`, `cat`, `cow`, `goat`, `horse`, `lion`, `elephant`, `tiger`, `monkey`, `duck`, `parrot`, `owl`) powered by the **reusable generic vocabulary learning engine** (`VocabularyModuleView`) with **Explore**, **Listen & Identify**, **Match Name**, **Match Sound**, and **Quiz** activities.
 
 Plus core platform capabilities:
 
@@ -62,12 +63,15 @@ src/
 ```bash
 npm install
 npm run dev              # Development server
-npm run verify:assets    # Verify bundled SVGs, SFX, and manifest
+npm run verify:assets    # Verify bundled SVGs, SFX, and manifest (45 assets)
+npm run lint             # ESLint static checks (src + e2e)
 npm run typecheck        # Strict TypeScript check
 npm test                 # Vitest unit & integration tests
 npm run build            # Verify assets + typecheck + production PWA build
 PW_CHANNEL=chrome npm run test:e2e  # Playwright E2E + responsive matrix (320px–1440px)
 ```
+
+See [docs/SECURITY.md](docs/SECURITY.md) for the dependency audit baseline and unresolved major-version advisories.
 
 ---
 

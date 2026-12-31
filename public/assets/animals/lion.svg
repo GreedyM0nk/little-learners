@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Friendly smiling lion">
+  <rect width="200" height="200" rx="36" fill="#FFF6E5"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <circle cx="100" cy="108" r="68" fill="#D97706"/>
+      <circle cx="100" cy="108" r="56" fill="#F59E0B"/>
+      <circle cx="64" cy="64" r="18" fill="#FBBF24"/><circle cx="136" cy="64" r="18" fill="#FBBF24"/>
+      <circle cx="100" cy="112" r="42" fill="#FCD34D"/>
+      
+  <circle cx="84" cy="102" r="5.5" fill="#2A2D43"/>
+  <circle cx="116" cy="102" r="5.5" fill="#2A2D43"/>
+  <circle cx="82.2" cy="100.2" r="1.9249999999999998" fill="#fff"/>
+  <circle cx="114.2" cy="100.2" r="1.9249999999999998" fill="#fff"/>
+      <polygon points="100,114 91,123 109,123" fill="#78350F"/>
+      <path d="M100 123 V132 M88 132 Q100 142 112 132" stroke="#78350F" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+      <circle cx="72" cy="118" r="7" fill="#FB7185" opacity="0.45"/><circle cx="128" cy="118" r="7" fill="#FB7185" opacity="0.45"/>
+</svg>

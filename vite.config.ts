@@ -21,6 +21,7 @@ export default defineConfig({
         'icons/*.svg',
         'assets/manifest.json',
         'assets/alphabet/**/*.svg',
+        'assets/animals/**/*.svg',
         'assets/audio/sfx/*.wav',
       ],
       manifest: {

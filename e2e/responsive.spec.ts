@@ -15,7 +15,7 @@ test.describe('Responsive layout matrix', () => {
     test(`no horizontal overflow at ${vp.name} (${vp.width}x${vp.height})`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
 
-      for (const route of ['/', '/alphabet', '/numbers', '/calculator', '/colors', '/shapes', '/settings']) {
+      for (const route of ['/', '/alphabet', '/numbers', '/calculator', '/colors', '/shapes', '/animals', '/settings']) {
         await page.goto(route);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth > window.innerWidth + 1

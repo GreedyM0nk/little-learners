@@ -113,18 +113,18 @@ export function AppShell({ children }: { children: ReactNode }) {
         aria-label={t('app.activitiesNavLabel')}
         className="safe-bottom fixed bottom-0 left-0 right-0 z-30 border-t-2 border-[var(--ll-border)] bg-[color-mix(in_srgb,var(--ll-surface)_95%,transparent)] backdrop-blur-md sm:static sm:border-t-0 sm:bg-transparent sm:backdrop-blur-none sm:pb-5"
       >
-        <div className="mx-auto flex max-w-2xl items-center justify-around gap-1 px-1.5 py-2 sm:gap-2 sm:rounded-full sm:border-2 sm:border-[var(--ll-border)] sm:bg-[var(--ll-surface)] sm:px-3 sm:shadow-sm">
+        <div className="mx-auto flex max-w-3xl items-center justify-around gap-0.5 px-1 py-2 sm:gap-2 sm:rounded-full sm:border-2 sm:border-[var(--ll-border)] sm:bg-[var(--ll-surface)] sm:px-3 sm:shadow-sm">
           <Link
             to="/"
             onClick={() => audioService.playSfx('tap')}
-            className="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[10px] font-extrabold transition-colors sm:px-3 sm:text-xs"
+            className="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 py-1.5 text-[9px] font-extrabold transition-colors sm:px-2.5 sm:text-xs"
             style={{
               backgroundColor: isHome ? 'var(--ll-surface-soft)' : 'transparent',
               color: isHome ? 'var(--ll-primary-dark)' : 'var(--ll-ink-muted)',
             }}
             aria-current={isHome ? 'page' : undefined}
           >
-            <Home className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <Home className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
             <span className="truncate max-w-full">{t('app.home')}</span>
           </Link>
 
@@ -136,14 +136,14 @@ export function AppShell({ children }: { children: ReactNode }) {
                 key={mod.id}
                 to={mod.route}
                 onClick={() => audioService.playSfx('tap')}
-                className="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[10px] font-extrabold transition-colors sm:px-3 sm:text-xs"
+                className="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 py-1.5 text-[9px] font-extrabold transition-colors sm:px-2.5 sm:text-xs"
                 style={{
                   backgroundColor: active ? mod.accentTint : 'transparent',
                   color: active ? mod.accentDark : 'var(--ll-ink-muted)',
                 }}
                 aria-current={active ? 'page' : undefined}
               >
-                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <Icon className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
                 <span className="truncate max-w-full">{t(mod.shortTitleKey)}</span>
               </Link>
             );

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Gentle spotted cow">
+  <rect width="200" height="200" rx="36" fill="#EEF7FF"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <ellipse cx="44" cy="82" rx="22" ry="11" transform="rotate(-18 44 82)" fill="#E2E8F0"/>
+      <ellipse cx="156" cy="82" rx="22" ry="11" transform="rotate(18 156 82)" fill="#E2E8F0"/>
+      <path d="M68 58 Q62 34 78 46" stroke="#F59E0B" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <path d="M132 58 Q138 34 122 46" stroke="#F59E0B" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <ellipse cx="100" cy="106" rx="50" ry="52" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+      <circle cx="72" cy="82" r="16" fill="#334155"/><circle cx="132" cy="96" r="12" fill="#334155"/>
+      
+  <circle cx="82" cy="100" r="5.5" fill="#2A2D43"/>
+  <circle cx="118" cy="100" r="5.5" fill="#2A2D43"/>
+  <circle cx="80.2" cy="98.2" r="1.9249999999999998" fill="#fff"/>
+  <circle cx="116.2" cy="98.2" r="1.9249999999999998" fill="#fff"/>
+      <ellipse cx="100" cy="136" rx="34" ry="22" fill="#FBCFE8"/>
+      <circle cx="88" cy="134" r="4.5" fill="#9D174D"/><circle cx="112" cy="134" r="4.5" fill="#9D174D"/>
+      <path d="M88 146 Q100 152 112 146" stroke="#9D174D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+</svg>
