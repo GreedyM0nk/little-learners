@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-31T11:21:39.702Z",
+  "assets": [
+    {
+      "id": "alphabet-en-a",
+      "kind": "image",
+      "path": "/assets/alphabet/en/a.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Smiling red apple"
+    },
+    {
+      "id": "alphabet-en-b",
+      "kind": "image",
+      "path": "/assets/alphabet/en/b.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Friendly brown bear"
+    },
+    {
+      "id": "alphabet-en-c",
+      "kind": "image",
+      "path": "/assets/alphabet/en/c.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Cheerful orange cat"
+    },
+    {
+      "id": "alphabet-en-d",
+      "kind": "image",
+      "path": "/assets/alphabet/en/d.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Yellow rubber duck"
+    },
+    {
+      "id": "alphabet-en-e",
+      "kind": "image",
+      "path": "/assets/alphabet/en/e.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Gentle elephant"
+    },
+    {
+      "id": "alphabet-en-f",
+      "kind": "image",
+      "path": "/assets/alphabet/en/f.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Colorful swimming fish"
+    },
+    {
+      "id": "alphabet-en-g",
+      "kind": "image",
+      "path": "/assets/alphabet/en/g.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Bunch of purple grapes"
+    },
+    {
+      "id": "alphabet-en-h",
+      "kind": "image",
+      "path": "/assets/alphabet/en/h.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Cozy little house"
+    },
+    {
+      "id": "alphabet-en-i",
+      "kind": "image",
+      "path": "/assets/alphabet/en/i.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Pink ice cream cone"
+    },
+    {
+      "id": "alphabet-en-j",
+      "kind": "image",
+      "path": "/assets/alphabet/en/j.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Happy jellyfish"
+    },
+    {
+      "id": "alphabet-en-k",
+      "kind": "image",
+      "path": "/assets/alphabet/en/k.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Colorful flying kite"
+    },
+    {
+      "id": "alphabet-en-l",
+      "kind": "image",
+      "path": "/assets/alphabet/en/l.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Friendly smiling lion"
+    },
+    {
+      "id": "alphabet-en-m",
+      "kind": "image",
+      "path": "/assets/alphabet/en/m.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Crescent moon and stars"
+    },
+    {
+      "id": "alphabet-en-n",
+      "kind": "image",
+      "path": "/assets/alphabet/en/n.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Cozy bird nest with blue eggs"
+    },
+    {
+      "id": "alphabet-en-o",
+      "kind": "image",
+      "path": "/assets/alphabet/en/o.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Round juicy orange"
+    },
+    {
+      "id": "alphabet-en-p",
+      "kind": "image",
+      "path": "/assets/alphabet/en/p.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Cute penguin"
+    },
+    {
+      "id": "alphabet-en-q",
+      "kind": "image",
+      "path": "/assets/alphabet/en/q.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Golden queen crown"
+    },
+    {
+      "id": "alphabet-en-r",
+      "kind": "image",
+      "path": "/assets/alphabet/en/r.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Bright rainbow with clouds"
+    },
+    {
+      "id": "alphabet-en-s",
+      "kind": "image",
+      "path": "/assets/alphabet/en/s.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Shining yellow sun"
+    },
+    {
+      "id": "alphabet-en-t",
+      "kind": "image",
+      "path": "/assets/alphabet/en/t.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Gentle green turtle"
+    },
+    {
+      "id": "alphabet-en-u",
+      "kind": "image",
+      "path": "/assets/alphabet/en/u.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Colorful striped umbrella"
+    },
+    {
+      "id": "alphabet-en-v",
+      "kind": "image",
+      "path": "/assets/alphabet/en/v.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Wooden violin"
+    },
+    {
+      "id": "alphabet-en-w",
+      "kind": "image",
+      "path": "/assets/alphabet/en/w.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Smiling blue whale"
+    },
+    {
+      "id": "alphabet-en-x",
+      "kind": "image",
+      "path": "/assets/alphabet/en/x.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Rainbow xylophone"
+    },
+    {
+      "id": "alphabet-en-y",
+      "kind": "image",
+      "path": "/assets/alphabet/en/y.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Playful yo-yo"
+    },
+    {
+      "id": "alphabet-en-z",
+      "kind": "image",
+      "path": "/assets/alphabet/en/z.svg",
+      "mimeType": "image/svg+xml",
+      "language": "en",
+      "module": "alphabet",
+      "alt": "Cheerful striped zebra"
+    },
+    {
+      "id": "sfx-tap",
+      "kind": "audio",
+      "path": "/assets/audio/sfx/tap.wav",
+      "mimeType": "audio/wav",
+      "module": "core"
+    },
+    {
+      "id": "sfx-pop",
+      "kind": "audio",
+      "path": "/assets/audio/sfx/pop.wav",
+      "mimeType": "audio/wav",
+      "module": "core"
+    },
+    {
+      "id": "sfx-flip",
+      "kind": "audio",
+      "path": "/assets/audio/sfx/flip.wav",
+      "mimeType": "audio/wav",
+      "module": "core"
+    },
+    {
+      "id": "sfx-bump",
+      "kind": "audio",
+      "path": "/assets/audio/sfx/bump.wav",
+      "mimeType": "audio/wav",
+      "module": "core"
+    },
+    {
+      "id": "sfx-chime",
+      "kind": "audio",
+      "path": "/assets/audio/sfx/chime.wav",
+      "mimeType": "audio/wav",
+      "module": "core"
+    },
+    {
+      "id": "sfx-success",
+      "kind": "audio",
+      "path": "/assets/audio/sfx/success.wav",
+      "mimeType": "audio/wav",
+      "module": "core"
+    }
+  ]
+}

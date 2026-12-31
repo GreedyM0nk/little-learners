@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cheerful striped zebra">
+  <rect width="200" height="200" rx="36" fill="#F1F5F9"/>
+  <circle cx="34" cy="36" r="10" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="40" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="9" fill="#fff" opacity="0.45"/>
+  <polygon points="62,76 58,36 88,60" fill="#fff" stroke="#334155" stroke-width="4"/>
+      <polygon points="138,76 142,36 112,60" fill="#fff" stroke="#334155" stroke-width="4"/>
+      <ellipse cx="100" cy="112" rx="48" ry="52" fill="#fff" stroke="#334155" stroke-width="4"/>
+      <path d="M88 64 L100 84 L112 64 M56 96 L78 102 M144 96 L122 102 M56 122 L76 124 M144 122 L124 124" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="100" cy="138" rx="28" ry="20" fill="#94A3B8"/>
+      
+  <circle cx="82" cy="98" r="5.5" fill="#2A2D43"/>
+  <circle cx="118" cy="98" r="5.5" fill="#2A2D43"/>
+  <circle cx="80.2" cy="96.2" r="1.9249999999999998" fill="#fff"/>
+  <circle cx="116.2" cy="96.2" r="1.9249999999999998" fill="#fff"/>
+      <circle cx="90" cy="136" r="4" fill="#334155"/><circle cx="110" cy="136" r="4" fill="#334155"/>
+</svg>

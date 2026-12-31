@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Colorful striped umbrella">
+  <rect width="200" height="200" rx="36" fill="#E8F9FC"/>
+  <circle cx="34" cy="36" r="10" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="40" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="9" fill="#fff" opacity="0.45"/>
+  <path d="M100 94 V152 A14 14 0 0 1 72 152" stroke="#78350F" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path d="M34 102 A66 62 0 0 1 166 102 Q150 92 134 102 Q117 92 100 102 Q83 92 66 102 Q50 92 34 102Z" fill="#06B6D4"/>
+      <path d="M66 102 Q100 32 134 102 Q117 92 100 102 Q83 92 66 102Z" fill="#FF6B6B"/>
+      <circle cx="100" cy="36" r="6" fill="#FACC15"/>
+</svg>

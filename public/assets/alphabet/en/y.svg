@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Playful yo-yo">
+  <rect width="200" height="200" rx="36" fill="#E8FBF3"/>
+  <circle cx="34" cy="36" r="10" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="40" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="9" fill="#fff" opacity="0.45"/>
+  <path d="M100 32 C100 60 120 62 110 88" stroke="#64748B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <circle cx="100" cy="120" r="46" fill="#10B981"/>
+      <circle cx="100" cy="120" r="30" fill="#FFD166"/>
+      <circle cx="100" cy="120" r="14" fill="#FF6B6B"/>
+      <circle cx="80" cy="96" r="7" fill="#fff" opacity="0.45"/>
+</svg>

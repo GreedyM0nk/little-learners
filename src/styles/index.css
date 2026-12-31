@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Nunito", "Quicksand", ui-rounded, "Segoe UI Rounded", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", system-ui, -apple-system, sans-serif;
+  --font-body: "Nunito", "Quicksand", ui-rounded, "Segoe UI", "Hiragino Maru Gothic ProN", system-ui, -apple-system, sans-serif;
+
+  --color-cream: var(--ll-bg);
+  --color-surface: var(--ll-surface);
+  --color-surface-soft: var(--ll-surface-soft);
+  --color-ink: var(--ll-ink);
+  --color-ink-muted: var(--ll-ink-muted);
+  --color-primary: var(--ll-primary);
+  --color-primary-dark: var(--ll-primary-dark);
+  --color-secondary: var(--ll-secondary);
+  --color-secondary-dark: var(--ll-secondary-dark);
+  --color-accent: var(--ll-accent);
+  --color-accent-dark: var(--ll-accent-dark);
+  --color-mint: var(--ll-mint);
+  --color-mint-dark: var(--ll-mint-dark);
+  --color-coral: var(--ll-coral);
+  --color-coral-dark: var(--ll-coral-dark);
+  --color-grape: var(--ll-grape);
+  --color-grape-dark: var(--ll-grape-dark);
+
+  --radius-card: 1.75rem;
+  --radius-button: 1.25rem;
+  --radius-pill: 9999px;
+}
+
+:root,
+[data-theme="sunny"] {
+  --ll-bg: #fff8eb;
+  --ll-surface: #ffffff;
+  --ll-surface-soft: #fff1d6;
+  --ll-ink: #2a2d43;
+  --ll-ink-muted: #5d627d;
+  --ll-primary: #ff9f1c;
+  --ll-primary-dark: #d97706;
+  --ll-secondary: #2ec4b6;
+  --ll-secondary-dark: #159488;
+  --ll-accent: #ffbf69;
+  --ll-accent-dark: #e09124;
+  --ll-mint: #52d1a0;
+  --ll-mint-dark: #25a574;
+  --ll-coral: #ff6b6b;
+  --ll-coral-dark: #e04545;
+  --ll-grape: #8b7cff;
+  --ll-grape-dark: #6353db;
+  --ll-border: #f3e2c3;
+  --ll-ring: #ff9f1c;
+}
+
+[data-theme="sky"] {
+  --ll-bg: #f0f9ff;
+  --ll-surface: #ffffff;
+  --ll-surface-soft: #dff2ff;
+  --ll-ink: #1e2f4a;
+  --ll-ink-muted: #526885;
+  --ll-primary: #3b82f6;
+  --ll-primary-dark: #1d4ed8;
+  --ll-secondary: #14b8a6;
+  --ll-secondary-dark: #0f766e;
+  --ll-accent: #f59e0b;
+  --ll-accent-dark: #b45309;
+  --ll-mint: #34d399;
+  --ll-mint-dark: #059669;
+  --ll-coral: #fb7185;
+  --ll-coral-dark: #e11d48;
+  --ll-grape: #8b5cf6;
+  --ll-grape-dark: #6d28d9;
+  --ll-border: #cfe6fa;
+  --ll-ring: #3b82f6;
+}
+
+[data-theme="meadow"] {
+  --ll-bg: #f3fbf4;
+  --ll-surface: #ffffff;
+  --ll-surface-soft: #e0f5e3;
+  --ll-ink: #233829;
+  --ll-ink-muted: #4f6b57;
+  --ll-primary: #22c55e;
+  --ll-primary-dark: #15803d;
+  --ll-secondary: #f97316;
+  --ll-secondary-dark: #c2410c;
+  --ll-accent: #eab308;
+  --ll-accent-dark: #a16207;
+  --ll-mint: #14b8a6;
+  --ll-mint-dark: #0f766e;
+  --ll-coral: #f43f5e;
+  --ll-coral-dark: #be123c;
+  --ll-grape: #a855f7;
+  --ll-grape-dark: #7e22ce;
+  --ll-border: #c9ebd0;
+  --ll-ring: #22c55e;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--ll-bg);
+    color: var(--ll-ink);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--ll-bg);
+    background-image:
+      radial-gradient(circle at 12% 14%, color-mix(in srgb, var(--ll-accent) 22%, transparent) 0, transparent 28%),
+      radial-gradient(circle at 88% 82%, color-mix(in srgb, var(--ll-secondary) 18%, transparent) 0, transparent 30%),
+      radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--ll-grape) 12%, transparent) 0, transparent 22%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  :focus-visible {
+    outline: 4px solid var(--ll-ring);
+    outline-offset: 3px;
+  }
+}
+
+.toy-shadow {
+  box-shadow:
+    0 6px 0 var(--ll-border),
+    0 12px 24px -10px rgba(42, 45, 67, 0.12);
+}
+
+.toy-press {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 120ms ease;
+}
+
+.toy-press:active {
+  transform: translateY(4px);
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .toy-press,
+  .toy-press:active {
+    transition: none;
+    transform: none;
+  }
+}

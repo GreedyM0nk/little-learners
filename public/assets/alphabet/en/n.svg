@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cozy bird nest with blue eggs">
+  <rect width="200" height="200" rx="36" fill="#F7F1EB"/>
+  <circle cx="34" cy="36" r="10" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="40" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="9" fill="#fff" opacity="0.45"/>
+  <ellipse cx="78" cy="106" rx="18" ry="24" transform="rotate(-12 78 106)" fill="#7DD3FC"/>
+      <ellipse cx="102" cy="100" rx="18" ry="25" fill="#93C5FD"/>
+      <ellipse cx="124" cy="106" rx="18" ry="24" transform="rotate(14 124 106)" fill="#60A5FA"/>
+      <path d="M36 118 C36 168 164 168 164 118 C144 132 56 132 36 118Z" fill="#A97155"/>
+      <path d="M44 132 Q100 152 156 132 M54 146 Q100 164 146 146" stroke="#7D4E38" stroke-width="6" stroke-linecap="round" fill="none"/>
+</svg>

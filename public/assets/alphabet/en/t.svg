@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Gentle green turtle">
+  <rect width="200" height="200" rx="36" fill="#EAFBEF"/>
+  <circle cx="34" cy="36" r="10" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="40" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="9" fill="#fff" opacity="0.45"/>
+  <ellipse cx="64" cy="148" rx="14" ry="10" fill="#4ADE80"/><ellipse cx="136" cy="148" rx="14" ry="10" fill="#4ADE80"/>
+      <circle cx="152" cy="112" r="22" fill="#4ADE80"/>
+      <circle cx="158" cy="106" r="4" fill="#2A2D43"/>
+      <path d="M40 132 A56 50 0 0 1 146 132 Z" fill="#16A34A"/>
+      <path d="M62 114 L92 92 L122 114 L106 132 H78 Z" fill="#22C55E" stroke="#14532D" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="34" y="128" width="118" height="14" rx="7" fill="#86EFAC"/>
+</svg>

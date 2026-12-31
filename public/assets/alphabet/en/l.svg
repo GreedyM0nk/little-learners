@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Friendly smiling lion">
+  <rect width="200" height="200" rx="36" fill="#FFF4DC"/>
+  <circle cx="34" cy="36" r="10" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="40" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="9" fill="#fff" opacity="0.45"/>
+  <circle cx="150" cy="104" r="22" fill="#D97706"/><circle cx="143.30127018922195" cy="129" r="22" fill="#D97706"/><circle cx="125" cy="147.30127018922192" r="22" fill="#D97706"/><circle cx="100" cy="154" r="22" fill="#D97706"/><circle cx="75.00000000000001" cy="147.30127018922195" r="22" fill="#D97706"/><circle cx="56.69872981077806" cy="129" r="22" fill="#D97706"/><circle cx="50" cy="104" r="22" fill="#D97706"/><circle cx="56.69872981077806" cy="79.00000000000001" r="22" fill="#D97706"/><circle cx="74.99999999999997" cy="60.698729810778076" r="22" fill="#D97706"/><circle cx="99.99999999999999" cy="54" r="22" fill="#D97706"/><circle cx="125" cy="60.69872981077807" r="22" fill="#D97706"/><circle cx="143.30127018922192" cy="78.99999999999997" r="22" fill="#D97706"/>
+      <circle cx="100" cy="104" r="46" fill="#FBBF24"/>
+      <ellipse cx="100" cy="118" rx="22" ry="16" fill="#FEF3C7"/>
+      
+  <circle cx="82" cy="96" r="5.5" fill="#2A2D43"/>
+  <circle cx="118" cy="96" r="5.5" fill="#2A2D43"/>
+  <circle cx="80.2" cy="94.2" r="1.9249999999999998" fill="#fff"/>
+  <circle cx="116.2" cy="94.2" r="1.9249999999999998" fill="#fff"/>
+      <polygon points="100,108 92,116 108,116" fill="#7C2D12"/>
+      <path d="M100 116 V122 M90 124 Q100 132 110 124" stroke="#7C2D12" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

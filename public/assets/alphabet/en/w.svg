@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Smiling blue whale">
+  <rect width="200" height="200" rx="36" fill="#E8F6FF"/>
+  <circle cx="34" cy="36" r="10" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="40" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="9" fill="#fff" opacity="0.45"/>
+  <path d="M98 68 Q94 44 76 42 M104 68 Q112 44 128 42" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M36 116 C36 68 134 62 152 108 L174 88 L174 134 L148 128 C134 162 36 164 36 116Z" fill="#0EA5E9"/>
+      <path d="M44 132 Q88 152 132 132" stroke="#E0F2FE" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <circle cx="70" cy="108" r="6" fill="#2A2D43"/><circle cx="68" cy="106" r="2" fill="#fff"/>
+      <path d="M58 124 Q72 134 86 124" stroke="#2A2D43" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

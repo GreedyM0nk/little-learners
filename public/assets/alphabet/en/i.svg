@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Pink ice cream cone">
+  <rect width="200" height="200" rx="36" fill="#FFF0F6"/>
+  <circle cx="34" cy="36" r="10" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="40" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="9" fill="#fff" opacity="0.45"/>
+  <polygon points="68,108 132,108 100,178" fill="#F4C07A"/>
+      <path d="M80 128 L118 148 M88 150 L108 160 M120 128 L82 148" stroke="#D99B4E" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="100" cy="84" r="38" fill="#FF85B3"/>
+      <circle cx="76" cy="96" r="20" fill="#FF85B3"/><circle cx="124" cy="96" r="20" fill="#FF85B3"/>
+      <circle cx="100" cy="48" r="11" fill="#FF4D6D"/>
+      <path d="M84 68 L90 74 M116 66 L112 73 M102 64 L106 68" stroke="#FFF9B0" stroke-width="5" stroke-linecap="round"/>
+      
+  <circle cx="88" cy="86" r="4.5" fill="#2A2D43"/>
+  <circle cx="112" cy="86" r="4.5" fill="#2A2D43"/>
+  <circle cx="86.2" cy="84.2" r="1.575" fill="#fff"/>
+  <circle cx="110.2" cy="84.2" r="1.575" fill="#fff"/>
+      <path d="M93 96 Q100 102 107 96" stroke="#2A2D43" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

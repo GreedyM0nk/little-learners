@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Shining yellow sun">
+  <rect width="200" height="200" rx="36" fill="#FFF8DB"/>
+  <circle cx="34" cy="36" r="10" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="40" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="9" fill="#fff" opacity="0.45"/>
+  <line x1="158.0" y1="100.0" x2="176.0" y2="100.0" stroke="#FF9F1C" stroke-width="10" stroke-linecap="round"/><line x1="146.9" y1="134.1" x2="161.5" y2="144.7" stroke="#FF9F1C" stroke-width="10" stroke-linecap="round"/><line x1="117.9" y1="155.2" x2="123.5" y2="172.3" stroke="#FF9F1C" stroke-width="10" stroke-linecap="round"/><line x1="82.1" y1="155.2" x2="76.5" y2="172.3" stroke="#FF9F1C" stroke-width="10" stroke-linecap="round"/><line x1="53.1" y1="134.1" x2="38.5" y2="144.7" stroke="#FF9F1C" stroke-width="10" stroke-linecap="round"/><line x1="42.0" y1="100.0" x2="24.0" y2="100.0" stroke="#FF9F1C" stroke-width="10" stroke-linecap="round"/><line x1="53.1" y1="65.9" x2="38.5" y2="55.3" stroke="#FF9F1C" stroke-width="10" stroke-linecap="round"/><line x1="82.1" y1="44.8" x2="76.5" y2="27.7" stroke="#FF9F1C" stroke-width="10" stroke-linecap="round"/><line x1="117.9" y1="44.8" x2="123.5" y2="27.7" stroke="#FF9F1C" stroke-width="10" stroke-linecap="round"/><line x1="146.9" y1="65.9" x2="161.5" y2="55.3" stroke="#FF9F1C" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="46" fill="#FFD166"/>
+      
+  <circle cx="84" cy="94" r="5.5" fill="#2A2D43"/>
+  <circle cx="116" cy="94" r="5.5" fill="#2A2D43"/>
+  <circle cx="82.2" cy="92.2" r="1.9249999999999998" fill="#fff"/>
+  <circle cx="114.2" cy="92.2" r="1.9249999999999998" fill="#fff"/>
+      <circle cx="72" cy="108" r="7" fill="#FF8C42" opacity="0.5"/><circle cx="128" cy="108" r="7" fill="#FF8C42" opacity="0.5"/>
+      <path d="M84 112 Q100 128 116 112" stroke="#2A2D43" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Gentle elephant">
+  <rect width="200" height="200" rx="36" fill="#EBF2F7"/>
+  <circle cx="34" cy="36" r="10" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="40" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="9" fill="#fff" opacity="0.45"/>
+  <ellipse cx="52" cy="108" rx="30" ry="38" fill="#8FAAC2"/><ellipse cx="54" cy="108" rx="18" ry="26" fill="#F8C8DC"/>
+      <ellipse cx="148" cy="108" rx="30" ry="38" fill="#8FAAC2"/><ellipse cx="146" cy="108" rx="18" ry="26" fill="#F8C8DC"/>
+      <circle cx="100" cy="104" r="46" fill="#9EB7CC"/>
+      <path d="M90 118 C90 156 124 166 126 146 C128 138 116 138 114 146 C112 150 106 148 106 120" fill="#9EB7CC" stroke="#7A96AD" stroke-width="3" stroke-linecap="round"/>
+      
+  <circle cx="82" cy="96" r="5.5" fill="#2A2D43"/>
+  <circle cx="118" cy="96" r="5.5" fill="#2A2D43"/>
+  <circle cx="80.2" cy="94.2" r="1.9249999999999998" fill="#fff"/>
+  <circle cx="116.2" cy="94.2" r="1.9249999999999998" fill="#fff"/>
+      <circle cx="72" cy="112" r="7" fill="#F8A5C2" opacity="0.6"/><circle cx="128" cy="112" r="7" fill="#F8A5C2" opacity="0.6"/>
+</svg>

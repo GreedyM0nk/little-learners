@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Happy jellyfish">
+  <rect width="200" height="200" rx="36" fill="#F3EEFF"/>
+  <circle cx="34" cy="36" r="10" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="40" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="9" fill="#fff" opacity="0.45"/>
+  <path d="M52 104 C52 54 148 54 148 104 C148 118 52 118 52 104Z" fill="#9D6BFF"/>
+      <circle cx="76" cy="78" r="9" fill="#C4B5FD" opacity="0.7"/><circle cx="124" cy="82" r="6" fill="#C4B5FD" opacity="0.7"/>
+      <path d="M68 114 Q60 134 70 152 Q76 164 68 172 M90 116 Q82 138 92 156 M112 116 Q120 138 110 156 M132 114 Q142 136 130 158" stroke="#8B5CF6" stroke-width="8" stroke-linecap="round" fill="none"/>
+      
+  <circle cx="84" cy="94" r="5.5" fill="#2A2D43"/>
+  <circle cx="116" cy="94" r="5.5" fill="#2A2D43"/>
+  <circle cx="82.2" cy="92.2" r="1.9249999999999998" fill="#fff"/>
+  <circle cx="114.2" cy="92.2" r="1.9249999999999998" fill="#fff"/>
+      <path d="M92 103 Q100 110 108 103" stroke="#2A2D43" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>
