@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T12:48:32.944Z",
+  "generatedAt": "2026-12-31T13:18:31.601Z",
   "assets": [
     {
       "id": "alphabet-en-a",
@@ -284,6 +284,102 @@
       "path": "/assets/audio/sfx/success.wav",
       "mimeType": "audio/wav",
       "module": "core"
+    },
+    {
+      "id": "animal-dog",
+      "kind": "image",
+      "path": "/assets/animals/dog.svg",
+      "mimeType": "image/svg+xml",
+      "module": "animals",
+      "alt": "Friendly brown puppy dog"
+    },
+    {
+      "id": "animal-cat",
+      "kind": "image",
+      "path": "/assets/animals/cat.svg",
+      "mimeType": "image/svg+xml",
+      "module": "animals",
+      "alt": "Cheerful orange cat"
+    },
+    {
+      "id": "animal-cow",
+      "kind": "image",
+      "path": "/assets/animals/cow.svg",
+      "mimeType": "image/svg+xml",
+      "module": "animals",
+      "alt": "Gentle spotted cow"
+    },
+    {
+      "id": "animal-goat",
+      "kind": "image",
+      "path": "/assets/animals/goat.svg",
+      "mimeType": "image/svg+xml",
+      "module": "animals",
+      "alt": "Cute smiling goat"
+    },
+    {
+      "id": "animal-horse",
+      "kind": "image",
+      "path": "/assets/animals/horse.svg",
+      "mimeType": "image/svg+xml",
+      "module": "animals",
+      "alt": "Happy brown horse"
+    },
+    {
+      "id": "animal-lion",
+      "kind": "image",
+      "path": "/assets/animals/lion.svg",
+      "mimeType": "image/svg+xml",
+      "module": "animals",
+      "alt": "Friendly smiling lion"
+    },
+    {
+      "id": "animal-elephant",
+      "kind": "image",
+      "path": "/assets/animals/elephant.svg",
+      "mimeType": "image/svg+xml",
+      "module": "animals",
+      "alt": "Gentle blue-gray elephant"
+    },
+    {
+      "id": "animal-tiger",
+      "kind": "image",
+      "path": "/assets/animals/tiger.svg",
+      "mimeType": "image/svg+xml",
+      "module": "animals",
+      "alt": "Playful orange tiger"
+    },
+    {
+      "id": "animal-monkey",
+      "kind": "image",
+      "path": "/assets/animals/monkey.svg",
+      "mimeType": "image/svg+xml",
+      "module": "animals",
+      "alt": "Happy brown monkey"
+    },
+    {
+      "id": "animal-duck",
+      "kind": "image",
+      "path": "/assets/animals/duck.svg",
+      "mimeType": "image/svg+xml",
+      "module": "animals",
+      "alt": "Yellow rubber duck"
+    },
+    {
+      "id": "animal-parrot",
+      "kind": "image",
+      "path": "/assets/animals/parrot.svg",
+      "mimeType": "image/svg+xml",
+      "module": "animals",
+      "alt": "Colorful green parrot"
+    },
+    {
+      "id": "animal-owl",
+      "kind": "image",
+      "path": "/assets/animals/owl.svg",
+      "mimeType": "image/svg+xml",
+      "module": "animals",
+      "alt": "Wise cute purple owl"
     }
   ]
 }

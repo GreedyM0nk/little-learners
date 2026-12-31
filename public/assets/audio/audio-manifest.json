@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "note": "Optional recorded speech audio manifest for Phase 3. Verified studio-recorded audio files should be supplied before releasing new language packs (Hindi, Bengali, etc.). Core SFX WAVs live in /assets/audio/sfx/*.wav and are verified in public/assets/manifest.json.",
   "sfxBundled": [
     "/assets/audio/sfx/tap.wav",
@@ -961,6 +961,174 @@
       "language": "en",
       "expectedPath": "/assets/audio/en/encouragement/almost-look.mp3",
       "fallback": "almost-look",
+      "required": false
+    },
+    {
+      "key": "animals.dog.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/animals/name-dog.mp3",
+      "fallback": "dog",
+      "required": false
+    },
+    {
+      "key": "animals.dog.sound",
+      "language": "en",
+      "expectedPath": "/assets/audio/animals/sound-dog.mp3",
+      "fallback": "dog sound",
+      "required": false
+    },
+    {
+      "key": "animals.cat.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/animals/name-cat.mp3",
+      "fallback": "cat",
+      "required": false
+    },
+    {
+      "key": "animals.cat.sound",
+      "language": "en",
+      "expectedPath": "/assets/audio/animals/sound-cat.mp3",
+      "fallback": "cat sound",
+      "required": false
+    },
+    {
+      "key": "animals.cow.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/animals/name-cow.mp3",
+      "fallback": "cow",
+      "required": false
+    },
+    {
+      "key": "animals.cow.sound",
+      "language": "en",
+      "expectedPath": "/assets/audio/animals/sound-cow.mp3",
+      "fallback": "cow sound",
+      "required": false
+    },
+    {
+      "key": "animals.goat.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/animals/name-goat.mp3",
+      "fallback": "goat",
+      "required": false
+    },
+    {
+      "key": "animals.goat.sound",
+      "language": "en",
+      "expectedPath": "/assets/audio/animals/sound-goat.mp3",
+      "fallback": "goat sound",
+      "required": false
+    },
+    {
+      "key": "animals.horse.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/animals/name-horse.mp3",
+      "fallback": "horse",
+      "required": false
+    },
+    {
+      "key": "animals.horse.sound",
+      "language": "en",
+      "expectedPath": "/assets/audio/animals/sound-horse.mp3",
+      "fallback": "horse sound",
+      "required": false
+    },
+    {
+      "key": "animals.lion.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/animals/name-lion.mp3",
+      "fallback": "lion",
+      "required": false
+    },
+    {
+      "key": "animals.lion.sound",
+      "language": "en",
+      "expectedPath": "/assets/audio/animals/sound-lion.mp3",
+      "fallback": "lion sound",
+      "required": false
+    },
+    {
+      "key": "animals.elephant.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/animals/name-elephant.mp3",
+      "fallback": "elephant",
+      "required": false
+    },
+    {
+      "key": "animals.elephant.sound",
+      "language": "en",
+      "expectedPath": "/assets/audio/animals/sound-elephant.mp3",
+      "fallback": "elephant sound",
+      "required": false
+    },
+    {
+      "key": "animals.tiger.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/animals/name-tiger.mp3",
+      "fallback": "tiger",
+      "required": false
+    },
+    {
+      "key": "animals.tiger.sound",
+      "language": "en",
+      "expectedPath": "/assets/audio/animals/sound-tiger.mp3",
+      "fallback": "tiger sound",
+      "required": false
+    },
+    {
+      "key": "animals.monkey.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/animals/name-monkey.mp3",
+      "fallback": "monkey",
+      "required": false
+    },
+    {
+      "key": "animals.monkey.sound",
+      "language": "en",
+      "expectedPath": "/assets/audio/animals/sound-monkey.mp3",
+      "fallback": "monkey sound",
+      "required": false
+    },
+    {
+      "key": "animals.duck.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/animals/name-duck.mp3",
+      "fallback": "duck",
+      "required": false
+    },
+    {
+      "key": "animals.duck.sound",
+      "language": "en",
+      "expectedPath": "/assets/audio/animals/sound-duck.mp3",
+      "fallback": "duck sound",
+      "required": false
+    },
+    {
+      "key": "animals.parrot.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/animals/name-parrot.mp3",
+      "fallback": "parrot",
+      "required": false
+    },
+    {
+      "key": "animals.parrot.sound",
+      "language": "en",
+      "expectedPath": "/assets/audio/animals/sound-parrot.mp3",
+      "fallback": "parrot sound",
+      "required": false
+    },
+    {
+      "key": "animals.owl.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/animals/name-owl.mp3",
+      "fallback": "owl",
+      "required": false
+    },
+    {
+      "key": "animals.owl.sound",
+      "language": "en",
+      "expectedPath": "/assets/audio/animals/sound-owl.mp3",
+      "fallback": "owl sound",
       "required": false
     }
   ]

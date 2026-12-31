@@ -1,4 +1,5 @@
 import type { AudioReference } from '@/core/assets/manifest';
+import type { VocabularyModuleLabels, VocabularyPackData } from '@/core/vocabulary/types';
 
 export type TextDirection = 'ltr' | 'rtl';
 
@@ -234,6 +235,11 @@ export interface LanguageTranslations {
       shortTitle: string;
       description: string;
     };
+    animals: {
+      title: string;
+      shortTitle: string;
+      description: string;
+    };
   };
   alphabet: {
     viewModeLabel: string;
@@ -321,6 +327,7 @@ export interface LanguageTranslations {
     greatJob: string;
     scoreLabel: string;
   };
+  animals: VocabularyModuleLabels;
   calculator: {
     title: string;
     modeLabel: string;
@@ -421,6 +428,8 @@ export interface LanguagePack {
   shapes: ShapesPackData;
   /** Numbers module items (0–20), prompts, and encouragement phrases. */
   numbers: NumbersPackData;
+  /** Animals vocabulary category powered by the generic VocabularyModuleView. */
+  animals: VocabularyPackData;
   /** Spoken number/operator definitions and counting objects for the talking calculator. */
   calculator: CalculatorSpeechPack;
 }

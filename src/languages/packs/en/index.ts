@@ -5,6 +5,7 @@ import type {
   NumberEntry,
   ShapeEntry,
 } from '../../types';
+import { ENGLISH_ANIMALS, ENGLISH_ANIMAL_CATEGORIES } from './animals';
 
 interface RawEnglishLetter {
   letter: string;
@@ -476,6 +477,11 @@ export const englishLanguagePack: LanguagePack = {
         shortTitle: 'Shapes',
         description: 'Learn circles, stars, triangles, and match real-world objects!',
       },
+      animals: {
+        title: 'Animals',
+        shortTitle: 'Pets',
+        description: 'Meet 12 friendly domestic, wild, and bird friends and hear their sounds!',
+      },
     },
     alphabet: {
       viewModeLabel: 'Alphabet view mode',
@@ -562,6 +568,28 @@ export const englishLanguagePack: LanguagePack = {
       tryAgain: 'Good try! Let’s count again.',
       greatJob: 'Yay! It is {{number}}!',
       scoreLabel: '{{count}} stars',
+    },
+    animals: {
+      title: 'Animals',
+      subtitle: 'Discover domestic animals, wild animals, and birds',
+      viewModeLabel: 'Animals activity mode',
+      allCategories: 'All',
+      exploreMode: 'Explore',
+      listenMode: 'Listen',
+      matchNameMode: 'Name',
+      matchSoundMode: 'Sound',
+      quizMode: 'Quiz',
+      sayName: 'Say Name',
+      hearSound: 'Hear Sound',
+      hearAgain: 'Hear Again',
+      nextQuestion: 'Next Animal',
+      tryAgain: 'Good try! Pick another friend.',
+      greatJob: 'Yay! You found the {{item}}!',
+      scoreLabel: '{{count}} stars',
+      matchNamePrompt: 'Which animal is this?',
+      matchSoundPrompt: 'Who makes this sound?',
+      listenPrompt: 'Listen and tap the animal!',
+      quizPrompt: 'Find the {{item}}',
     },
     calculator: {
       title: 'Talking Calculator',
@@ -677,6 +705,18 @@ export const englishLanguagePack: LanguagePack = {
     sequencePromptTemplate: 'What number comes next?',
     successPhrases: SHARED_SUCCESS_PHRASES,
     retryPhrases: SHARED_RETRY_PHRASES,
+  },
+  animals: {
+    categories: ENGLISH_ANIMAL_CATEGORIES,
+    items: ENGLISH_ANIMALS,
+    quiz: {
+      listenPromptTemplate: 'Listen and tap the {{item}}',
+      matchNamePrompt: 'Which animal is this?',
+      matchSoundPromptTemplate: 'Who says {{sound}}?',
+      quizPromptTemplate: 'Find the {{item}}',
+      successPhrases: SHARED_SUCCESS_PHRASES,
+      retryPhrases: SHARED_RETRY_PHRASES,
+    },
   },
   calculator: {
     numbers: calculatorNumbers,

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Happy brown horse">
+  <rect width="200" height="200" rx="36" fill="#FDF3E7"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <path d="M78 44 Q62 56 66 96 L94 64Z" fill="#5C3A21"/>
+      <polygon points="72,62 60,28 88,52" fill="#9A633A"/>
+      <polygon points="128,62 140,28 112,52" fill="#9A633A"/>
+      <ellipse cx="100" cy="112" rx="44" ry="56" fill="#B07446"/>
+      <path d="M94 66 L106 66 L108 118 Q100 124 92 118Z" fill="#FFF8EB" opacity="0.9"/>
+      
+  <circle cx="82" cy="96" r="5.2" fill="#2A2D43"/>
+  <circle cx="118" cy="96" r="5.2" fill="#2A2D43"/>
+  <circle cx="80.2" cy="94.2" r="1.8199999999999998" fill="#fff"/>
+  <circle cx="116.2" cy="94.2" r="1.8199999999999998" fill="#fff"/>
+      <ellipse cx="100" cy="144" rx="28" ry="20" fill="#D9B08C"/>
+      <circle cx="90" cy="140" r="4" fill="#5C3A21"/><circle cx="110" cy="140" r="4" fill="#5C3A21"/>
+      <path d="M90 152 Q100 158 110 152" stroke="#5C3A21" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+</svg>

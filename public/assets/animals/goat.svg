@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cute smiling goat">
+  <rect width="200" height="200" rx="36" fill="#F3F7EC"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <path d="M74 60 Q64 26 52 38" stroke="#D6C7B2" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M126 60 Q136 26 148 38" stroke="#D6C7B2" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <ellipse cx="48" cy="90" rx="20" ry="10" transform="rotate(-12 48 90)" fill="#E7DFD5"/>
+      <ellipse cx="152" cy="90" rx="20" ry="10" transform="rotate(12 152 90)" fill="#E7DFD5"/>
+      <ellipse cx="100" cy="110" rx="44" ry="50" fill="#F5EFE6" stroke="#D6C7B2" stroke-width="3"/>
+      <path d="M90 152 Q100 174 110 152Z" fill="#D6C7B2"/>
+      
+  <circle cx="84" cy="100" r="5" fill="#2A2D43"/>
+  <circle cx="116" cy="100" r="5" fill="#2A2D43"/>
+  <circle cx="82.2" cy="98.2" r="1.75" fill="#fff"/>
+  <circle cx="114.2" cy="98.2" r="1.75" fill="#fff"/>
+      <ellipse cx="100" cy="124" rx="9" ry="6" fill="#475569"/>
+      <path d="M90 136 Q100 144 110 136" stroke="#2A2D43" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

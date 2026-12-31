@@ -15,6 +15,7 @@ test.describe('Little Learners E2E', () => {
     await expect(page.getByTestId('home-module-calculator')).toBeVisible();
     await expect(page.getByTestId('home-module-colors')).toBeVisible();
     await expect(page.getByTestId('home-module-shapes')).toBeVisible();
+    await expect(page.getByTestId('home-module-animals')).toBeVisible();
     expect(errors).toEqual([]);
   });
 
@@ -69,6 +70,21 @@ test.describe('Little Learners E2E', () => {
 
     await page.getByTestId('shapes-mode-match').click();
     await expect(page.getByTestId('shapes-match')).toBeVisible();
+  });
+
+  test('animals module supports categories, sound playback, and vocabulary activities', async ({
+    page,
+  }) => {
+    await page.goto('/animals');
+    await expect(page.getByRole('listitem')).toHaveCount(12);
+    await page.getByTestId('animals-cat-birds').click();
+    await expect(page.getByRole('listitem')).toHaveCount(3);
+    await page.getByTestId('animals-card-parrot').click();
+    await expect(page.getByTestId('animals-detail-card')).toContainText(/Parrot/i);
+
+    await page.getByTestId('animals-mode-match-sound').click();
+    await page.locator('[data-testid^="animals-option-"][data-correct="true"]').click();
+    await expect(page.getByTestId('animals-feedback')).toContainText(/Yay/i);
   });
 
   test('numbers module supports explore, counting, recognition, and sequence games', async ({

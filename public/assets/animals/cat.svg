@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cheerful orange cat">
+  <rect width="200" height="200" rx="36" fill="#FFF2DC"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <polygon points="54,96 46,40 88,68" fill="#FF9F1C"/><polygon points="58,86 53,54 78,72" fill="#FFD6A5"/>
+      <polygon points="146,96 154,40 112,68" fill="#FF9F1C"/><polygon points="142,86 147,54 122,72" fill="#FFD6A5"/>
+      <ellipse cx="100" cy="116" rx="56" ry="48" fill="#FF9F1C"/>
+      <path d="M90 72 Q100 84 110 72" stroke="#D97706" stroke-width="6" stroke-linecap="round" fill="none"/>
+      
+  <circle cx="78" cy="108" r="5.5" fill="#2A2D43"/>
+  <circle cx="122" cy="108" r="5.5" fill="#2A2D43"/>
+  <circle cx="76.2" cy="106.2" r="1.9249999999999998" fill="#fff"/>
+  <circle cx="120.2" cy="106.2" r="1.9249999999999998" fill="#fff"/>
+      <polygon points="100,120 92,128 108,128" fill="#FF6B81"/>
+      <path d="M88 134 Q100 142 112 134" stroke="#2A2D43" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M40 116 H64 M42 128 H64 M160 116 H136 M158 128 H136" stroke="#7A4400" stroke-width="4" stroke-linecap="round"/>
+</svg>
