@@ -5,6 +5,7 @@ import { Home, Settings, Volume2, VolumeX, WifiOff } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useApp } from './AppContext';
 import { moduleRegistry } from '@/core/modules/registry';
+import { isModuleEnabled } from '@/core/storage/preferences';
 import { audioService } from '@/core/audio/audioService';
 import { PAGE_TRANSITION } from '@/core/animation/presets';
 import { MascotFace } from '@/shared/components/MascotFace';
@@ -15,7 +16,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { preferences, toggleMute, isOnline, isSpeaking } = useApp();
 
   const soundOn = preferences.sfxEnabled || preferences.voiceEnabled;
-  const modules = moduleRegistry.getAll();
+  const modules = moduleRegistry
+    .getAll()
+    .filter((mod) => isModuleEnabled(preferences, mod.id));
   const isHome = location.pathname === '/';
 
   return (
@@ -110,19 +113,19 @@ export function AppShell({ children }: { children: ReactNode }) {
         aria-label={t('app.activitiesNavLabel')}
         className="safe-bottom fixed bottom-0 left-0 right-0 z-30 border-t-2 border-[var(--ll-border)] bg-[color-mix(in_srgb,var(--ll-surface)_95%,transparent)] backdrop-blur-md sm:static sm:border-t-0 sm:bg-transparent sm:backdrop-blur-none sm:pb-5"
       >
-        <div className="mx-auto flex max-w-md items-center justify-around gap-2 px-3 py-2 sm:rounded-full sm:border-2 sm:border-[var(--ll-border)] sm:bg-[var(--ll-surface)] sm:shadow-sm">
+        <div className="mx-auto flex max-w-2xl items-center justify-around gap-1 px-1.5 py-2 sm:gap-2 sm:rounded-full sm:border-2 sm:border-[var(--ll-border)] sm:bg-[var(--ll-surface)] sm:px-3 sm:shadow-sm">
           <Link
             to="/"
             onClick={() => audioService.playSfx('tap')}
-            className="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-3 py-1.5 text-xs font-extrabold transition-colors"
+            className="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[10px] font-extrabold transition-colors sm:px-3 sm:text-xs"
             style={{
               backgroundColor: isHome ? 'var(--ll-surface-soft)' : 'transparent',
               color: isHome ? 'var(--ll-primary-dark)' : 'var(--ll-ink-muted)',
             }}
             aria-current={isHome ? 'page' : undefined}
           >
-            <Home className="h-5 w-5" aria-hidden="true" />
-            <span>{t('app.home')}</span>
+            <Home className="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span className="truncate max-w-full">{t('app.home')}</span>
           </Link>
 
           {modules.map((mod) => {
@@ -133,15 +136,15 @@ export function AppShell({ children }: { children: ReactNode }) {
                 key={mod.id}
                 to={mod.route}
                 onClick={() => audioService.playSfx('tap')}
-                className="flex min-h-12 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-3 py-1.5 text-xs font-extrabold transition-colors"
+                className="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[10px] font-extrabold transition-colors sm:px-3 sm:text-xs"
                 style={{
                   backgroundColor: active ? mod.accentTint : 'transparent',
                   color: active ? mod.accentDark : 'var(--ll-ink-muted)',
                 }}
                 aria-current={active ? 'page' : undefined}
               >
-                <Icon className="h-5 w-5" aria-hidden="true" />
-                <span>{t(mod.shortTitleKey)}</span>
+                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span className="truncate max-w-full">{t(mod.shortTitleKey)}</span>
               </Link>
             );
           })}

@@ -8,29 +8,36 @@ describe('ModuleRegistry', () => {
     moduleRegistry.clear();
   });
 
-  it('registers built-in alphabet and calculator modules in order', () => {
+  it('registers all 5 built-in Phase 3 modules in order', () => {
     registerBuiltInModules();
     const ids = moduleRegistry.getAll().map((m) => m.id);
-    expect(ids).toEqual(['alphabet', 'calculator']);
+    expect(ids).toEqual(['alphabet', 'numbers', 'calculator', 'colors', 'shapes']);
   });
 
   it('allows dynamically registering a new module without modifying core code', () => {
     registerBuiltInModules();
     moduleRegistry.register({
-      id: 'colors',
-      route: '/colors',
-      order: 3,
-      titleKey: 'modules.colors.title',
-      shortTitleKey: 'modules.colors.short',
-      descriptionKey: 'modules.colors.desc',
+      id: 'animals',
+      route: '/animals',
+      order: 6,
+      titleKey: 'modules.animals.title',
+      shortTitleKey: 'modules.animals.short',
+      descriptionKey: 'modules.animals.desc',
       icon: BookOpen,
-      accentColor: '#FF85B3',
-      accentDark: '#D45285',
-      accentTint: '#FFF0F6',
+      accentColor: '#10B981',
+      accentDark: '#047857',
+      accentTint: '#ECFDF5',
       component: () => null,
     });
 
-    expect(moduleRegistry.getAll().map((m) => m.id)).toEqual(['alphabet', 'calculator', 'colors']);
+    expect(moduleRegistry.getAll().map((m) => m.id)).toEqual([
+      'alphabet',
+      'numbers',
+      'calculator',
+      'colors',
+      'shapes',
+      'animals',
+    ]);
   });
 
   it('hides disabled modules by default', () => {
@@ -39,7 +46,12 @@ describe('ModuleRegistry', () => {
       ...moduleRegistry.get('alphabet')!,
       enabled: false,
     });
-    expect(moduleRegistry.getAll().map((m) => m.id)).toEqual(['calculator']);
-    expect(moduleRegistry.getAll({ includeDisabled: true }).length).toBe(2);
+    expect(moduleRegistry.getAll().map((m) => m.id)).toEqual([
+      'numbers',
+      'calculator',
+      'colors',
+      'shapes',
+    ]);
+    expect(moduleRegistry.getAll({ includeDisabled: true })).toHaveLength(5);
   });
 });

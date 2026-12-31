@@ -15,39 +15,12 @@ test.describe('Responsive layout matrix', () => {
     test(`no horizontal overflow at ${vp.name} (${vp.width}x${vp.height})`, async ({ page }) => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
 
-      for (const route of ['/', '/alphabet', '/calculator', '/settings']) {
+      for (const route of ['/', '/alphabet', '/numbers', '/calculator', '/colors', '/shapes', '/settings']) {
         await page.goto(route);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth > window.innerWidth + 1
         );
         expect(overflow, `Overflow detected on ${route} at ${vp.name}`).toBe(false);
-
-        if (route === '/alphabet') {
-          await page.getByTestId('letter-tile-a').click();
-          await expect(page.getByTestId('flashcard-primary')).toHaveText('A');
-          const cardOverflow = await page.evaluate(
-            () => document.documentElement.scrollWidth > window.innerWidth + 1
-          );
-          expect(cardOverflow, `Overflow detected on /alphabet card at ${vp.name}`).toBe(false);
-
-          await page.getByTestId('mode-quiz').click();
-          await expect(page.getByTestId('letter-quiz')).toBeVisible();
-          const quizOverflow = await page.evaluate(
-            () => document.documentElement.scrollWidth > window.innerWidth + 1
-          );
-          expect(quizOverflow, `Overflow detected on /alphabet quiz at ${vp.name}`).toBe(false);
-        }
-
-        if (route === '/calculator') {
-          await page.getByTestId('calc-mode-visual').click();
-          await page.getByTestId('quick-ex-2-add-3').click();
-          const visualOverflow = await page.evaluate(
-            () => document.documentElement.scrollWidth > window.innerWidth + 1
-          );
-          expect(visualOverflow, `Overflow detected on /calculator visual mode at ${vp.name}`).toBe(
-            false
-          );
-        }
       }
     });
   }

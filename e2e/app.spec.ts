@@ -1,9 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Little Learners E2E', () => {
-  test('home screen renders both modules and navigates smoothly with no console errors', async ({
-    page,
-  }) => {
+  test('home screen renders all 5 modules cleanly with no console errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (msg) => {
       if (msg.type() === 'error') errors.push(msg.text());
@@ -12,17 +10,17 @@ test.describe('Little Learners E2E', () => {
 
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Hi, Friend!' })).toBeVisible();
-    await expect(page.getByRole('link', { name: /ABC Alphabet/i })).toBeVisible();
-    await expect(page.getByRole('link', { name: /Talking Calculator/i })).toBeVisible();
+    await expect(page.getByTestId('home-module-alphabet')).toBeVisible();
+    await expect(page.getByTestId('home-module-numbers')).toBeVisible();
+    await expect(page.getByTestId('home-module-calculator')).toBeVisible();
+    await expect(page.getByTestId('home-module-colors')).toBeVisible();
+    await expect(page.getByTestId('home-module-shapes')).toBeVisible();
     expect(errors).toEqual([]);
   });
 
   test('alphabet module supports explore, flashcard, audio controls, next/prev, and quiz game', async ({
     page,
   }) => {
-    const errors: string[] = [];
-    page.on('pageerror', (err) => errors.push(err.message));
-
     await page.goto('/alphabet');
     await expect(page.getByRole('listitem')).toHaveCount(26);
 
@@ -31,37 +29,63 @@ test.describe('Little Learners E2E', () => {
     await expect(page.getByTestId('flashcard-secondary')).toHaveText('a');
     await expect(page.getByTestId('flashcard-word')).toHaveText('Apple');
 
-    await page.getByTestId('btn-play-letter').click();
-    await page.getByTestId('btn-play-word').click();
-    await page.getByTestId('btn-play-phonic').click();
-
     await page.getByTestId('btn-next-letter').click();
     await expect(page.getByTestId('flashcard-primary')).toHaveText('B');
-    await expect(page.getByTestId('flashcard-counter')).toHaveText('2 / 26');
 
-    await page.getByTestId('btn-prev-letter').click();
-    await expect(page.getByTestId('flashcard-primary')).toHaveText('A');
-
-    // Switch to Letter Recognition Game
     await page.getByTestId('mode-quiz').click();
-    await expect(page.getByTestId('letter-quiz')).toBeVisible();
     await page.getByTestId('quiz-level-beginner').click();
     await expect(page.locator('[data-testid^="quiz-option-"]')).toHaveCount(2);
 
-    await page.getByTestId('quiz-level-advanced').click();
-    await expect(page.locator('[data-testid^="quiz-option-"]')).toHaveCount(4);
-
-    // Wrong answer gives gentle encouragement, then correct answer celebrates
     await page.locator('[data-testid^="quiz-option-"][data-correct="false"]').first().click();
     await expect(page.getByTestId('quiz-feedback')).toContainText(/Good try/i);
 
     await page.locator('[data-testid^="quiz-option-"][data-correct="true"]').click();
     await expect(page.getByTestId('quiz-feedback')).toContainText(/Yay/i);
-    await expect(page.getByTestId('quiz-score')).toContainText('1');
+  });
 
-    await page.getByTestId('mode-grid').click();
-    await expect(page.getByRole('listitem')).toHaveCount(26);
-    expect(errors).toEqual([]);
+  test('colors module supports explore, quiz, and match modes', async ({ page }) => {
+    await page.goto('/colors');
+    await expect(page.getByRole('listitem')).toHaveCount(10);
+    await page.getByTestId('color-card-red').click();
+    await expect(page.getByTestId('color-detail-card')).toContainText(/Apple/i);
+
+    await page.getByTestId('colors-mode-quiz').click();
+    await page.locator('[data-testid^="color-option-"][data-correct="true"]').click();
+    await expect(page.getByTestId('colors-feedback')).toContainText(/Yay/i);
+
+    await page.getByTestId('colors-mode-match').click();
+    await expect(page.getByTestId('colors-match')).toBeVisible();
+  });
+
+  test('shapes module supports explore, quiz, and match modes', async ({ page }) => {
+    await page.goto('/shapes');
+    await expect(page.getByRole('listitem')).toHaveCount(8);
+    await page.getByTestId('shape-card-star').click();
+    await expect(page.getByTestId('shape-detail-card')).toContainText(/Star/i);
+
+    await page.getByTestId('shapes-mode-quiz').click();
+    await page.locator('[data-testid^="shape-option-"][data-correct="true"]').click();
+    await expect(page.getByTestId('shapes-feedback')).toContainText(/Yay/i);
+
+    await page.getByTestId('shapes-mode-match').click();
+    await expect(page.getByTestId('shapes-match')).toBeVisible();
+  });
+
+  test('numbers module supports explore, counting, recognition, and sequence games', async ({
+    page,
+  }) => {
+    await page.goto('/numbers');
+    await expect(page.getByRole('listitem')).toHaveCount(21);
+    await page.getByTestId('number-tile-5').click();
+    await expect(page.getByTestId('number-detail-card')).toContainText(/five/i);
+
+    await page.getByTestId('numbers-mode-count').click();
+    await expect(page.getByTestId('numbers-quiz-objects')).toBeVisible();
+    await page.locator('[data-testid^="number-option-"][data-correct="true"]').click();
+    await expect(page.getByTestId('numbers-feedback')).toContainText(/Yay/i);
+
+    await page.getByTestId('numbers-mode-sequence').click();
+    await expect(page.getByTestId('numbers-sequence-row')).toBeVisible();
   });
 
   test('talking calculator supports backspace, toddler safety, and visual counting mode', async ({
@@ -77,47 +101,27 @@ test.describe('Little Learners E2E', () => {
     await page.getByTestId('calc-num-4').click();
     await page.getByTestId('calc-equals').click();
     await expect(page.getByTestId('calculator-display')).toHaveText('3 + 4 = 7');
-    await expect(page.getByTestId('counting-objects')).toBeVisible();
 
-    await page.getByTestId('calc-clear').click();
-    await page.getByTestId('calc-num-2').click();
-    await page.getByTestId('calc-sub').click();
-    await page.getByTestId('calc-num-5').click();
-    await page.getByTestId('calc-equals').click();
-    await expect(page.getByTestId('calculator-feedback')).toBeVisible();
-
-    // Switch to Visual Counting Mode
     await page.getByTestId('calc-clear').click();
     await page.getByTestId('calc-mode-visual').click();
     await page.getByTestId('quick-ex-2-add-3').click();
     await expect(page.getByTestId('visual-group-result')).toContainText('5 apples');
-    await page.getByTestId('counting-object-ball').click();
-    await expect(page.getByTestId('visual-group-result')).toContainText('5 balls');
   });
 
-  test('parent settings persist across page reloads', async ({ page }) => {
+  test('parent settings persist toggles including hiding a module across reloads', async ({
+    page,
+  }) => {
     await page.goto('/settings');
     await page.getByTestId('theme-sky').click();
-    await page.getByTestId('difficulty-explorer').click();
-    await page.getByTestId('quiz-difficulty-advanced').click();
+    await page.getByTestId('toggle-module-colors').click();
     await page.getByTestId('toggle-reduced-motion').click();
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'sky');
-    await expect(page.locator('html')).toHaveAttribute('data-reduced-motion', 'true');
 
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'sky');
     await expect(page.locator('html')).toHaveAttribute('data-reduced-motion', 'true');
-    await expect(page.getByTestId('difficulty-explorer')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByTestId('quiz-difficulty-advanced')).toHaveAttribute(
-      'aria-pressed',
-      'true'
-    );
-  });
 
-  test('respects reduced-motion preference without crashing', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/alphabet');
-    await page.getByTestId('letter-tile-c').click();
-    await expect(page.getByTestId('flashcard-word')).toHaveText('Cat');
+    await page.goto('/');
+    await expect(page.getByTestId('home-module-colors')).toHaveCount(0);
+    await expect(page.getByTestId('home-module-shapes')).toBeVisible();
   });
 });

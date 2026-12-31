@@ -9,6 +9,8 @@ export interface ScriptLayoutConfig {
   hasCase: boolean;
   /** Preferred CSS font-family stack for glyphs in this script. */
   fontFamily?: string;
+  /** Optional localized digits 0–9 (e.g., Bengali ['০','১',...], Devanagari ['०','१',...]). Defaults to ASCII 0–9. */
+  numerals?: readonly string[];
   /** Responsive grid column suggestions so scripts of different lengths look balanced. */
   gridColumns?: {
     base: number;
@@ -55,16 +57,102 @@ export interface LetterEntry {
   audio: LetterAudioSet;
 }
 
+export interface QuizAudioConfig {
+  /** Speech & text prompt template with placeholder (e.g., "Find the letter {{letter}}"). */
+  promptTemplate: string;
+  /** Encouraging spoken phrases shown/read when the child answers correctly. */
+  successPhrases: AudioReference[];
+  /** Gentle spoken phrases shown/read when the child needs another try. */
+  retryPhrases: AudioReference[];
+}
+
 export interface AlphabetPackData {
   letters: LetterEntry[];
-  quiz?: {
-    /** Speech & text prompt template with `{{letter}}` placeholder (e.g., "Find the letter {{letter}}"). */
-    promptTemplate: string;
-    /** Encouraging spoken phrases shown/read when the child picks the right letter. */
-    successPhrases: AudioReference[];
-    /** Gentle spoken phrases shown/read when the child needs another try. */
-    retryPhrases: AudioReference[];
-  };
+  quiz?: QuizAudioConfig;
+}
+
+export interface ColorAssociatedObject {
+  id: string;
+  label: string;
+  /** Optional icon hint key rendered via simple inline icons so color is never the sole cue. */
+  icon: 'apple' | 'truck' | 'whale' | 'sky' | 'leaf' | 'frog' | 'sun' | 'banana' | 'orange' | 'carrot' | 'grapes' | 'plum' | 'flower' | 'flamingo' | 'cat' | 'night' | 'cloud' | 'milk' | 'bear' | 'cookie';
+  audio?: AudioReference;
+}
+
+export interface ColorEntry {
+  id: string;
+  name: string;
+  hex: string;
+  darkHex: string;
+  /** Soft pastel background tint for cards. */
+  tint: string;
+  /** High-contrast foreground color for text/icons placed directly on `hex`. */
+  contrastText: string;
+  /** Subtle border hex (especially helpful for White / Black). */
+  borderHex?: string;
+  /** Non-color pattern hint so color is never the sole distinguishing feature. */
+  patternHint: 'dots' | 'stripes' | 'waves' | 'stars' | 'rings' | 'diamonds' | 'hearts' | 'grid' | 'clouds' | 'zigzag';
+  objects: ColorAssociatedObject[];
+  audio: AudioReference;
+  matchPrompt?: AudioReference;
+}
+
+export interface ColorsPackData {
+  items: ColorEntry[];
+  quiz: QuizAudioConfig;
+  matchPromptTemplate: string;
+}
+
+export type ShapeKind =
+  | 'circle'
+  | 'square'
+  | 'triangle'
+  | 'rectangle'
+  | 'oval'
+  | 'star'
+  | 'heart'
+  | 'diamond';
+
+export interface ShapeObjectAssociation {
+  id: string;
+  label: string;
+}
+
+export interface ShapeEntry {
+  id: ShapeKind;
+  name: string;
+  /** Friendly description of sides/shape (e.g., "Round with no corners"). */
+  hint: string;
+  sides: number;
+  color: string;
+  darkColor: string;
+  tint: string;
+  objects: ShapeObjectAssociation[];
+  audio: AudioReference;
+}
+
+export interface ShapesPackData {
+  items: ShapeEntry[];
+  quiz: QuizAudioConfig;
+  matchPromptTemplate: string;
+}
+
+export interface NumberEntry {
+  value: number;
+  word: string;
+  color: string;
+  darkColor: string;
+  tint: string;
+  audio: AudioReference;
+}
+
+export interface NumbersPackData {
+  items: NumberEntry[];
+  countingPromptTemplate: string;
+  recognitionPromptTemplate: string;
+  sequencePromptTemplate: string;
+  successPhrases: AudioReference[];
+  retryPhrases: AudioReference[];
 }
 
 export type CountingSymbolCategory = 'fruit' | 'toy' | 'shape' | 'nature' | 'animal';
@@ -95,7 +183,7 @@ export interface CalculatorSpeechPack {
     maxExceeded: AudioReference;
     cleared: AudioReference;
   };
-  /** Configurable object sets used for visual counting in the calculator. */
+  /** Configurable object sets used for visual counting in the calculator & numbers modules. */
   countingSymbols: CountingSymbolDefinition[];
 }
 
@@ -126,7 +214,22 @@ export interface LanguageTranslations {
       shortTitle: string;
       description: string;
     };
+    numbers: {
+      title: string;
+      shortTitle: string;
+      description: string;
+    };
     calculator: {
+      title: string;
+      shortTitle: string;
+      description: string;
+    };
+    colors: {
+      title: string;
+      shortTitle: string;
+      description: string;
+    };
+    shapes: {
       title: string;
       shortTitle: string;
       description: string;
@@ -163,6 +266,60 @@ export interface LanguageTranslations {
       choicesCount: string;
       showHint: string;
     };
+  };
+  colors: {
+    title: string;
+    subtitle: string;
+    viewModeLabel: string;
+    exploreMode: string;
+    quizMode: string;
+    matchMode: string;
+    tapToHear: string;
+    objectsHeading: string;
+    quizPrompt: string;
+    matchPrompt: string;
+    hearAgain: string;
+    nextQuestion: string;
+    tryAgain: string;
+    greatJob: string;
+    scoreLabel: string;
+  };
+  shapes: {
+    title: string;
+    subtitle: string;
+    viewModeLabel: string;
+    exploreMode: string;
+    quizMode: string;
+    matchMode: string;
+    tapToHear: string;
+    sidesLabel: string;
+    noCornersLabel: string;
+    objectsHeading: string;
+    quizPrompt: string;
+    matchPrompt: string;
+    hearAgain: string;
+    nextQuestion: string;
+    tryAgain: string;
+    greatJob: string;
+    scoreLabel: string;
+  };
+  numbers: {
+    title: string;
+    subtitle: string;
+    viewModeLabel: string;
+    exploreMode: string;
+    countMode: string;
+    recognizeMode: string;
+    sequenceMode: string;
+    tapToHear: string;
+    countPrompt: string;
+    recognizePrompt: string;
+    sequencePrompt: string;
+    hearAgain: string;
+    nextQuestion: string;
+    tryAgain: string;
+    greatJob: string;
+    scoreLabel: string;
   };
   calculator: {
     title: string;
@@ -201,6 +358,9 @@ export interface LanguageTranslations {
     sfxDesc: string;
     testSound: string;
     learningSection: string;
+    modulesSection: string;
+    modulesSectionDesc: string;
+    countingObjectLabel: string;
     difficulty: string;
     toddlerMode: string;
     toddlerDesc: string;
@@ -249,12 +409,18 @@ export interface LanguagePack {
   locale: string;
   /** Native display name shown in the language selector. */
   nativeName: string;
-  /** Script layout rules so UI adapts to RTL, non-cased, or longer alphabets. */
+  /** Script layout rules so UI adapts to RTL, non-cased, localized numerals, or longer alphabets. */
   script: ScriptLayoutConfig;
   /** UI translation strings for i18next. */
   translations: LanguageTranslations;
   /** Alphabet letters, words, phonics, images, quiz prompts, and audio references. */
   alphabet: AlphabetPackData;
+  /** Colors module items, familiar objects, quiz & matching prompts. */
+  colors: ColorsPackData;
+  /** Shapes module items, real-world associations, quiz & matching prompts. */
+  shapes: ShapesPackData;
+  /** Numbers module items (0–20), prompts, and encouragement phrases. */
+  numbers: NumbersPackData;
   /** Spoken number/operator definitions and counting objects for the talking calculator. */
   calculator: CalculatorSpeechPack;
 }

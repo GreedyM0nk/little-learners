@@ -1,4 +1,10 @@
-import type { LanguagePack, LetterEntry } from '../../types';
+import type {
+  ColorEntry,
+  LanguagePack,
+  LetterEntry,
+  NumberEntry,
+  ShapeEntry,
+} from '../../types';
 
 interface RawEnglishLetter {
   letter: string;
@@ -55,21 +61,9 @@ const ENGLISH_LETTERS: LetterEntry[] = RAW_ENGLISH_LETTERS.map((item) => {
     imagePath: `/assets/alphabet/en/${id}.svg`,
     imageAlt: item.alt,
     audio: {
-      letter: {
-        speechText: item.letter,
-        speechRate: 0.85,
-        speechPitch: 1.1,
-      },
-      word: {
-        speechText: `${item.letter} is for ${item.word}`,
-        speechRate: 0.9,
-        speechPitch: 1.1,
-      },
-      phonic: {
-        speechText: item.phonicSpeech,
-        speechRate: 0.82,
-        speechPitch: 1.05,
-      },
+      letter: { speechText: item.letter, speechRate: 0.85, speechPitch: 1.1 },
+      word: { speechText: `${item.letter} is for ${item.word}`, speechRate: 0.9, speechPitch: 1.1 },
+      phonic: { speechText: item.phonicSpeech, speechRate: 0.82, speechPitch: 1.05 },
     },
   };
 });
@@ -98,6 +92,305 @@ const NUMBER_WORDS: Record<number, string> = {
   20: 'twenty',
 };
 
+const NUMBER_PALETTE = [
+  { color: '#64748B', dark: '#475569', tint: '#F1F5F9' },
+  { color: '#FF6B6B', dark: '#D94343', tint: '#FFF0F0' },
+  { color: '#FF9F1C', dark: '#CC7600', tint: '#FFF5E6' },
+  { color: '#EAB308', dark: '#A87D00', tint: '#FEFBE8' },
+  { color: '#22C55E', dark: '#15803D', tint: '#ECFCF2' },
+  { color: '#14B8A6', dark: '#0F766E', tint: '#EAFBF9' },
+  { color: '#0EA5E9', dark: '#0369A1', tint: '#EBF8FF' },
+  { color: '#3B82F6', dark: '#1D4ED8', tint: '#EFF6FF' },
+  { color: '#8B7CFF', dark: '#5D4ED1', tint: '#F2F0FF' },
+  { color: '#EC4899', dark: '#BE185D', tint: '#FDF2F8' },
+  { color: '#F97316', dark: '#C2410C', tint: '#FFF7ED' },
+];
+
+const ENGLISH_NUMBERS: NumberEntry[] = Array.from({ length: 21 }, (_, value) => {
+  const palette = NUMBER_PALETTE[value % NUMBER_PALETTE.length];
+  const word = NUMBER_WORDS[value];
+  return {
+    value,
+    word,
+    color: palette.color,
+    darkColor: palette.dark,
+    tint: palette.tint,
+    audio: {
+      speechText: word,
+      speechRate: 0.9,
+      speechPitch: 1.12,
+    },
+  };
+});
+
+const ENGLISH_COLORS: ColorEntry[] = [
+  {
+    id: 'red',
+    name: 'Red',
+    hex: '#EF4444',
+    darkHex: '#B91C1C',
+    tint: '#FEF2F2',
+    contrastText: '#FFFFFF',
+    patternHint: 'hearts',
+    objects: [
+      { id: 'apple', label: 'Apple', icon: 'apple' },
+      { id: 'truck', label: 'Fire truck', icon: 'truck' },
+    ],
+    audio: { speechText: 'Red', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'blue',
+    name: 'Blue',
+    hex: '#3B82F6',
+    darkHex: '#1D4ED8',
+    tint: '#EFF6FF',
+    contrastText: '#FFFFFF',
+    patternHint: 'waves',
+    objects: [
+      { id: 'whale', label: 'Whale', icon: 'whale' },
+      { id: 'sky', label: 'Sky', icon: 'sky' },
+    ],
+    audio: { speechText: 'Blue', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'green',
+    name: 'Green',
+    hex: '#22C55E',
+    darkHex: '#15803D',
+    tint: '#F0FDF4',
+    contrastText: '#FFFFFF',
+    patternHint: 'dots',
+    objects: [
+      { id: 'leaf', label: 'Leaf', icon: 'leaf' },
+      { id: 'frog', label: 'Frog', icon: 'frog' },
+    ],
+    audio: { speechText: 'Green', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'yellow',
+    name: 'Yellow',
+    hex: '#FACC15',
+    darkHex: '#CA8A04',
+    tint: '#FEFCE8',
+    contrastText: '#422006',
+    patternHint: 'stars',
+    objects: [
+      { id: 'sun', label: 'Sun', icon: 'sun' },
+      { id: 'banana', label: 'Banana', icon: 'banana' },
+    ],
+    audio: { speechText: 'Yellow', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'orange',
+    name: 'Orange',
+    hex: '#F97316',
+    darkHex: '#C2410C',
+    tint: '#FFF7ED',
+    contrastText: '#FFFFFF',
+    patternHint: 'stripes',
+    objects: [
+      { id: 'orange-fruit', label: 'Orange', icon: 'orange' },
+      { id: 'carrot', label: 'Carrot', icon: 'carrot' },
+    ],
+    audio: { speechText: 'Orange', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'purple',
+    name: 'Purple',
+    hex: '#9333EA',
+    darkHex: '#6B21A8',
+    tint: '#FAF5FF',
+    contrastText: '#FFFFFF',
+    patternHint: 'diamonds',
+    objects: [
+      { id: 'grapes', label: 'Grapes', icon: 'grapes' },
+      { id: 'plum', label: 'Plum', icon: 'plum' },
+    ],
+    audio: { speechText: 'Purple', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'pink',
+    name: 'Pink',
+    hex: '#EC4899',
+    darkHex: '#BE185D',
+    tint: '#FDF2F8',
+    contrastText: '#FFFFFF',
+    patternHint: 'rings',
+    objects: [
+      { id: 'flower', label: 'Flower', icon: 'flower' },
+      { id: 'flamingo', label: 'Flamingo', icon: 'flamingo' },
+    ],
+    audio: { speechText: 'Pink', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'black',
+    name: 'Black',
+    hex: '#1E293B',
+    darkHex: '#0F172A',
+    tint: '#F1F5F9',
+    contrastText: '#FFFFFF',
+    borderHex: '#475569',
+    patternHint: 'grid',
+    objects: [
+      { id: 'cat', label: 'Cat', icon: 'cat' },
+      { id: 'night', label: 'Night sky', icon: 'night' },
+    ],
+    audio: { speechText: 'Black', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'white',
+    name: 'White',
+    hex: '#FFFFFF',
+    darkHex: '#CBD5E1',
+    tint: '#F8FAFC',
+    contrastText: '#1E293B',
+    borderHex: '#94A3B8',
+    patternHint: 'clouds',
+    objects: [
+      { id: 'cloud', label: 'Cloud', icon: 'cloud' },
+      { id: 'milk', label: 'Milk', icon: 'milk' },
+    ],
+    audio: { speechText: 'White', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'brown',
+    name: 'Brown',
+    hex: '#92400E',
+    darkHex: '#78350F',
+    tint: '#FEF3E2',
+    contrastText: '#FFFFFF',
+    patternHint: 'zigzag',
+    objects: [
+      { id: 'bear', label: 'Bear', icon: 'bear' },
+      { id: 'cookie', label: 'Cookie', icon: 'cookie' },
+    ],
+    audio: { speechText: 'Brown', speechRate: 0.9, speechPitch: 1.1 },
+  },
+];
+
+const ENGLISH_SHAPES: ShapeEntry[] = [
+  {
+    id: 'circle',
+    name: 'Circle',
+    hint: 'Round with no corners',
+    sides: 0,
+    color: '#EF4444',
+    darkColor: '#B91C1C',
+    tint: '#FEF2F2',
+    objects: [
+      { id: 'sun', label: 'Sun' },
+      { id: 'clock', label: 'Clock' },
+      { id: 'ball', label: 'Ball' },
+    ],
+    audio: { speechText: 'Circle', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'square',
+    name: 'Square',
+    hint: '4 equal sides',
+    sides: 4,
+    color: '#3B82F6',
+    darkColor: '#1D4ED8',
+    tint: '#EFF6FF',
+    objects: [
+      { id: 'window', label: 'Window' },
+      { id: 'block', label: 'Toy block' },
+      { id: 'gift', label: 'Gift box' },
+    ],
+    audio: { speechText: 'Square', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'triangle',
+    name: 'Triangle',
+    hint: '3 straight sides',
+    sides: 3,
+    color: '#F59E0B',
+    darkColor: '#B45309',
+    tint: '#FFFBEB',
+    objects: [
+      { id: 'pizza', label: 'Pizza slice' },
+      { id: 'tent', label: 'Tent' },
+      { id: 'hat', label: 'Party hat' },
+    ],
+    audio: { speechText: 'Triangle', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'rectangle',
+    name: 'Rectangle',
+    hint: '2 long sides, 2 short sides',
+    sides: 4,
+    color: '#22C55E',
+    darkColor: '#15803D',
+    tint: '#F0FDF4',
+    objects: [
+      { id: 'door', label: 'Door' },
+      { id: 'book', label: 'Book' },
+      { id: 'bus', label: 'Bus' },
+    ],
+    audio: { speechText: 'Rectangle', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'oval',
+    name: 'Oval',
+    hint: 'Like a stretched circle',
+    sides: 0,
+    color: '#8B5CF6',
+    darkColor: '#6D28D9',
+    tint: '#F5F3FF',
+    objects: [
+      { id: 'egg', label: 'Egg' },
+      { id: 'melon', label: 'Watermelon' },
+      { id: 'mirror', label: 'Mirror' },
+    ],
+    audio: { speechText: 'Oval', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'star',
+    name: 'Star',
+    hint: '5 shiny points',
+    sides: 10,
+    color: '#EAB308',
+    darkColor: '#A16207',
+    tint: '#FEFCE8',
+    objects: [
+      { id: 'night-star', label: 'Night star' },
+      { id: 'starfish', label: 'Starfish' },
+      { id: 'badge', label: 'Gold badge' },
+    ],
+    audio: { speechText: 'Star', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'heart',
+    name: 'Heart',
+    hint: 'A warm love shape',
+    sides: 0,
+    color: '#EC4899',
+    darkColor: '#BE185D',
+    tint: '#FDF2F8',
+    objects: [
+      { id: 'card', label: 'Card' },
+      { id: 'pillow', label: 'Pillow' },
+      { id: 'strawberry', label: 'Strawberry' },
+    ],
+    audio: { speechText: 'Heart', speechRate: 0.9, speechPitch: 1.1 },
+  },
+  {
+    id: 'diamond',
+    name: 'Diamond',
+    hint: '4 slanted sides',
+    sides: 4,
+    color: '#06B6D4',
+    darkColor: '#0E7490',
+    tint: '#ECFEFF',
+    objects: [
+      { id: 'kite', label: 'Kite' },
+      { id: 'sign', label: 'Road sign' },
+      { id: 'gem', label: 'Shiny gem' },
+    ],
+    audio: { speechText: 'Diamond', speechRate: 0.9, speechPitch: 1.1 },
+  },
+];
+
 const calculatorNumbers = Object.fromEntries(
   Object.entries(NUMBER_WORDS).map(([num, word]) => [
     Number(num),
@@ -109,6 +402,17 @@ const calculatorNumbers = Object.fromEntries(
   ])
 );
 
+const SHARED_SUCCESS_PHRASES = [
+  { speechText: 'Yay! You did it!', speechRate: 0.95, speechPitch: 1.15 },
+  { speechText: 'Wonderful job!', speechRate: 0.95, speechPitch: 1.15 },
+  { speechText: 'Hooray! You found it!', speechRate: 0.95, speechPitch: 1.15 },
+];
+
+const SHARED_RETRY_PHRASES = [
+  { speechText: 'Good try! Let’s try again.', speechRate: 0.9, speechPitch: 1.1 },
+  { speechText: 'Almost! Have another look.', speechRate: 0.9, speechPitch: 1.1 },
+];
+
 export const englishLanguagePack: LanguagePack = {
   code: 'en',
   locale: 'en-US',
@@ -117,6 +421,7 @@ export const englishLanguagePack: LanguagePack = {
     direction: 'ltr',
     hasCase: true,
     scriptName: 'Latin Alphabet',
+    numerals: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
     gridColumns: {
       base: 3,
       sm: 4,
@@ -147,14 +452,29 @@ export const englishLanguagePack: LanguagePack = {
     },
     modules: {
       alphabet: {
-        title: 'ABC Alphabet',
+        title: 'ABC Learning',
         shortTitle: 'ABC',
         description: 'Tap colorful letters, listen to sounds, and play a friendly letter game!',
       },
-      calculator: {
-        title: 'Talking Calculator',
+      numbers: {
+        title: 'Numbers',
         shortTitle: '123',
-        description: 'Count apples, add, and subtract with big colorful buttons that talk!',
+        description: 'Explore 0–20, count cute objects, and guess what comes next!',
+      },
+      calculator: {
+        title: 'Calculator',
+        shortTitle: 'Calc',
+        description: 'Add and subtract with big talking buttons and Count & See!',
+      },
+      colors: {
+        title: 'Colors',
+        shortTitle: 'Colors',
+        description: 'Meet bright colors, spot familiar objects, and play color games!',
+      },
+      shapes: {
+        title: 'Shapes',
+        shortTitle: 'Shapes',
+        description: 'Learn circles, stars, triangles, and match real-world objects!',
       },
     },
     alphabet: {
@@ -189,6 +509,60 @@ export const englishLanguagePack: LanguagePack = {
         showHint: 'Hint',
       },
     },
+    colors: {
+      title: 'Colors',
+      subtitle: '10 bright colors to explore and match',
+      viewModeLabel: 'Colors view mode',
+      exploreMode: 'Explore',
+      quizMode: 'Quiz',
+      matchMode: 'Match',
+      tapToHear: 'Tap any color to hear its name!',
+      objectsHeading: 'Things that are {{color}}',
+      quizPrompt: 'Find the color {{color}}',
+      matchPrompt: 'What color is the {{object}}?',
+      hearAgain: 'Hear Again',
+      nextQuestion: 'Next Color',
+      tryAgain: 'Good try! Pick another color.',
+      greatJob: 'Yay! That is {{color}}!',
+      scoreLabel: '{{count}} stars',
+    },
+    shapes: {
+      title: 'Shapes',
+      subtitle: '8 fun shapes all around us',
+      viewModeLabel: 'Shapes view mode',
+      exploreMode: 'Explore',
+      quizMode: 'Quiz',
+      matchMode: 'Match',
+      tapToHear: 'Tap any shape to hear its name!',
+      sidesLabel: '{{count}} sides',
+      noCornersLabel: 'Round shape',
+      objectsHeading: 'Looks like a {{shape}}',
+      quizPrompt: 'Find the {{shape}}',
+      matchPrompt: 'Which shape matches a {{object}}?',
+      hearAgain: 'Hear Again',
+      nextQuestion: 'Next Shape',
+      tryAgain: 'Good try! Pick another shape.',
+      greatJob: 'Yay! You found the {{shape}}!',
+      scoreLabel: '{{count}} stars',
+    },
+    numbers: {
+      title: 'Numbers',
+      subtitle: 'Count from 0 to 20 with friendly objects',
+      viewModeLabel: 'Numbers view mode',
+      exploreMode: 'Explore',
+      countMode: 'Count',
+      recognizeMode: 'Find',
+      sequenceMode: 'Next',
+      tapToHear: 'Tap a number to hear and count!',
+      countPrompt: 'How many {{objects}} do you see?',
+      recognizePrompt: 'Tap the number {{number}}',
+      sequencePrompt: 'What number comes next?',
+      hearAgain: 'Hear Again',
+      nextQuestion: 'Next One',
+      tryAgain: 'Good try! Let’s count again.',
+      greatJob: 'Yay! It is {{number}}!',
+      scoreLabel: '{{count}} stars',
+    },
     calculator: {
       title: 'Talking Calculator',
       modeLabel: 'Calculator mode',
@@ -215,7 +589,7 @@ export const englishLanguagePack: LanguagePack = {
     },
     settings: {
       title: 'Parent Settings',
-      subtitle: 'Customize sounds, difficulty, and look for your little learner.',
+      subtitle: 'Customize sounds, modules, difficulty, and look for your little learner.',
       soundSection: 'Audio & Voice',
       volume: 'Master Volume',
       speechVolume: 'Speech Volume',
@@ -226,13 +600,16 @@ export const englishLanguagePack: LanguagePack = {
       sfxDesc: 'Gentle chimes and pops when tapping buttons.',
       testSound: 'Test Sound',
       learningSection: 'Learning Options',
+      modulesSection: 'Learning Modules',
+      modulesSectionDesc: 'Choose which activities appear on the home screen and navigation bar.',
+      countingObjectLabel: 'Counting Objects',
       difficulty: 'Calculator Mode',
       toddlerMode: 'Toddler (Ages 2–3)',
       toddlerDesc: 'Numbers 0–10, prevents negative results, extra visual support.',
       explorerMode: 'Explorer (Ages 4–5)',
       explorerDesc: 'Allows bigger sums up to 20 and signed subtraction.',
-      quizDifficulty: 'Letter Game Difficulty',
-      quizDifficultyDesc: 'Choose how many letters appear in each round.',
+      quizDifficulty: 'Game Difficulty',
+      quizDifficultyDesc: 'Choose how many choices appear in Colors, Shapes, Letters, and Numbers games.',
       quizBeginner: 'Beginner',
       quizBeginnerDesc: '2 choices',
       quizIntermediate: 'Intermediate',
@@ -240,7 +617,7 @@ export const englishLanguagePack: LanguagePack = {
       quizAdvanced: 'Advanced',
       quizAdvancedDesc: '4 choices',
       autoPronounce: 'Auto Pronunciation',
-      autoPronounceDesc: 'Speak letters automatically when opening or changing cards.',
+      autoPronounceDesc: 'Speak items automatically when opening cards or starting quiz rounds.',
       autoAdvance: 'Auto Progression',
       autoAdvanceDesc: 'Gently move to the next flashcard after a short pause.',
       showCounting: 'Show Counting Objects',
@@ -271,16 +648,35 @@ export const englishLanguagePack: LanguagePack = {
     letters: ENGLISH_LETTERS,
     quiz: {
       promptTemplate: 'Find the letter {{letter}}',
-      successPhrases: [
-        { speechText: 'Yay! You did it!', speechRate: 0.95, speechPitch: 1.15 },
-        { speechText: 'Wonderful job!', speechRate: 0.95, speechPitch: 1.15 },
-        { speechText: 'Hooray! You found it!', speechRate: 0.95, speechPitch: 1.15 },
-      ],
-      retryPhrases: [
-        { speechText: 'Good try! Let’s try again.', speechRate: 0.9, speechPitch: 1.1 },
-        { speechText: 'Almost! Have another look.', speechRate: 0.9, speechPitch: 1.1 },
-      ],
+      successPhrases: SHARED_SUCCESS_PHRASES,
+      retryPhrases: SHARED_RETRY_PHRASES,
     },
+  },
+  colors: {
+    items: ENGLISH_COLORS,
+    quiz: {
+      promptTemplate: 'Find the color {{color}}',
+      successPhrases: SHARED_SUCCESS_PHRASES,
+      retryPhrases: SHARED_RETRY_PHRASES,
+    },
+    matchPromptTemplate: 'What color is the {{object}}?',
+  },
+  shapes: {
+    items: ENGLISH_SHAPES,
+    quiz: {
+      promptTemplate: 'Find the {{shape}}',
+      successPhrases: SHARED_SUCCESS_PHRASES,
+      retryPhrases: SHARED_RETRY_PHRASES,
+    },
+    matchPromptTemplate: 'Which shape matches a {{object}}?',
+  },
+  numbers: {
+    items: ENGLISH_NUMBERS,
+    countingPromptTemplate: 'How many {{objects}} do you see?',
+    recognitionPromptTemplate: 'Tap the number {{number}}',
+    sequencePromptTemplate: 'What number comes next?',
+    successPhrases: SHARED_SUCCESS_PHRASES,
+    retryPhrases: SHARED_RETRY_PHRASES,
   },
   calculator: {
     numbers: calculatorNumbers,

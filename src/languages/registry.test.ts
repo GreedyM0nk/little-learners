@@ -1,6 +1,9 @@
 import { describe, expect, it, beforeEach } from 'vitest';
 import { languageRegistry } from './registry';
 import { englishLanguagePack } from './packs/en';
+import { bengaliTemplatePack } from './packs/templates/bn.template';
+import { hindiTemplatePack } from './packs/templates/hi.template';
+import { formatNumberForLanguage } from './formatters';
 import type { LanguagePack } from './types';
 
 describe('LanguageRegistry & Multi-Script Support', () => {
@@ -9,13 +12,12 @@ describe('LanguageRegistry & Multi-Script Support', () => {
     languageRegistry.register(englishLanguagePack, { isDefault: true });
   });
 
-  it('includes all 26 English letters A–Z with unique IDs, image paths, phonics, and quiz config', () => {
+  it('includes complete English Alphabet, Colors (10), Shapes (8), and Numbers (0–20) data', () => {
     const en = languageRegistry.get('en');
     expect(en.alphabet.letters).toHaveLength(26);
     expect(en.alphabet.letters[0].displayPrimary).toBe('A');
     expect(en.alphabet.letters[25].displayPrimary).toBe('Z');
-    const ids = new Set(en.alphabet.letters.map((l) => l.id));
-    expect(ids.size).toBe(26);
+    expect(new Set(en.alphabet.letters.map((l) => l.id)).size).toBe(26);
 
     for (const entry of en.alphabet.letters) {
       expect(entry.imagePath).toMatch(/^\/assets\/alphabet\/en\/[a-z]\.svg$/);
@@ -26,12 +28,36 @@ describe('LanguageRegistry & Multi-Script Support', () => {
       expect(entry.audio.phonic.speechText).toBeTruthy();
     }
 
-    expect(en.alphabet.quiz?.promptTemplate).toContain('{{letter}}');
-    expect(en.alphabet.quiz?.successPhrases.length).toBeGreaterThan(0);
-    expect(en.alphabet.quiz?.retryPhrases.length).toBeGreaterThan(0);
+    expect(en.colors.items).toHaveLength(10);
+    expect(new Set(en.colors.items.map((c) => c.id)).size).toBe(10);
+    for (const c of en.colors.items) {
+      expect(c.objects.length).toBeGreaterThanOrEqual(2);
+      expect(c.audio.speechText).toBeTruthy();
+    }
+
+    expect(en.shapes.items).toHaveLength(8);
+    expect(new Set(en.shapes.items.map((s) => s.id)).size).toBe(8);
+    for (const s of en.shapes.items) {
+      expect(s.objects.length).toBeGreaterThanOrEqual(2);
+      expect(s.audio.speechText).toBeTruthy();
+    }
+
+    expect(en.numbers.items).toHaveLength(21);
+    expect(en.numbers.items[0].value).toBe(0);
+    expect(en.numbers.items[20].value).toBe(20);
     expect(en.calculator.countingSymbols.map((s) => s.id)).toContain('apple');
     expect(en.calculator.countingSymbols.map((s) => s.id)).toContain('ball');
     expect(en.calculator.countingSymbols.map((s) => s.id)).toContain('duck');
+  });
+
+  it('validates Bengali and Hindi template packs with localized numerals and unicase config', () => {
+    expect(bengaliTemplatePack.script.hasCase).toBe(false);
+    expect(hindiTemplatePack.script.hasCase).toBe(false);
+    expect(formatNumberForLanguage(12, bengaliTemplatePack)).toBe('১২');
+    expect(formatNumberForLanguage(12, hindiTemplatePack)).toBe('१२');
+    expect(formatNumberForLanguage(12, englishLanguagePack)).toBe('12');
+    expect(bengaliTemplatePack.alphabet.letters[0].word).toContain('[TODO');
+    expect(hindiTemplatePack.alphabet.letters[0].word).toContain('[TODO');
   });
 
   it('supports registering an RTL, non-cased script of different length', () => {

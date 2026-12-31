@@ -7,6 +7,7 @@ import { AppShell } from './AppShell';
 import { HomePage } from './HomePage';
 import { ParentSettingsPage } from './ParentSettingsPage';
 import { moduleRegistry } from '@/core/modules/registry';
+import { isModuleEnabled } from '@/core/storage/preferences';
 
 function ModuleLoadingFallback() {
   const { t } = useTranslation();
@@ -22,7 +23,10 @@ function ModuleLoadingFallback() {
 }
 
 export function AppRoutes() {
-  const modules = moduleRegistry.getAll();
+  const { preferences } = useApp();
+  const modules = moduleRegistry
+    .getAll()
+    .filter((mod) => isModuleEnabled(preferences, mod.id));
 
   return (
     <Suspense fallback={<ModuleLoadingFallback />}>

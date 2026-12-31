@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RotateCcw, ShieldCheck, Volume2, Palette, Sparkles, Check } from 'lucide-react';
+import { RotateCcw, ShieldCheck, Volume2, Palette, Sparkles, Check, LayoutGrid } from 'lucide-react';
 import { useApp } from './AppContext';
 import { THEMES } from '@/core/theme/themes';
 import { audioService } from '@/core/audio/audioService';
-import type { QuizDifficultyLevel } from '@/core/storage/preferences';
+import { moduleRegistry } from '@/core/modules/registry';
+import { isModuleEnabled, type QuizDifficultyLevel } from '@/core/storage/preferences';
+import { CountingObjectIcon } from '@/shared/components/CountingObjectIcon';
 import { PlayCard } from '@/shared/components/PlayCard';
 import { BigButton } from '@/shared/components/BigButton';
 
@@ -310,6 +312,68 @@ export function ParentSettingsPage() {
           onChange={(reducedMotion) => updatePreferences({ reducedMotion })}
           testId="toggle-reduced-motion"
         />
+
+        {/* Global counting object picker (shared by Numbers & Calculator) */}
+        <div className="mt-4 pt-3 border-t border-[var(--ll-border)]">
+          <div className="mb-2 font-display text-lg font-bold text-[var(--ll-ink)]">
+            {t('settings.countingObjectLabel')}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {activeLanguage.calculator.countingSymbols.map((sym) => {
+              const selected = preferences.countingObjectId === sym.id;
+              return (
+                <button
+                  key={sym.id}
+                  type="button"
+                  data-testid={`settings-counting-${sym.id}`}
+                  aria-pressed={selected}
+                  onClick={() => {
+                    updatePreferences({ countingObjectId: sym.id });
+                    audioService.playUiTap();
+                  }}
+                  className="toy-press inline-flex min-h-11 items-center gap-2 rounded-2xl border-2 px-3 py-1.5 font-display text-sm font-bold capitalize cursor-pointer"
+                  style={{
+                    backgroundColor: selected ? 'var(--ll-surface-soft)' : 'var(--ll-surface)',
+                    borderColor: selected ? sym.color : 'var(--ll-border)',
+                    boxShadow: selected ? `0 3px 0 ${sym.color}` : '0 2px 0 var(--ll-border)',
+                    color: 'var(--ll-ink)',
+                  }}
+                >
+                  <CountingObjectIcon symbolId={sym.id} color={sym.color} size={20} />
+                  <span>{sym.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </PlayCard>
+
+      {/* Individual Module Visibility */}
+      <PlayCard className="p-5 sm:p-6">
+        <div className="mb-2 flex items-center gap-2 text-[var(--ll-primary-dark)]">
+          <LayoutGrid className="h-6 w-6" aria-hidden="true" />
+          <h2 className="font-display text-xl font-extrabold">{t('settings.modulesSection')}</h2>
+        </div>
+        <p className="mb-2 text-sm font-semibold text-[var(--ll-ink-muted)]">
+          {t('settings.modulesSectionDesc')}
+        </p>
+        {moduleRegistry.getAll().map((mod) => (
+          <ToggleRow
+            key={mod.id}
+            label={t(mod.titleKey)}
+            description={t(mod.descriptionKey)}
+            checked={isModuleEnabled(preferences, mod.id)}
+            onChange={(enabled) =>
+              updatePreferences({
+                enabledModules: {
+                  ...preferences.enabledModules,
+                  [mod.id]: enabled,
+                },
+              })
+            }
+            testId={`toggle-module-${mod.id}`}
+          />
+        ))}
       </PlayCard>
 
       {/* Language & Theme */}

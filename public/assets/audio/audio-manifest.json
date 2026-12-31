@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "note": "Optional recorded speech audio manifest. All core SFX WAVs are bundled in /assets/audio/sfx/*.wav and verified in public/assets/manifest.json. When these speech files are absent, AudioService falls back automatically to offline browser SpeechSynthesis (and then a gentle Web Audio chime).",
+  "version": 3,
+  "note": "Optional recorded speech audio manifest for Phase 3. Verified studio-recorded audio files should be supplied before releasing new language packs (Hindi, Bengali, etc.). Core SFX WAVs live in /assets/audio/sfx/*.wav and are verified in public/assets/manifest.json.",
   "sfxBundled": [
     "/assets/audio/sfx/tap.wav",
     "/assets/audio/sfx/pop.wav",
@@ -558,149 +558,275 @@
       "required": false
     },
     {
-      "key": "calculator.number.0",
+      "key": "colors.red.name",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-0.mp3",
+      "expectedPath": "/assets/audio/en/colors/color-red.mp3",
+      "fallback": "red",
+      "required": false
+    },
+    {
+      "key": "colors.blue.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/colors/color-blue.mp3",
+      "fallback": "blue",
+      "required": false
+    },
+    {
+      "key": "colors.green.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/colors/color-green.mp3",
+      "fallback": "green",
+      "required": false
+    },
+    {
+      "key": "colors.yellow.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/colors/color-yellow.mp3",
+      "fallback": "yellow",
+      "required": false
+    },
+    {
+      "key": "colors.orange.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/colors/color-orange.mp3",
+      "fallback": "orange",
+      "required": false
+    },
+    {
+      "key": "colors.purple.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/colors/color-purple.mp3",
+      "fallback": "purple",
+      "required": false
+    },
+    {
+      "key": "colors.pink.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/colors/color-pink.mp3",
+      "fallback": "pink",
+      "required": false
+    },
+    {
+      "key": "colors.black.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/colors/color-black.mp3",
+      "fallback": "black",
+      "required": false
+    },
+    {
+      "key": "colors.white.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/colors/color-white.mp3",
+      "fallback": "white",
+      "required": false
+    },
+    {
+      "key": "colors.brown.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/colors/color-brown.mp3",
+      "fallback": "brown",
+      "required": false
+    },
+    {
+      "key": "shapes.circle.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/shapes/shape-circle.mp3",
+      "fallback": "circle",
+      "required": false
+    },
+    {
+      "key": "shapes.square.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/shapes/shape-square.mp3",
+      "fallback": "square",
+      "required": false
+    },
+    {
+      "key": "shapes.triangle.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/shapes/shape-triangle.mp3",
+      "fallback": "triangle",
+      "required": false
+    },
+    {
+      "key": "shapes.rectangle.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/shapes/shape-rectangle.mp3",
+      "fallback": "rectangle",
+      "required": false
+    },
+    {
+      "key": "shapes.oval.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/shapes/shape-oval.mp3",
+      "fallback": "oval",
+      "required": false
+    },
+    {
+      "key": "shapes.star.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/shapes/shape-star.mp3",
+      "fallback": "star",
+      "required": false
+    },
+    {
+      "key": "shapes.heart.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/shapes/shape-heart.mp3",
+      "fallback": "heart",
+      "required": false
+    },
+    {
+      "key": "shapes.diamond.name",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/shapes/shape-diamond.mp3",
+      "fallback": "diamond",
+      "required": false
+    },
+    {
+      "key": "numbers.0",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/numbers/number-0.mp3",
       "fallback": "0",
       "required": false
     },
     {
-      "key": "calculator.number.1",
+      "key": "numbers.1",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-1.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-1.mp3",
       "fallback": "1",
       "required": false
     },
     {
-      "key": "calculator.number.2",
+      "key": "numbers.2",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-2.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-2.mp3",
       "fallback": "2",
       "required": false
     },
     {
-      "key": "calculator.number.3",
+      "key": "numbers.3",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-3.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-3.mp3",
       "fallback": "3",
       "required": false
     },
     {
-      "key": "calculator.number.4",
+      "key": "numbers.4",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-4.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-4.mp3",
       "fallback": "4",
       "required": false
     },
     {
-      "key": "calculator.number.5",
+      "key": "numbers.5",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-5.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-5.mp3",
       "fallback": "5",
       "required": false
     },
     {
-      "key": "calculator.number.6",
+      "key": "numbers.6",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-6.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-6.mp3",
       "fallback": "6",
       "required": false
     },
     {
-      "key": "calculator.number.7",
+      "key": "numbers.7",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-7.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-7.mp3",
       "fallback": "7",
       "required": false
     },
     {
-      "key": "calculator.number.8",
+      "key": "numbers.8",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-8.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-8.mp3",
       "fallback": "8",
       "required": false
     },
     {
-      "key": "calculator.number.9",
+      "key": "numbers.9",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-9.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-9.mp3",
       "fallback": "9",
       "required": false
     },
     {
-      "key": "calculator.number.10",
+      "key": "numbers.10",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-10.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-10.mp3",
       "fallback": "10",
       "required": false
     },
     {
-      "key": "calculator.number.11",
+      "key": "numbers.11",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-11.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-11.mp3",
       "fallback": "11",
       "required": false
     },
     {
-      "key": "calculator.number.12",
+      "key": "numbers.12",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-12.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-12.mp3",
       "fallback": "12",
       "required": false
     },
     {
-      "key": "calculator.number.13",
+      "key": "numbers.13",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-13.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-13.mp3",
       "fallback": "13",
       "required": false
     },
     {
-      "key": "calculator.number.14",
+      "key": "numbers.14",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-14.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-14.mp3",
       "fallback": "14",
       "required": false
     },
     {
-      "key": "calculator.number.15",
+      "key": "numbers.15",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-15.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-15.mp3",
       "fallback": "15",
       "required": false
     },
     {
-      "key": "calculator.number.16",
+      "key": "numbers.16",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-16.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-16.mp3",
       "fallback": "16",
       "required": false
     },
     {
-      "key": "calculator.number.17",
+      "key": "numbers.17",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-17.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-17.mp3",
       "fallback": "17",
       "required": false
     },
     {
-      "key": "calculator.number.18",
+      "key": "numbers.18",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-18.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-18.mp3",
       "fallback": "18",
       "required": false
     },
     {
-      "key": "calculator.number.19",
+      "key": "numbers.19",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-19.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-19.mp3",
       "fallback": "19",
       "required": false
     },
     {
-      "key": "calculator.number.20",
+      "key": "numbers.20",
       "language": "en",
-      "expectedPath": "/assets/audio/en/calculator/number-20.mp3",
+      "expectedPath": "/assets/audio/en/numbers/number-20.mp3",
       "fallback": "20",
       "required": false
     },
@@ -758,6 +884,83 @@
       "language": "en",
       "expectedPath": "/assets/audio/en/calculator/msg-cleared.mp3",
       "fallback": "cleared",
+      "required": false
+    },
+    {
+      "key": "quiz.prompt.count-instruction",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/quiz/prompt-count-instruction.mp3",
+      "fallback": "count-instruction",
+      "required": false
+    },
+    {
+      "key": "quiz.prompt.find-letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/quiz/prompt-find-letter.mp3",
+      "fallback": "find-letter",
+      "required": false
+    },
+    {
+      "key": "quiz.prompt.find-color",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/quiz/prompt-find-color.mp3",
+      "fallback": "find-color",
+      "required": false
+    },
+    {
+      "key": "quiz.prompt.find-shape",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/quiz/prompt-find-shape.mp3",
+      "fallback": "find-shape",
+      "required": false
+    },
+    {
+      "key": "quiz.prompt.find-number",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/quiz/prompt-find-number.mp3",
+      "fallback": "find-number",
+      "required": false
+    },
+    {
+      "key": "quiz.prompt.sequence-next",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/quiz/prompt-sequence-next.mp3",
+      "fallback": "sequence-next",
+      "required": false
+    },
+    {
+      "key": "encouragement.yay-did-it",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/encouragement/yay-did-it.mp3",
+      "fallback": "yay-did-it",
+      "required": false
+    },
+    {
+      "key": "encouragement.wonderful-job",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/encouragement/wonderful-job.mp3",
+      "fallback": "wonderful-job",
+      "required": false
+    },
+    {
+      "key": "encouragement.hooray-found-it",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/encouragement/hooray-found-it.mp3",
+      "fallback": "hooray-found-it",
+      "required": false
+    },
+    {
+      "key": "encouragement.good-try",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/encouragement/good-try.mp3",
+      "fallback": "good-try",
+      "required": false
+    },
+    {
+      "key": "encouragement.almost-look",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/encouragement/almost-look.mp3",
+      "fallback": "almost-look",
       "required": false
     }
   ]

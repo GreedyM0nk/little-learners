@@ -5,7 +5,7 @@ import { CalculatorPage } from './CalculatorPage';
 export const calculatorModule: LearningModuleDefinition = {
   id: 'calculator',
   route: '/calculator',
-  order: 2,
+  order: 3,
   titleKey: 'modules.calculator.title',
   shortTitleKey: 'modules.calculator.shortTitle',
   descriptionKey: 'modules.calculator.description',
@@ -13,6 +13,6 @@ export const calculatorModule: LearningModuleDefinition = {
   accentColor: '#2EC4B6',
   accentDark: '#159488',
   accentTint: '#E9FAF8',
-  badgeText: '123',
+  badgeText: '+−=',
   component: CalculatorPage,
 };

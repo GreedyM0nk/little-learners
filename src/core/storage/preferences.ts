@@ -11,7 +11,7 @@ export interface ParentPreferences {
   sfxVolume: number;
   sfxEnabled: boolean;
   voiceEnabled: boolean;
-  /** Automatically speak letters/words when opening or switching cards. */
+  /** Automatically speak items when opening or changing cards/rounds. */
   autoPronounce: boolean;
   /** Automatically advance to the next flashcard after a gentle pause. */
   autoAdvance: boolean;
@@ -32,10 +32,12 @@ export interface ParentPreferences {
   showBothCases: boolean;
   /** Parent override to reduce or disable playful motion inside the app. */
   reducedMotion: boolean;
+  /** Per-module enable/disable overrides keyed by module id (missing key = enabled). */
+  enabledModules: Record<string, boolean>;
 }
 
 export const PREFERENCES_STORAGE_KEY = 'little-learners:preferences';
-export const PREFERENCES_VERSION = 2;
+export const PREFERENCES_VERSION = 3;
 
 export const DEFAULT_PREFERENCES: ParentPreferences = {
   version: PREFERENCES_VERSION,
@@ -56,7 +58,12 @@ export const DEFAULT_PREFERENCES: ParentPreferences = {
   countingObjectId: 'apple',
   showBothCases: true,
   reducedMotion: false,
+  enabledModules: {},
 };
+
+export function isModuleEnabled(preferences: Pick<ParentPreferences, 'enabledModules'>, moduleId: string): boolean {
+  return preferences.enabledModules[moduleId] !== false;
+}
 
 function clampUnit(value: unknown, fallback: number): number {
   if (typeof value !== 'number' || Number.isNaN(value)) {
@@ -72,9 +79,20 @@ function clampDelay(value: unknown): number {
   return Math.min(10000, Math.max(2000, Math.round(value)));
 }
 
+function sanitizeEnabledModules(raw: unknown): Record<string, boolean> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const result: Record<string, boolean> = {};
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (typeof value === 'boolean') {
+      result[key] = value;
+    }
+  }
+  return result;
+}
+
 function sanitizePreferences(raw: unknown): ParentPreferences {
   if (!raw || typeof raw !== 'object') {
-    return { ...DEFAULT_PREFERENCES };
+    return { ...DEFAULT_PREFERENCES, enabledModules: {} };
   }
   const obj = raw as Partial<ParentPreferences>;
   const themeId =
@@ -93,7 +111,6 @@ function sanitizePreferences(raw: unknown): ParentPreferences {
       : DEFAULT_PREFERENCES.quizDifficulty;
 
   const volume = clampUnit(obj.volume, DEFAULT_PREFERENCES.volume);
-  // Migrate v1 preferences that only stored `volume`.
   const hasLegacyVolumeOnly =
     obj.volume !== undefined && obj.speechVolume === undefined && obj.sfxVolume === undefined;
   const speechVolume = hasLegacyVolumeOnly
@@ -139,18 +156,19 @@ function sanitizePreferences(raw: unknown): ParentPreferences {
       typeof obj.showBothCases === 'boolean' ? obj.showBothCases : DEFAULT_PREFERENCES.showBothCases,
     reducedMotion:
       typeof obj.reducedMotion === 'boolean' ? obj.reducedMotion : DEFAULT_PREFERENCES.reducedMotion,
+    enabledModules: sanitizeEnabledModules(obj.enabledModules),
   };
 }
 
 export function loadPreferences(storage?: Storage): ParentPreferences {
   try {
     const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
-    if (!target) return { ...DEFAULT_PREFERENCES };
+    if (!target) return { ...DEFAULT_PREFERENCES, enabledModules: {} };
     const raw = target.getItem(PREFERENCES_STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_PREFERENCES };
+    if (!raw) return { ...DEFAULT_PREFERENCES, enabledModules: {} };
     return sanitizePreferences(JSON.parse(raw));
   } catch {
-    return { ...DEFAULT_PREFERENCES };
+    return { ...DEFAULT_PREFERENCES, enabledModules: {} };
   }
 }
 
@@ -171,5 +189,5 @@ export function clearPreferences(storage?: Storage): ParentPreferences {
   } catch {
     // Ignore storage errors gracefully.
   }
-  return { ...DEFAULT_PREFERENCES };
+  return { ...DEFAULT_PREFERENCES, enabledModules: {} };
 }

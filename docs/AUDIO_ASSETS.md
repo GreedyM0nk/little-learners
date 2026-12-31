@@ -1,40 +1,27 @@
-# Audio Assets Guide
+# Audio Assets Guide (Phase 3)
 
-Little Learners uses a centralized, offline-friendly audio service (`src/core/audio/audioService.ts`) that layers three playback tiers:
+Little Learners uses a centralized, offline-friendly audio service (`src/core/audio/audioService.ts`) with three playback tiers:
 
-1. **Local Recorded Audio Files** (Howler.js) — when `AudioReference.file` is set and the file exists.
-2. **Offline Browser Speech Synthesis** (`window.speechSynthesis`) — automatic fallback using the active language pack's BCP-47 `locale`.
-3. **Synthesized Web Audio Chime** — gentle fallback when speech synthesis is unavailable.
+1. **Local Recorded Audio Files** (Howler.js) — when `AudioReference.file` is set and present.
+2. **Offline Browser Speech Synthesis** (`window.speechSynthesis`) — fallback using the active language pack's BCP-47 `locale`.
+3. **Synthesized Web Audio Chime** — gentle fallback if speech synthesis is unavailable.
 
-## Bundled Core Sound Effects (Active Now)
+## Bundled Core Sound Effects
 
-All core SFX WAV files are generated locally by `npm run generate:assets` and verified by `npm run verify:assets`:
+Verified automatically by `npm run verify:assets`:
 
-| SFX Name | File Path | Purpose |
-| --- | --- | --- |
-| `tap` | `/assets/audio/sfx/tap.wav` | Gentle UI button tap |
-| `pop` | `/assets/audio/sfx/pop.wav` | Friendly letter / number pop |
-| `flip` | `/assets/audio/sfx/flip.wav` | Card navigation & clear |
-| `bump` | `/assets/audio/sfx/bump.wav` | Soft boundary nudge |
-| `retry` | `/assets/audio/sfx/retry.wav` | Warm, encouraging two-note retry cue (never harsh) |
-| `chime` | `/assets/audio/sfx/chime.wav` | Phonic & replay chime |
-| `success` | `/assets/audio/sfx/success.wav` | Cheerful celebration chord |
+`tap.wav`, `pop.wav`, `flip.wav`, `bump.wav`, `retry.wav`, `chime.wav`, `success.wav` in `/assets/audio/sfx/`.
 
-## Optional Recorded Speech Manifest
+## Optional Recorded Speech Manifest (`public/assets/audio/audio-manifest.json`)
 
-The complete list of 107 optional English pronunciation clips is tracked in [`public/assets/audio/audio-manifest.json`](../public/assets/audio/audio-manifest.json):
+Tracks **136 optional English pronunciation clips**:
 
-- **Alphabet Letters (`26` files)**: `/assets/audio/en/alphabet/letter-a.mp3` … `letter-z.mp3`
-- **Alphabet Words (`26` files)**: `/assets/audio/en/alphabet/word-a.mp3` … `word-z.mp3`
-- **Alphabet Phonics (`26` files)**: `/assets/audio/en/alphabet/phonic-a.mp3` … `phonic-z.mp3`
-- **Calculator Numbers (`21` files)**: `/assets/audio/en/calculator/number-0.mp3` … `number-20.mp3`
-- **Calculator Operators (`5` files)**: `/assets/audio/en/calculator/op-add.mp3`, `op-subtract.mp3`, `op-equals.mp3`, `op-clear.mp3`, `op-backspace.mp3`
-- **Calculator Messages (`3` files)**: `/assets/audio/en/calculator/msg-negative-blocked.mp3`, `msg-max-exceeded.mp3`, `msg-cleared.mp3`
+- **Alphabet** (`78` clips): letters (`a–z`), words, phonics.
+- **Colors** (`10` clips): `/assets/audio/en/colors/color-*.mp3`
+- **Shapes** (`8` clips): `/assets/audio/en/shapes/shape-*.mp3`
+- **Numbers** (`21` clips): `/assets/audio/en/numbers/number-0.mp3` … `number-20.mp3`
+- **Calculator Operators & Messages** (`8` clips): `add`, `subtract`, `equals`, `clear`, `backspace`, `negative-blocked`, `max-exceeded`, `cleared`.
+- **Quiz Prompts** (`6` clips): `count-instruction`, `find-letter`, `find-color`, `find-shape`, `find-number`, `sequence-next`.
+- **Encouragement Phrases** (`5` clips): `yay-did-it`, `wonderful-job`, `hooray-found-it`, `good-try`, `almost-look`.
 
-### How to Enable Recorded Speech Files
-
-1. Record or supply short, normalized mono MP3 or OGG clips (recommended: 44.1 kHz, 64–96 kbps, warm toddler-friendly pacing).
-2. Place them under `public/assets/audio/<lang>/...` matching the manifest paths.
-3. Add `file: '/assets/audio/en/alphabet/letter-a.mp3'` to the corresponding `AudioReference` in `src/languages/packs/en/index.ts`.
-4. Add `assets/audio/**/*.mp3` to `includeAssets` in `vite.config.ts` if needed (Workbox `globPatterns` already caches `mp3` and `ogg`).
-5. Run `npm run verify:assets && npm run build`.
+> **Important for New Language Packs**: Browser `speechSynthesis` is useful for development, but **verified native-speaker recorded pronunciations** should be supplied before releasing Bengali, Hindi, or any additional language pack in production.
