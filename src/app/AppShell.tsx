@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { useApp } from './AppContext';
 import { moduleRegistry } from '@/core/modules/registry';
 import { audioService } from '@/core/audio/audioService';
+import { PAGE_TRANSITION } from '@/core/animation/presets';
 import { MascotFace } from '@/shared/components/MascotFace';
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -96,9 +97,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main className="mx-auto w-full max-w-5xl flex-1 px-3 py-4 sm:px-6 sm:py-6 pb-24 sm:pb-10">
         <motion.div
           key={location.pathname}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.22, ease: 'easeOut' }}
+          initial={PAGE_TRANSITION.initial}
+          animate={PAGE_TRANSITION.animate}
+          transition={PAGE_TRANSITION.transition}
         >
           {children}
         </motion.div>
@@ -106,7 +107,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Mobile-first icon navigation dock */}
       <nav
-        aria-label="Activities"
+        aria-label={t('app.activitiesNavLabel')}
         className="safe-bottom fixed bottom-0 left-0 right-0 z-30 border-t-2 border-[var(--ll-border)] bg-[color-mix(in_srgb,var(--ll-surface)_95%,transparent)] backdrop-blur-md sm:static sm:border-t-0 sm:bg-transparent sm:backdrop-blur-none sm:pb-5"
       >
         <div className="mx-auto flex max-w-md items-center justify-around gap-2 px-3 py-2 sm:rounded-full sm:border-2 sm:border-[var(--ll-border)] sm:bg-[var(--ll-surface)] sm:shadow-sm">

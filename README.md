@@ -1,10 +1,19 @@
 # Little Learners
 
-A playful, modular, offline-ready, ad-free educational web application for toddlers aged 2–5. Version 1 includes:
+A playful, modular, offline-ready, ad-free educational web application for toddlers aged 2–5.
 
-- **ABC Alphabet**: All 26 English letters (`A–Z`) with custom local SVG illustrations, grid & flashcard modes, uppercase/lowercase toggle, next/previous navigation, keyboard arrow support, and separate buttons for **Letter**, **Word**, **Phonic Sound**, and **Hear All**.
-- **Talking Calculator**: Big colorful buttons (`0–10`), `+`, `−`, `=`, `C`, spoken numbers/operators/results, visual counting objects, and **Toddler-safe mode** that prevents negative results.
-- **Parent Settings**: Master volume, spoken voice & sound effect toggles, difficulty (`Toddler` / `Explorer`), counting objects toggle, both-cases toggle, language selector, color themes (`Sunny`, `Sky`, `Meadow`), reset defaults, and offline readiness status.
+## What’s Included (Phase 2)
+
+- **ABC Alphabet (`Explore`, `Card`, `Game`)**:
+  - **Explore Mode**: All 26 English letters (`A–Z`) in a colorful, responsive grid with custom local SVG illustrations and uppercase/lowercase support.
+  - **Interactive Flashcard Mode**: Large letter pairs (`A a`), custom illustrations, separate **Letter**, **Word**, **Sound (Phonic)**, and **Hear All** replay buttons, friendly card animations, keyboard arrows, optional **auto-pronunciation**, and optional parent-controlled **auto-progression** with pause/play control.
+  - **Letter Recognition Game**: Powered by a reusable, non-punishing quiz engine (`src/core/quiz/engine.ts`). Supports **Beginner** (2 choices), **Intermediate** (3 choices), and **Advanced** (4 choices), gentle encouragement and retry on incorrect answers, cheerful celebration + sparkles on correct answers, optional hint card, and zero timers or penalties.
+- **Talking Calculator (`Keypad`, `Count & See`)**:
+  - **Learning (Keypad) Mode**: Big colorful buttons (`0–10`), `+`, `−`, `=`, **Backspace**, and **Clear** (`C`); spoken numbers, operators, and complete equations; animated results; and **Toddler-safe mode** preventing negative results.
+  - **Visual Counting (`Count & See`) Mode**: Displays full equations using configurable child-friendly objects (apples, balls, stars, hearts, flowers, ducks) — e.g., `2 + 3 = 5` shows 2 apples + 3 apples = 5 apples. Supports addition and subtraction for results `0–10`, quick example chips, gentle subtraction highlighting, and a parent toggle to enable or disable the mode.
+- **Centralized Audio System**: Separate **Speech** and **Sound Effects** volume sliders, semantic playback helpers, anti-overlap speech guards, replay support, gentle `retry` SFX, browser autoplay unlock, and graceful fallback from local recorded MP3/OGG files → offline Web Speech API → gentle Web Audio chime.
+- **Shared Animation System**: Reusable Framer Motion presets (`src/core/animation/presets.ts`) with gentle toy-like springs, star/sparkle celebrations, non-punishing retry nudges, and full support for both OS `prefers-reduced-motion` and parent **Reduced Animations** preference.
+- **Parent Settings**: Separate speech & SFX volume sliders, voice/SFX toggles, auto-pronunciation, auto-progression, 3-tier letter game difficulty, calculator safety mode, visual counting mode toggle, letter case toggle, reduced animations toggle, language selector, color themes (`Sunny`, `Sky`, `Meadow`), reset defaults, and offline status.
 
 > **Privacy First**: Zero backend, zero login, zero ads, zero tracking, zero runtime AI or external font/API requests. All preferences stay locally on the device.
 
@@ -14,12 +23,39 @@ A playful, modular, offline-ready, ad-free educational web application for toddl
 
 - React 19 + TypeScript (strict)
 - Vite 6 + Tailwind CSS v4
-- React Router v7
+- React Router v7 (with `<Suspense>` ready for lazy-loaded modules)
 - `i18next` + `react-i18next`
-- Framer Motion (`<MotionConfig reducedMotion="user">`)
+- Framer Motion (`<MotionConfig reducedMotion>`)
 - Howler.js + Web Audio API fallback + offline Web Speech API fallback
 - `vite-plugin-pwa` (Workbox offline caching)
 - Vitest + React Testing Library + Playwright
+
+---
+
+## Project Structure
+
+```text
+src/
+├── app/                   # App shell, routes, context, HomePage, ParentSettingsPage
+├── core/
+│   ├── animation/         # Shared Framer Motion presets (presets.ts)
+│   ├── assets/            # Asset manifest resolver & AudioReference types
+│   ├── audio/             # Centralized AudioService (speech/SFX volumes, replay, fallback)
+│   ├── i18n/              # i18next setup & document lang/dir/font syncing
+│   ├── modules/           # Declarative ModuleRegistry & built-in registrations
+│   ├── progress/          # Privacy-safe NoopProgressTracker contract
+│   ├── quiz/              # Reusable generic multiple-choice quiz engine
+│   ├── storage/           # Versioned localStorage ParentPreferences (v2 + v1 migration)
+│   └── theme/             # Sunny / Sky / Meadow theme tokens
+├── languages/
+│   ├── packs/en/          # Complete English language pack (letters, phonics, quiz, calc)
+│   ├── registry.ts        # LanguagePack registry
+│   └── types.ts           # Full TypeScript contracts for multi-script packs
+├── modules/
+│   ├── alphabet/          # Explore grid, Flashcard, and LetterQuizGame
+│   └── calculator/        # Pure engine, Keypad, CountingObjects, VisualCountingEquation
+└── shared/components/     # BigButton, PlayCard, CelebrateBurst, GentleEncouragement, MascotFace
+```
 
 ---
 
@@ -45,7 +81,7 @@ npm run typecheck
 npm test
 ```
 
-Playwright end-to-end tests (install browser binaries once if needed):
+Playwright end-to-end tests (uses installed Chromium or set `PW_CHANNEL=chrome` for system Chrome):
 
 ```bash
 npx playwright install chromium
@@ -54,82 +90,58 @@ npm run test:e2e
 
 ---
 
-## How to Add a New Learning Module
+## How to Create a New Learning Module
 
 1. Create a folder under `src/modules/<your-module>/`, for example `src/modules/colors/`.
-2. Build your page component (`ColorsPage.tsx`) using shared toddler UI components (`BigButton`, `PlayCard`, `CelebrateBurst`) and `audioService`.
-3. Export a `LearningModuleDefinition` from `src/modules/colors/index.ts`:
-
-   ```ts
-   import { Palette } from 'lucide-react';
-   import type { LearningModuleDefinition } from '@/core/modules/types';
-   import { ColorsPage } from './ColorsPage';
-
-   export const colorsModule: LearningModuleDefinition = {
-     id: 'colors',
-     route: '/colors',
-     order: 3,
-     titleKey: 'modules.colors.title',
-     shortTitleKey: 'modules.colors.shortTitle',
-     descriptionKey: 'modules.colors.description',
-     icon: Palette,
-     accentColor: '#FF85B3',
-     accentDark: '#D45285',
-     accentTint: '#FFF0F6',
-     component: ColorsPage,
-   };
-   ```
-
-4. Register it in `src/core/modules/registerBuiltIns.ts`:
+2. Build your page component (`ColorsPage.tsx`) using shared components (`BigButton`, `PlayCard`, `CelebrateBurst`, `GentleEncouragement`), animation presets (`src/core/animation/presets.ts`), and `audioService`.
+3. Optionally reuse `createQuizRound` / `evaluateQuizAnswer` from `src/core/quiz/engine.ts` for any matching or recognition game.
+4. Export a `LearningModuleDefinition` from `src/modules/colors/index.ts` (you may wrap the page in `React.lazy` — `AppRoutes` already wraps routes in `<Suspense>`).
+5. Register it in `src/core/modules/registerBuiltIns.ts`:
 
    ```ts
    moduleRegistry.register(colorsModule);
    ```
 
-5. Add matching translation keys (`modules.colors.*`) to each language pack in `src/languages/packs/`.
+6. Add matching translation keys (`modules.colors.*`) to each language pack in `src/languages/packs/`.
 
-Routes, Home launcher tiles, and the mobile navigation dock update automatically.
+Routes, Home launcher tiles, and the navigation dock update automatically.
 
 ---
 
-## How to Add a New Language Pack
+## How to Add a New Language Pack (e.g., Hindi or Bengali)
 
-1. Create `src/languages/packs/<code>/index.ts` implementing the `LanguagePack` interface from `src/languages/types.ts`.
-   - Set `locale` (e.g., `"es-ES"`, `"ar-SA"`, `"hi-IN"`).
+1. Create `src/languages/packs/<code>/index.ts` implementing `LanguagePack` from `src/languages/types.ts`.
+   - Set `locale` (e.g., `"hi-IN"`, `"bn-IN"`).
    - Configure `script`:
      - `direction`: `'ltr'` or `'rtl'`
-     - `hasCase`: `false` for unicase scripts (Arabic, Hindi, Japanese, etc.)
-     - `gridColumns`: tuned to the script's letter count
-     - `fontFamily`: optional script-friendly local font stack
-   - Provide `translations`, `alphabet.letters`, and `calculator` speech references.
-2. Register the pack during startup in `src/core/i18n/index.ts` (or call `registerLanguagePack(spanishPack)`).
-3. It will automatically appear in **Parent Settings → Language Pack**. Changing it updates `i18next`, `<html lang>`, `<html dir>`, Alphabet letters, and Calculator speech.
+     - `hasCase`: `false` for unicase scripts (Hindi, Bengali, Arabic, Japanese, etc.)
+     - `gridColumns`: tuned to the script's letter count (never assumes 26!)
+     - `fontFamily`: optional script-friendly font stack (applied automatically via `--ll-script-font`)
+   - Provide `translations`, `alphabet.letters`, `alphabet.quiz` (`promptTemplate` with `{{letter}}`, `successPhrases`, `retryPhrases`), and `calculator` speech + `countingSymbols`.
+2. Register the pack in `src/core/i18n/index.ts` via `registerLanguagePack(hindiPack)`.
+3. It will automatically appear in **Parent Settings → Language Pack**.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/AUDIO_ASSETS.md](docs/AUDIO_ASSETS.md) for complete Hindi/Bengali examples and audio asset conventions.
 
 ---
 
-## How to Add Images and Audio
+## How to Register Audio Assets & Illustrations
 
-1. Place optimized images under `public/assets/alphabet/<code>/` (SVG or WebP recommended).
-2. Place optional recorded voice files (MP3/OGG/WebM) under `public/assets/audio/<code>/` and reference them via `audio.<slot>.file` in your language pack.
-   - When `file` is omitted, `AudioService` automatically falls back to offline browser `speechSynthesis` (and then a gentle Web Audio chime if speech isn't supported).
-3. To regenerate the default English SVGs, tiny WAV SFX, PWA PNG icons, and `public/assets/manifest.json`:
-
-   ```bash
-   npm run generate:assets
-   npm run verify:assets
-   ```
-
-`npm run build` automatically runs `npm run verify:assets` so missing files are caught immediately.
+- **Illustrations**: Place optimized SVGs or WebPs under `public/assets/alphabet/<code>/` and reference them in the language pack (`imagePath` + `imageAssetId`). Run `npm run generate:assets` / `npm run verify:assets`.
+- **Core SFX**: Bundled WAV files live in `public/assets/audio/sfx/` (`tap.wav`, `pop.wav`, `flip.wav`, `bump.wav`, `retry.wav`, `chime.wav`, `success.wav`).
+- **Optional Speech Recordings**: See `public/assets/audio/audio-manifest.json` and [docs/AUDIO_ASSETS.md](docs/AUDIO_ASSETS.md) for the exact expected file paths for recorded voice packs.
 
 ---
 
-## Deploying
+## How to Extend the Quiz Engine & Calculator
 
-This app compiles to pure static files in `dist/` and works on any static host (Cloudflare Pages, Netlify, Vercel, GitHub Pages, S3/CloudFront):
+- **Quiz Engine (`src/core/quiz/engine.ts`)**: Pass any array of items + `getId` selector + `difficulty` (`beginner` = 2, `intermediate` = 3, `advanced` = 4) to `createQuizRound()`. Handle clicks with `evaluateQuizAnswer()`.
+- **Calculator (`src/modules/calculator/engine.ts`)**: Add new operators to `CalculatorOperator`, define their evaluation branch in `evaluateCalculator()`, and add matching localized speech entries in `CalculatorSpeechPack.operators`. To add new counting objects (e.g., bananas, cats, cars), add an entry to `countingSymbols` in the language pack and a matching inline SVG case in `CountingObjectIcon.tsx`.
 
-1. Run `npm run build`.
-2. Deploy the `dist/` directory.
-3. Configure SPA fallback so unknown paths rewrite to `/index.html` (required for React Router routes like `/alphabet`, `/calculator`, and `/settings`).
-4. Ensure HTTPS is enabled so the PWA service worker can register and cache assets for offline play.
+---
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full architecture overview.
+## Known Limitations & Recommended Phase 3
+
+- Recorded human voice MP3/OGG files for English letters, words, phonics, and numbers are not yet supplied (listed in `public/assets/audio/audio-manifest.json`); browser `speechSynthesis` provides offline speech fallback.
+- `package.json` does not currently include an ESLint script (strict TypeScript checking via `tsc -b --noEmit` is used).
+- **Recommended Phase 3**: Supply warm studio-recorded English voice assets, add first additional language packs (Hindi/Bengali/Spanish), and add **Colors & Shapes** and **Numbers 1–20** learning modules reusing the Phase 2 quiz engine and audio/animation systems.

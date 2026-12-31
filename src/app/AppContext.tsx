@@ -48,6 +48,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [preferences.themeId]);
 
   useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (preferences.reducedMotion) {
+      document.documentElement.setAttribute('data-reduced-motion', 'true');
+    } else {
+      document.documentElement.removeAttribute('data-reduced-motion');
+    }
+  }, [preferences.reducedMotion]);
+
+  useEffect(() => {
     applyDocumentLanguage(activeLanguage);
     initI18n(activeLanguage.code);
   }, [activeLanguage]);
@@ -55,11 +64,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     audioService.configure({
       volume: preferences.volume,
+      speechVolume: preferences.speechVolume,
+      sfxVolume: preferences.sfxVolume,
       sfxEnabled: preferences.sfxEnabled,
       voiceEnabled: preferences.voiceEnabled,
       locale: activeLanguage.locale,
     });
-  }, [preferences.volume, preferences.sfxEnabled, preferences.voiceEnabled, activeLanguage.locale]);
+  }, [
+    preferences.volume,
+    preferences.speechVolume,
+    preferences.sfxVolume,
+    preferences.sfxEnabled,
+    preferences.voiceEnabled,
+    activeLanguage.locale,
+  ]);
 
   useEffect(() => {
     savePreferences(preferences);

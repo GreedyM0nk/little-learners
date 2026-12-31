@@ -369,6 +369,12 @@ const SFX_DEFS = {
   pop: synthTone(0.11, (t, d) => Math.sin(2 * Math.PI * (340 + 420 * (t / d)) * t) * Math.sin(Math.PI * (t / d)) * 0.45),
   flip: synthTone(0.14, (t, d) => Math.sin(2 * Math.PI * (420 + 210 * (t / d)) * t) * Math.sin(Math.PI * (t / d)) * 0.35),
   bump: synthTone(0.19, (t, d) => Math.sin(2 * Math.PI * (220 - 80 * (t / d)) * t) * Math.exp(-t * 14) * 0.45),
+  retry: synthTone(0.28, (t) => {
+    const f = t < 0.12 ? 329.63 : 392.0;
+    const localT = t < 0.12 ? t : t - 0.12;
+    const env = Math.sin(Math.min(1, localT / 0.14) * Math.PI) * Math.exp(-localT * 6);
+    return (Math.sin(2 * Math.PI * f * t) * 0.8 + Math.sin(4 * Math.PI * f * t) * 0.12) * env * 0.35;
+  }),
   chime: synthTone(0.35, (t) => {
     const env = Math.exp(-t * 7);
     const f = t < 0.09 ? 523.25 : t < 0.18 ? 659.25 : 783.99;

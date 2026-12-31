@@ -4,6 +4,7 @@ import { RotateCcw, ShieldCheck, Volume2, Palette, Sparkles, Check } from 'lucid
 import { useApp } from './AppContext';
 import { THEMES } from '@/core/theme/themes';
 import { audioService } from '@/core/audio/audioService';
+import type { QuizDifficultyLevel } from '@/core/storage/preferences';
 import { PlayCard } from '@/shared/components/PlayCard';
 import { BigButton } from '@/shared/components/BigButton';
 
@@ -49,6 +50,41 @@ function ToggleRow({
   );
 }
 
+function VolumeSlider({
+  id,
+  label,
+  value,
+  onChange,
+  testId,
+}: {
+  id: string;
+  label: string;
+  value: number;
+  onChange: (next: number) => void;
+  testId: string;
+}) {
+  const percent = Math.round(value * 100);
+  return (
+    <div className="mb-4">
+      <div className="mb-2 flex items-center justify-between font-bold text-[var(--ll-ink)]">
+        <label htmlFor={id}>{label}</label>
+        <span data-testid={`${testId}-value`}>{percent}%</span>
+      </div>
+      <input
+        id={id}
+        data-testid={testId}
+        type="range"
+        min={0}
+        max={100}
+        step={5}
+        value={percent}
+        onChange={(e) => onChange(Number(e.target.value) / 100)}
+        className="h-3 w-full accent-[var(--ll-primary)] cursor-pointer"
+      />
+    </div>
+  );
+}
+
 export function ParentSettingsPage() {
   const { t } = useTranslation();
   const {
@@ -68,9 +104,19 @@ export function ParentSettingsPage() {
   };
 
   const handleTestSound = () => {
-    audioService.playSfx('success');
+    audioService.playSuccess();
     void audioService.speak(t('home.greeting'), { locale: activeLanguage.locale });
   };
+
+  const quizOptions: Array<{ id: QuizDifficultyLevel; label: string; desc: string }> = [
+    { id: 'beginner', label: t('settings.quizBeginner'), desc: t('settings.quizBeginnerDesc') },
+    {
+      id: 'intermediate',
+      label: t('settings.quizIntermediate'),
+      desc: t('settings.quizIntermediateDesc'),
+    },
+    { id: 'advanced', label: t('settings.quizAdvanced'), desc: t('settings.quizAdvancedDesc') },
+  ];
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
@@ -90,22 +136,21 @@ export function ParentSettingsPage() {
           <h2 className="font-display text-xl font-extrabold">{t('settings.soundSection')}</h2>
         </div>
 
-        <div className="mb-4">
-          <div className="mb-2 flex items-center justify-between font-bold text-[var(--ll-ink)]">
-            <label htmlFor="master-volume">{t('settings.volume')}</label>
-            <span data-testid="volume-value">{Math.round(preferences.volume * 100)}%</span>
-          </div>
-          <input
-            id="master-volume"
-            type="range"
-            min={0}
-            max={100}
-            step={5}
-            value={Math.round(preferences.volume * 100)}
-            onChange={(e) => updatePreferences({ volume: Number(e.target.value) / 100 })}
-            className="h-3 w-full accent-[var(--ll-primary)] cursor-pointer"
-          />
-        </div>
+        <VolumeSlider
+          id="speech-volume"
+          label={t('settings.speechVolume')}
+          value={preferences.speechVolume}
+          onChange={(speechVolume) => updatePreferences({ speechVolume, volume: speechVolume })}
+          testId="speech-volume"
+        />
+
+        <VolumeSlider
+          id="sfx-volume"
+          label={t('settings.sfxVolume')}
+          value={preferences.sfxVolume}
+          onChange={(sfxVolume) => updatePreferences({ sfxVolume })}
+          testId="sfx-volume"
+        />
 
         <ToggleRow
           label={t('settings.voiceLabel')}
@@ -121,6 +166,20 @@ export function ParentSettingsPage() {
           onChange={(sfxEnabled) => updatePreferences({ sfxEnabled })}
           testId="toggle-sfx"
         />
+        <ToggleRow
+          label={t('settings.autoPronounce')}
+          description={t('settings.autoPronounceDesc')}
+          checked={preferences.autoPronounce}
+          onChange={(autoPronounce) => updatePreferences({ autoPronounce })}
+          testId="toggle-auto-pronounce"
+        />
+        <ToggleRow
+          label={t('settings.autoAdvance')}
+          description={t('settings.autoAdvanceDesc')}
+          checked={preferences.autoAdvance}
+          onChange={(autoAdvance) => updatePreferences({ autoAdvance })}
+          testId="toggle-auto-advance"
+        />
 
         <div className="mt-4">
           <BigButton
@@ -129,6 +188,7 @@ export function ParentSettingsPage() {
             color="var(--ll-secondary)"
             shadowColor="var(--ll-secondary-dark)"
             onClick={handleTestSound}
+            data-testid="test-sound"
           >
             <Volume2 className="h-5 w-5" aria-hidden="true" />
             {t('settings.testSound')}
@@ -143,6 +203,46 @@ export function ParentSettingsPage() {
           <h2 className="font-display text-xl font-extrabold">{t('settings.learningSection')}</h2>
         </div>
 
+        {/* Quiz difficulty (3 tiers) */}
+        <div className="mb-5">
+          <div className="font-display text-lg font-bold text-[var(--ll-ink)]">
+            {t('settings.quizDifficulty')}
+          </div>
+          <p className="mb-2 text-sm font-semibold text-[var(--ll-ink-muted)]">
+            {t('settings.quizDifficultyDesc')}
+          </p>
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {quizOptions.map((opt) => {
+              const selected = preferences.quizDifficulty === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    updatePreferences({ quizDifficulty: opt.id });
+                    audioService.playUiTap();
+                  }}
+                  aria-pressed={selected}
+                  data-testid={`quiz-difficulty-${opt.id}`}
+                  className="toy-press rounded-2xl border-2 p-3 text-start cursor-pointer"
+                  style={{
+                    backgroundColor: selected ? 'var(--ll-surface-soft)' : 'var(--ll-surface)',
+                    borderColor: selected ? 'var(--ll-primary)' : 'var(--ll-border)',
+                    boxShadow: selected ? '0 4px 0 var(--ll-primary)' : '0 4px 0 var(--ll-border)',
+                  }}
+                >
+                  <div className="flex items-center justify-between gap-1 font-display text-base font-extrabold text-[var(--ll-ink)]">
+                    <span>{opt.label}</span>
+                    {selected && <Check className="h-4 w-4 text-[var(--ll-primary-dark)]" />}
+                  </div>
+                  <p className="mt-0.5 text-xs font-bold text-[var(--ll-ink-muted)]">{opt.desc}</p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Calculator mode */}
         <div className="mb-4">
           <div className="mb-2 font-display text-lg font-bold text-[var(--ll-ink)]">
             {t('settings.difficulty')}
@@ -156,7 +256,7 @@ export function ParentSettingsPage() {
                   type="button"
                   onClick={() => {
                     updatePreferences({ difficulty: level });
-                    audioService.playSfx('tap');
+                    audioService.playUiTap();
                   }}
                   aria-pressed={selected}
                   data-testid={`difficulty-${level}`}
@@ -183,6 +283,13 @@ export function ParentSettingsPage() {
         </div>
 
         <ToggleRow
+          label={t('settings.visualCountingMode')}
+          description={t('settings.visualCountingModeDesc')}
+          checked={preferences.visualCountingMode}
+          onChange={(visualCountingMode) => updatePreferences({ visualCountingMode })}
+          testId="toggle-visual-counting"
+        />
+        <ToggleRow
           label={t('settings.showCounting')}
           description={t('settings.showCountingDesc')}
           checked={preferences.showCountingObjects}
@@ -195,6 +302,13 @@ export function ParentSettingsPage() {
           checked={preferences.showBothCases}
           onChange={(showBothCases) => updatePreferences({ showBothCases })}
           testId="toggle-cases"
+        />
+        <ToggleRow
+          label={t('settings.reducedMotion')}
+          description={t('settings.reducedMotionDesc')}
+          checked={preferences.reducedMotion}
+          onChange={(reducedMotion) => updatePreferences({ reducedMotion })}
+          testId="toggle-reduced-motion"
         />
       </PlayCard>
 
@@ -239,7 +353,7 @@ export function ParentSettingsPage() {
                   type="button"
                   onClick={() => {
                     updatePreferences({ themeId: theme.id });
-                    audioService.playSfx('tap');
+                    audioService.playUiTap();
                   }}
                   aria-pressed={active}
                   data-testid={`theme-${theme.id}`}
@@ -280,7 +394,7 @@ export function ParentSettingsPage() {
           {t('settings.privacyText')}
         </p>
         <p className="mt-2 text-sm font-bold text-[var(--ll-mint-dark)]">
-          {t('settings.offlineStatus')} ({isOnline ? 'Online' : t('app.offlineReady')})
+          {t('settings.offlineStatus')} ({isOnline ? t('app.onlineLabel') : t('app.offlineReady')})
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-3">

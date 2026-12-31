@@ -29,6 +29,24 @@ test.describe('Responsive layout matrix', () => {
             () => document.documentElement.scrollWidth > window.innerWidth + 1
           );
           expect(cardOverflow, `Overflow detected on /alphabet card at ${vp.name}`).toBe(false);
+
+          await page.getByTestId('mode-quiz').click();
+          await expect(page.getByTestId('letter-quiz')).toBeVisible();
+          const quizOverflow = await page.evaluate(
+            () => document.documentElement.scrollWidth > window.innerWidth + 1
+          );
+          expect(quizOverflow, `Overflow detected on /alphabet quiz at ${vp.name}`).toBe(false);
+        }
+
+        if (route === '/calculator') {
+          await page.getByTestId('calc-mode-visual').click();
+          await page.getByTestId('quick-ex-2-add-3').click();
+          const visualOverflow = await page.evaluate(
+            () => document.documentElement.scrollWidth > window.innerWidth + 1
+          );
+          expect(visualOverflow, `Overflow detected on /calculator visual mode at ${vp.name}`).toBe(
+            false
+          );
         }
       }
     });

@@ -1,38 +1,63 @@
+import { Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
-import { AppProvider } from './AppContext';
+import { useTranslation } from 'react-i18next';
+import { AppProvider, useApp } from './AppContext';
 import { AppShell } from './AppShell';
 import { HomePage } from './HomePage';
 import { ParentSettingsPage } from './ParentSettingsPage';
 import { moduleRegistry } from '@/core/modules/registry';
 
+function ModuleLoadingFallback() {
+  const { t } = useTranslation();
+  return (
+    <div
+      className="flex min-h-48 items-center justify-center rounded-[2rem] border-2 border-[var(--ll-border)] bg-[var(--ll-surface)] p-8 text-center font-display text-lg font-bold text-[var(--ll-ink-muted)]"
+      role="status"
+      aria-live="polite"
+    >
+      {t('app.loadingModule')}
+    </div>
+  );
+}
+
 export function AppRoutes() {
   const modules = moduleRegistry.getAll();
 
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/settings" element={<ParentSettingsPage />} />
-      {modules.map((mod) => {
-        const Component = mod.component;
-        return <Route key={mod.id} path={`${mod.route}/*`} element={<Component />} />;
-      })}
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <Suspense fallback={<ModuleLoadingFallback />}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/settings" element={<ParentSettingsPage />} />
+        {modules.map((mod) => {
+          const Component = mod.component;
+          return <Route key={mod.id} path={`${mod.route}/*`} element={<Component />} />;
+        })}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
+  );
+}
+
+function MotionAwareShell() {
+  const { preferences } = useApp();
+
+  return (
+    <MotionConfig reducedMotion={preferences.reducedMotion ? 'always' : 'user'}>
+      <BrowserRouter>
+        <AppShell>
+          <AppRoutes />
+        </AppShell>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <AppProvider>
-        <BrowserRouter>
-          <AppShell>
-            <AppRoutes />
-          </AppShell>
-        </BrowserRouter>
-      </AppProvider>
-    </MotionConfig>
+    <AppProvider>
+      <MotionAwareShell />
+    </AppProvider>
   );
 }
 

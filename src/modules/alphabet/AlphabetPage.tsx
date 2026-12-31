@@ -1,23 +1,25 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Grid2X2, RectangleHorizontal } from 'lucide-react';
+import { Gamepad2, Grid2X2, RectangleHorizontal } from 'lucide-react';
 import { useApp } from '@/app/AppContext';
 import { audioService } from '@/core/audio/audioService';
 import { progressTracker } from '@/core/progress/types';
 import { AlphabetGrid } from './components/AlphabetGrid';
 import { LetterFlashcard } from './components/LetterFlashcard';
+import { LetterQuizGame } from './components/LetterQuizGame';
 
-type AlphabetMode = 'grid' | 'card';
+type AlphabetMode = 'grid' | 'card' | 'quiz';
 
 export function AlphabetPage() {
   const { t } = useTranslation();
-  const { activeLanguage, preferences } = useApp();
+  const { activeLanguage, preferences, updatePreferences } = useApp();
   const letters = activeLanguage.alphabet.letters;
   const script = activeLanguage.script;
 
   const [mode, setMode] = useState<AlphabetMode>('grid');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [celebrateKey, setCelebrateKey] = useState(0);
+  const [autoAdvancePaused, setAutoAdvancePaused] = useState(false);
 
   // Guard index when switching to a language pack with a different script length.
   const safeIndex = letters.length > 0 ? Math.min(selectedIndex, letters.length - 1) : 0;
@@ -31,8 +33,7 @@ export function AlphabetPage() {
     (entry = currentLetter) => {
       if (!entry) return;
       setCelebrateKey((k) => k + 1);
-      audioService.playSfx('pop');
-      void audioService.playReference(entry.audio.letter, activeLanguage.locale);
+      void audioService.playLetter(entry.audio.letter, activeLanguage.locale);
       void progressTracker.recordEvent({
         moduleId: 'alphabet',
         languageCode: activeLanguage.code,
@@ -47,8 +48,7 @@ export function AlphabetPage() {
     (entry = currentLetter) => {
       if (!entry) return;
       setCelebrateKey((k) => k + 1);
-      audioService.playSfx('tap');
-      void audioService.playReference(entry.audio.word, activeLanguage.locale);
+      void audioService.playWord(entry.audio.word, activeLanguage.locale);
       void progressTracker.recordEvent({
         moduleId: 'alphabet',
         languageCode: activeLanguage.code,
@@ -63,8 +63,7 @@ export function AlphabetPage() {
     (entry = currentLetter) => {
       if (!entry) return;
       setCelebrateKey((k) => k + 1);
-      audioService.playSfx('chime');
-      void audioService.playReference(entry.audio.phonic, activeLanguage.locale);
+      void audioService.playPhonic(entry.audio.phonic, activeLanguage.locale);
       void progressTracker.recordEvent({
         moduleId: 'alphabet',
         languageCode: activeLanguage.code,
@@ -79,7 +78,7 @@ export function AlphabetPage() {
     (entry = currentLetter) => {
       if (!entry) return;
       setCelebrateKey((k) => k + 1);
-      audioService.playSfx('success');
+      audioService.playSuccess();
       void audioService.playSequence(
         [entry.audio.letter, entry.audio.phonic, entry.audio.word],
         activeLanguage.locale
@@ -90,11 +89,14 @@ export function AlphabetPage() {
 
   const handleSelectTile = (idx: number) => {
     setSelectedIndex(idx);
+    setAutoAdvancePaused(false);
     setMode('card');
     const chosen = letters[idx];
     if (chosen) {
       audioService.playSfx('flip');
-      void audioService.playReference(chosen.audio.word, activeLanguage.locale);
+      if (preferences.autoPronounce) {
+        void audioService.playReference(chosen.audio.word, activeLanguage.locale);
+      }
       void progressTracker.recordEvent({
         moduleId: 'alphabet',
         languageCode: activeLanguage.code,
@@ -109,16 +111,31 @@ export function AlphabetPage() {
     const nextIdx = (safeIndex - 1 + letters.length) % letters.length;
     setSelectedIndex(nextIdx);
     audioService.playSfx('flip');
-    void audioService.playReference(letters[nextIdx].audio.letter, activeLanguage.locale);
-  }, [activeLanguage.locale, letters, safeIndex]);
+    if (preferences.autoPronounce) {
+      void audioService.playReference(letters[nextIdx].audio.letter, activeLanguage.locale);
+    }
+  }, [activeLanguage.locale, letters, preferences.autoPronounce, safeIndex]);
 
   const handleNext = useCallback(() => {
     if (letters.length === 0) return;
     const nextIdx = (safeIndex + 1) % letters.length;
     setSelectedIndex(nextIdx);
     audioService.playSfx('flip');
-    void audioService.playReference(letters[nextIdx].audio.letter, activeLanguage.locale);
-  }, [activeLanguage.locale, letters, safeIndex]);
+    if (preferences.autoPronounce) {
+      void audioService.playReference(letters[nextIdx].audio.letter, activeLanguage.locale);
+    }
+  }, [activeLanguage.locale, letters, preferences.autoPronounce, safeIndex]);
+
+  // Optional parent-controlled automatic flashcard progression.
+  useEffect(() => {
+    if (mode !== 'card' || !preferences.autoAdvance || autoAdvancePaused || letters.length <= 1) {
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      handleNext();
+    }, preferences.autoAdvanceDelayMs);
+    return () => window.clearTimeout(timer);
+  }, [autoAdvancePaused, handleNext, letters.length, mode, preferences.autoAdvance, preferences.autoAdvanceDelayMs]);
 
   useEffect(() => {
     if (mode !== 'card') return;
@@ -153,50 +170,67 @@ export function AlphabetPage() {
           </p>
         </div>
 
-        {/* Mode toggle */}
+        {/* Mode toggle: Explore / Card / Game */}
         <div
           className="inline-flex rounded-2xl border-2 border-[var(--ll-border)] bg-[var(--ll-surface)] p-1"
           role="group"
-          aria-label="Alphabet view mode"
+          aria-label={t('alphabet.viewModeLabel')}
         >
           <button
             type="button"
             onClick={() => {
-              audioService.playSfx('tap');
+              audioService.playUiTap();
               setMode('grid');
             }}
             aria-pressed={mode === 'grid'}
             data-testid="mode-grid"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 py-2 font-display text-sm font-bold cursor-pointer transition-colors"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 py-2 font-display text-sm font-bold cursor-pointer transition-colors sm:px-4"
             style={{
               backgroundColor: mode === 'grid' ? 'var(--ll-primary)' : 'transparent',
               color: mode === 'grid' ? '#ffffff' : 'var(--ll-ink-muted)',
             }}
           >
             <Grid2X2 className="h-4 w-4" aria-hidden="true" />
-            {t('alphabet.gridMode')}
+            <span>{t('alphabet.gridMode')}</span>
           </button>
           <button
             type="button"
             onClick={() => {
-              audioService.playSfx('tap');
+              audioService.playUiTap();
               setMode('card');
             }}
             aria-pressed={mode === 'card'}
             data-testid="mode-card"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 py-2 font-display text-sm font-bold cursor-pointer transition-colors"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 py-2 font-display text-sm font-bold cursor-pointer transition-colors sm:px-4"
             style={{
               backgroundColor: mode === 'card' ? 'var(--ll-primary)' : 'transparent',
               color: mode === 'card' ? '#ffffff' : 'var(--ll-ink-muted)',
             }}
           >
             <RectangleHorizontal className="h-4 w-4" aria-hidden="true" />
-            {t('alphabet.cardMode')}
+            <span>{t('alphabet.cardMode')}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              audioService.playUiTap();
+              setMode('quiz');
+            }}
+            aria-pressed={mode === 'quiz'}
+            data-testid="mode-quiz"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 py-2 font-display text-sm font-bold cursor-pointer transition-colors sm:px-4"
+            style={{
+              backgroundColor: mode === 'quiz' ? 'var(--ll-grape)' : 'transparent',
+              color: mode === 'quiz' ? '#ffffff' : 'var(--ll-ink-muted)',
+            }}
+          >
+            <Gamepad2 className="h-4 w-4" aria-hidden="true" />
+            <span>{t('alphabet.quizMode')}</span>
           </button>
         </div>
       </div>
 
-      {mode === 'grid' ? (
+      {mode === 'grid' && (
         <AlphabetGrid
           letters={letters}
           script={script}
@@ -204,7 +238,9 @@ export function AlphabetPage() {
           showBothCases={preferences.showBothCases}
           onSelect={handleSelectTile}
         />
-      ) : (
+      )}
+
+      {mode === 'card' && (
         <LetterFlashcard
           letter={currentLetter}
           script={script}
@@ -212,12 +248,30 @@ export function AlphabetPage() {
           total={letters.length}
           showBothCases={preferences.showBothCases}
           celebrateKey={celebrateKey}
+          reducedMotion={preferences.reducedMotion}
+          autoAdvanceEnabled={preferences.autoAdvance}
+          autoAdvancePaused={autoAdvancePaused}
+          onToggleAutoAdvancePause={() => {
+            audioService.playUiTap();
+            setAutoAdvancePaused((paused) => !paused);
+          }}
           onPrev={handlePrev}
           onNext={handleNext}
           onPlayLetter={() => speakLetter()}
           onPlayWord={() => speakWord()}
           onPlayPhonic={() => speakPhonic()}
           onPlayAll={() => speakAll()}
+        />
+      )}
+
+      {mode === 'quiz' && (
+        <LetterQuizGame
+          language={activeLanguage}
+          difficulty={preferences.quizDifficulty}
+          showBothCases={preferences.showBothCases}
+          autoPronounce={preferences.autoPronounce}
+          reducedMotion={preferences.reducedMotion}
+          onDifficultyChange={(quizDifficulty) => updatePreferences({ quizDifficulty })}
         />
       )}
     </div>

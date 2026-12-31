@@ -1,0 +1,764 @@
+{
+  "version": 2,
+  "note": "Optional recorded speech audio manifest. All core SFX WAVs are bundled in /assets/audio/sfx/*.wav and verified in public/assets/manifest.json. When these speech files are absent, AudioService falls back automatically to offline browser SpeechSynthesis (and then a gentle Web Audio chime).",
+  "sfxBundled": [
+    "/assets/audio/sfx/tap.wav",
+    "/assets/audio/sfx/pop.wav",
+    "/assets/audio/sfx/flip.wav",
+    "/assets/audio/sfx/bump.wav",
+    "/assets/audio/sfx/retry.wav",
+    "/assets/audio/sfx/chime.wav",
+    "/assets/audio/sfx/success.wav"
+  ],
+  "optionalSpeechAssets": [
+    {
+      "key": "alphabet.a.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-a.mp3",
+      "fallback": "A",
+      "required": false
+    },
+    {
+      "key": "alphabet.a.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-a.mp3",
+      "fallback": "A word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.a.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-a.mp3",
+      "fallback": "A phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.b.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-b.mp3",
+      "fallback": "B",
+      "required": false
+    },
+    {
+      "key": "alphabet.b.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-b.mp3",
+      "fallback": "B word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.b.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-b.mp3",
+      "fallback": "B phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.c.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-c.mp3",
+      "fallback": "C",
+      "required": false
+    },
+    {
+      "key": "alphabet.c.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-c.mp3",
+      "fallback": "C word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.c.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-c.mp3",
+      "fallback": "C phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.d.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-d.mp3",
+      "fallback": "D",
+      "required": false
+    },
+    {
+      "key": "alphabet.d.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-d.mp3",
+      "fallback": "D word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.d.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-d.mp3",
+      "fallback": "D phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.e.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-e.mp3",
+      "fallback": "E",
+      "required": false
+    },
+    {
+      "key": "alphabet.e.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-e.mp3",
+      "fallback": "E word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.e.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-e.mp3",
+      "fallback": "E phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.f.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-f.mp3",
+      "fallback": "F",
+      "required": false
+    },
+    {
+      "key": "alphabet.f.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-f.mp3",
+      "fallback": "F word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.f.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-f.mp3",
+      "fallback": "F phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.g.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-g.mp3",
+      "fallback": "G",
+      "required": false
+    },
+    {
+      "key": "alphabet.g.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-g.mp3",
+      "fallback": "G word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.g.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-g.mp3",
+      "fallback": "G phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.h.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-h.mp3",
+      "fallback": "H",
+      "required": false
+    },
+    {
+      "key": "alphabet.h.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-h.mp3",
+      "fallback": "H word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.h.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-h.mp3",
+      "fallback": "H phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.i.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-i.mp3",
+      "fallback": "I",
+      "required": false
+    },
+    {
+      "key": "alphabet.i.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-i.mp3",
+      "fallback": "I word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.i.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-i.mp3",
+      "fallback": "I phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.j.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-j.mp3",
+      "fallback": "J",
+      "required": false
+    },
+    {
+      "key": "alphabet.j.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-j.mp3",
+      "fallback": "J word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.j.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-j.mp3",
+      "fallback": "J phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.k.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-k.mp3",
+      "fallback": "K",
+      "required": false
+    },
+    {
+      "key": "alphabet.k.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-k.mp3",
+      "fallback": "K word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.k.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-k.mp3",
+      "fallback": "K phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.l.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-l.mp3",
+      "fallback": "L",
+      "required": false
+    },
+    {
+      "key": "alphabet.l.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-l.mp3",
+      "fallback": "L word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.l.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-l.mp3",
+      "fallback": "L phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.m.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-m.mp3",
+      "fallback": "M",
+      "required": false
+    },
+    {
+      "key": "alphabet.m.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-m.mp3",
+      "fallback": "M word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.m.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-m.mp3",
+      "fallback": "M phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.n.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-n.mp3",
+      "fallback": "N",
+      "required": false
+    },
+    {
+      "key": "alphabet.n.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-n.mp3",
+      "fallback": "N word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.n.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-n.mp3",
+      "fallback": "N phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.o.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-o.mp3",
+      "fallback": "O",
+      "required": false
+    },
+    {
+      "key": "alphabet.o.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-o.mp3",
+      "fallback": "O word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.o.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-o.mp3",
+      "fallback": "O phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.p.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-p.mp3",
+      "fallback": "P",
+      "required": false
+    },
+    {
+      "key": "alphabet.p.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-p.mp3",
+      "fallback": "P word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.p.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-p.mp3",
+      "fallback": "P phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.q.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-q.mp3",
+      "fallback": "Q",
+      "required": false
+    },
+    {
+      "key": "alphabet.q.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-q.mp3",
+      "fallback": "Q word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.q.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-q.mp3",
+      "fallback": "Q phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.r.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-r.mp3",
+      "fallback": "R",
+      "required": false
+    },
+    {
+      "key": "alphabet.r.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-r.mp3",
+      "fallback": "R word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.r.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-r.mp3",
+      "fallback": "R phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.s.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-s.mp3",
+      "fallback": "S",
+      "required": false
+    },
+    {
+      "key": "alphabet.s.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-s.mp3",
+      "fallback": "S word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.s.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-s.mp3",
+      "fallback": "S phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.t.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-t.mp3",
+      "fallback": "T",
+      "required": false
+    },
+    {
+      "key": "alphabet.t.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-t.mp3",
+      "fallback": "T word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.t.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-t.mp3",
+      "fallback": "T phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.u.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-u.mp3",
+      "fallback": "U",
+      "required": false
+    },
+    {
+      "key": "alphabet.u.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-u.mp3",
+      "fallback": "U word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.u.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-u.mp3",
+      "fallback": "U phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.v.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-v.mp3",
+      "fallback": "V",
+      "required": false
+    },
+    {
+      "key": "alphabet.v.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-v.mp3",
+      "fallback": "V word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.v.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-v.mp3",
+      "fallback": "V phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.w.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-w.mp3",
+      "fallback": "W",
+      "required": false
+    },
+    {
+      "key": "alphabet.w.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-w.mp3",
+      "fallback": "W word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.w.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-w.mp3",
+      "fallback": "W phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.x.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-x.mp3",
+      "fallback": "X",
+      "required": false
+    },
+    {
+      "key": "alphabet.x.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-x.mp3",
+      "fallback": "X word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.x.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-x.mp3",
+      "fallback": "X phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.y.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-y.mp3",
+      "fallback": "Y",
+      "required": false
+    },
+    {
+      "key": "alphabet.y.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-y.mp3",
+      "fallback": "Y word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.y.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-y.mp3",
+      "fallback": "Y phonic sound",
+      "required": false
+    },
+    {
+      "key": "alphabet.z.letter",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/letter-z.mp3",
+      "fallback": "Z",
+      "required": false
+    },
+    {
+      "key": "alphabet.z.word",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/word-z.mp3",
+      "fallback": "Z word phrase",
+      "required": false
+    },
+    {
+      "key": "alphabet.z.phonic",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/alphabet/phonic-z.mp3",
+      "fallback": "Z phonic sound",
+      "required": false
+    },
+    {
+      "key": "calculator.number.0",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-0.mp3",
+      "fallback": "0",
+      "required": false
+    },
+    {
+      "key": "calculator.number.1",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-1.mp3",
+      "fallback": "1",
+      "required": false
+    },
+    {
+      "key": "calculator.number.2",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-2.mp3",
+      "fallback": "2",
+      "required": false
+    },
+    {
+      "key": "calculator.number.3",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-3.mp3",
+      "fallback": "3",
+      "required": false
+    },
+    {
+      "key": "calculator.number.4",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-4.mp3",
+      "fallback": "4",
+      "required": false
+    },
+    {
+      "key": "calculator.number.5",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-5.mp3",
+      "fallback": "5",
+      "required": false
+    },
+    {
+      "key": "calculator.number.6",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-6.mp3",
+      "fallback": "6",
+      "required": false
+    },
+    {
+      "key": "calculator.number.7",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-7.mp3",
+      "fallback": "7",
+      "required": false
+    },
+    {
+      "key": "calculator.number.8",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-8.mp3",
+      "fallback": "8",
+      "required": false
+    },
+    {
+      "key": "calculator.number.9",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-9.mp3",
+      "fallback": "9",
+      "required": false
+    },
+    {
+      "key": "calculator.number.10",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-10.mp3",
+      "fallback": "10",
+      "required": false
+    },
+    {
+      "key": "calculator.number.11",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-11.mp3",
+      "fallback": "11",
+      "required": false
+    },
+    {
+      "key": "calculator.number.12",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-12.mp3",
+      "fallback": "12",
+      "required": false
+    },
+    {
+      "key": "calculator.number.13",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-13.mp3",
+      "fallback": "13",
+      "required": false
+    },
+    {
+      "key": "calculator.number.14",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-14.mp3",
+      "fallback": "14",
+      "required": false
+    },
+    {
+      "key": "calculator.number.15",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-15.mp3",
+      "fallback": "15",
+      "required": false
+    },
+    {
+      "key": "calculator.number.16",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-16.mp3",
+      "fallback": "16",
+      "required": false
+    },
+    {
+      "key": "calculator.number.17",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-17.mp3",
+      "fallback": "17",
+      "required": false
+    },
+    {
+      "key": "calculator.number.18",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-18.mp3",
+      "fallback": "18",
+      "required": false
+    },
+    {
+      "key": "calculator.number.19",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-19.mp3",
+      "fallback": "19",
+      "required": false
+    },
+    {
+      "key": "calculator.number.20",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/number-20.mp3",
+      "fallback": "20",
+      "required": false
+    },
+    {
+      "key": "calculator.operator.add",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/op-add.mp3",
+      "fallback": "add",
+      "required": false
+    },
+    {
+      "key": "calculator.operator.subtract",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/op-subtract.mp3",
+      "fallback": "subtract",
+      "required": false
+    },
+    {
+      "key": "calculator.operator.equals",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/op-equals.mp3",
+      "fallback": "equals",
+      "required": false
+    },
+    {
+      "key": "calculator.operator.clear",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/op-clear.mp3",
+      "fallback": "clear",
+      "required": false
+    },
+    {
+      "key": "calculator.operator.backspace",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/op-backspace.mp3",
+      "fallback": "backspace",
+      "required": false
+    },
+    {
+      "key": "calculator.message.negative-blocked",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/msg-negative-blocked.mp3",
+      "fallback": "negative-blocked",
+      "required": false
+    },
+    {
+      "key": "calculator.message.max-exceeded",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/msg-max-exceeded.mp3",
+      "fallback": "max-exceeded",
+      "required": false
+    },
+    {
+      "key": "calculator.message.cleared",
+      "language": "en",
+      "expectedPath": "/assets/audio/en/calculator/msg-cleared.mp3",
+      "fallback": "cleared",
+      "required": false
+    }
+  ]
+}

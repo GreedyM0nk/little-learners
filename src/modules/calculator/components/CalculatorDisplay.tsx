@@ -1,15 +1,19 @@
+import { motion } from 'framer-motion';
 import { Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { formatExpression, type CalculatorState } from '../engine';
+import { RESULT_POP_VARIANTS } from '@/core/animation/presets';
 import { CountingObjects } from './CountingObjects';
 import { CelebrateBurst } from '@/shared/components/CelebrateBurst';
+import { GentleEncouragement } from '@/shared/components/GentleEncouragement';
 
 interface CalculatorDisplayProps {
   state: CalculatorState;
   showCountingObjects: boolean;
   celebrateKey: number;
   feedbackMessage: string | null;
-  countingSymbol: { id: string; label: string; color: string };
+  countingSymbol: { id: string; label: string; singularLabel?: string; color: string };
+  reducedMotion?: boolean;
   onReplayResult: () => void;
 }
 
@@ -19,6 +23,7 @@ export function CalculatorDisplay({
   celebrateKey,
   feedbackMessage,
   countingSymbol,
+  reducedMotion = false,
   onReplayResult,
 }: CalculatorDisplayProps) {
   const { t } = useTranslation();
@@ -29,6 +34,10 @@ export function CalculatorDisplay({
       : state.secondOperand !== null
         ? state.secondOperand
         : state.firstOperand;
+  const countLabel =
+    activeCount === 1 && countingSymbol.singularLabel
+      ? countingSymbol.singularLabel
+      : countingSymbol.label;
 
   return (
     <div
@@ -37,7 +46,7 @@ export function CalculatorDisplay({
         boxShadow: '0 8px 0 var(--ll-secondary-dark), 0 14px 26px -14px rgba(42, 45, 67, 0.2)',
       }}
     >
-      <CelebrateBurst triggerKey={celebrateKey} />
+      <CelebrateBurst triggerKey={celebrateKey} reducedMotion={reducedMotion} />
 
       <div className="flex min-h-14 items-center justify-between gap-3 sm:min-h-16">
         <div
@@ -45,7 +54,21 @@ export function CalculatorDisplay({
           data-testid="calculator-display"
           aria-live="polite"
         >
-          {expression || (
+          {expression ? (
+            state.result !== null ? (
+              <motion.span
+                key={`eq-${expression}`}
+                variants={RESULT_POP_VARIANTS}
+                initial="initial"
+                animate="animate"
+                className="inline-block"
+              >
+                {expression}
+              </motion.span>
+            ) : (
+              expression
+            )
+          ) : (
             <span className="text-2xl text-[var(--ll-ink-muted)] sm:text-3xl">
               {t('calculator.emptyPrompt')}
             </span>
@@ -56,6 +79,7 @@ export function CalculatorDisplay({
           <button
             type="button"
             onClick={onReplayResult}
+            data-testid="calc-replay-result"
             aria-label={t('calculator.sayResult')}
             className="toy-press flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--ll-mint)] text-white cursor-pointer"
             style={{ boxShadow: '0 5px 0 var(--ll-mint-dark)' }}
@@ -66,20 +90,20 @@ export function CalculatorDisplay({
       </div>
 
       {feedbackMessage && (
-        <div
-          role="status"
-          data-testid="calculator-feedback"
-          className="mt-3 rounded-2xl bg-[#FFF3CD] px-4 py-2.5 text-center font-display text-base font-bold text-[#7A5200] sm:text-lg"
-        >
-          {feedbackMessage}
+        <div className="mt-3">
+          <GentleEncouragement
+            message={feedbackMessage}
+            tone="encourage"
+            testId="calculator-feedback"
+          />
         </div>
       )}
 
       {showCountingObjects && activeCount !== null && (
-        <div className="mt-4">
+        <div className="mt-3.5">
           <CountingObjects
             count={activeCount}
-            label={countingSymbol.label}
+            label={countLabel}
             symbolId={countingSymbol.id}
             color={countingSymbol.color}
           />

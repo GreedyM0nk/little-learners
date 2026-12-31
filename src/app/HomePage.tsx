@@ -5,6 +5,7 @@ import { Play, Sparkles } from 'lucide-react';
 import { moduleRegistry } from '@/core/modules/registry';
 import { audioService } from '@/core/audio/audioService';
 import { progressTracker } from '@/core/progress/types';
+import { SOFT_EASE } from '@/core/animation/presets';
 import { useApp } from './AppContext';
 
 export function HomePage() {
@@ -45,9 +46,9 @@ export function HomePage() {
           return (
             <motion.div
               key={mod.id}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, delay: idx * 0.06 }}
+              transition={{ ...SOFT_EASE, delay: idx * 0.06 }}
             >
               <Link
                 to={mod.route}

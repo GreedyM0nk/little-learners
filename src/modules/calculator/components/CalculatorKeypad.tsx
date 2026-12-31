@@ -1,4 +1,4 @@
-import { Equal, Minus, Plus, RotateCcw } from 'lucide-react';
+import { Delete, Equal, Minus, Plus, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { CalculatorOperator } from '../engine';
 import { BigButton } from '@/shared/components/BigButton';
@@ -23,6 +23,7 @@ interface CalculatorKeypadProps {
   onOperator: (operator: CalculatorOperator) => void;
   onEquals: () => void;
   onClear: () => void;
+  onBackspace: () => void;
 }
 
 export function CalculatorKeypad({
@@ -31,6 +32,7 @@ export function CalculatorKeypad({
   onOperator,
   onEquals,
   onClear,
+  onBackspace,
 }: CalculatorKeypadProps) {
   const { t } = useTranslation();
 
@@ -57,7 +59,7 @@ export function CalculatorKeypad({
           );
         })}
 
-        {/* Bottom number row: 0 and 10 spanning neatly */}
+        {/* Bottom number row: 0, 10, and Backspace */}
         <BigButton
           type="button"
           size="md"
@@ -85,19 +87,19 @@ export function CalculatorKeypad({
         <BigButton
           type="button"
           size="md"
-          color="#EF4444"
-          shadowColor="#B91C1C"
-          onClick={onClear}
-          data-testid="calc-clear"
-          aria-label={t('calculator.clear')}
+          color="#F59E0B"
+          shadowColor="#B45309"
+          onClick={onBackspace}
+          data-testid="calc-backspace"
+          aria-label={t('calculator.backspace')}
           className="min-h-14 !py-2 sm:min-h-15"
         >
-          <RotateCcw className="h-7 w-7" aria-hidden="true" />
+          <Delete className="h-7 w-7" aria-hidden="true" />
         </BigButton>
       </div>
 
-      {/* Big colorful operator & equals bar */}
-      <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+      {/* Big colorful operator, equals, and clear bar */}
+      <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
         <BigButton
           type="button"
           size="md"
@@ -135,6 +137,18 @@ export function CalculatorKeypad({
           className="min-h-14 !py-2 sm:min-h-15"
         >
           <Equal className="h-8 w-8 stroke-[3]" aria-hidden="true" />
+        </BigButton>
+        <BigButton
+          type="button"
+          size="md"
+          color="#EF4444"
+          shadowColor="#B91C1C"
+          onClick={onClear}
+          data-testid="calc-clear"
+          aria-label={t('calculator.clear')}
+          className="min-h-14 !py-2 sm:min-h-15"
+        >
+          <RotateCcw className="h-7 w-7" aria-hidden="true" />
         </BigButton>
       </div>
     </div>

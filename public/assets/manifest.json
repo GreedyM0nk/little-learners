@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T11:21:39.702Z",
+  "generatedAt": "2026-12-31T12:48:32.944Z",
   "assets": [
     {
       "id": "alphabet-en-a",
@@ -261,6 +261,13 @@
       "id": "sfx-bump",
       "kind": "audio",
       "path": "/assets/audio/sfx/bump.wav",
+      "mimeType": "audio/wav",
+      "module": "core"
+    },
+    {
+      "id": "sfx-retry",
+      "kind": "audio",
+      "path": "/assets/audio/sfx/retry.wav",
       "mimeType": "audio/wav",
       "module": "core"
     },

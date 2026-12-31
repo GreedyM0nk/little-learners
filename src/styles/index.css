@@ -96,7 +96,7 @@
 
 @layer base {
   html {
-    font-family: var(--font-body);
+    font-family: var(--ll-script-font, var(--font-body)), var(--font-body);
     background-color: var(--ll-bg);
     color: var(--ll-ink);
     -webkit-tap-highlight-color: transparent;
@@ -158,4 +158,14 @@
     transition: none;
     transform: none;
   }
+}
+
+html[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
+
+html[data-reduced-motion="true"] .toy-press,
+html[data-reduced-motion="true"] .toy-press:active {
+  transition: none;
+  transform: none;
 }

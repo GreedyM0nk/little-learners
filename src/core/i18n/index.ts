@@ -53,6 +53,11 @@ export function applyDocumentLanguage(pack: LanguagePack): void {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = pack.code;
   document.documentElement.dir = pack.script.direction;
+  if (pack.script.fontFamily) {
+    document.documentElement.style.setProperty('--ll-script-font', pack.script.fontFamily);
+  } else {
+    document.documentElement.style.removeProperty('--ll-script-font');
+  }
 }
 
 export default i18n;

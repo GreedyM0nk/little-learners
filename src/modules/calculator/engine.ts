@@ -9,6 +9,7 @@ export type CalculatorEvent =
   | { type: 'evaluated'; first: number; operator: CalculatorOperator; second: number; result: number }
   | { type: 'negative_blocked'; first: number; second: number }
   | { type: 'max_exceeded'; maxResult: number }
+  | { type: 'backspace' }
   | { type: 'cleared' };
 
 export interface CalculatorState {
@@ -24,6 +25,13 @@ export interface CalculatorRules {
   maxOperand: number;
   maxResult: number;
   allowNegative: boolean;
+}
+
+export interface VisualEquationParts {
+  first: number;
+  operator: CalculatorOperator;
+  second: number | null;
+  result: number | null;
 }
 
 export function getCalculatorRules(difficulty: DifficultyLevel): CalculatorRules {
@@ -43,6 +51,14 @@ export function getCalculatorRules(difficulty: DifficultyLevel): CalculatorRules
   };
 }
 
+/** Rules dedicated to Visual Counting Mode (results strictly between 0 and 10). */
+export const VISUAL_COUNTING_RULES: CalculatorRules = {
+  minOperand: 0,
+  maxOperand: 10,
+  maxResult: 10,
+  allowNegative: false,
+};
+
 export function createInitialCalculatorState(): CalculatorState {
   return {
     firstOperand: null,
@@ -58,6 +74,9 @@ export function applyNumber(
   value: number,
   rules: CalculatorRules
 ): CalculatorState {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return state;
+  }
   const clamped = Math.min(rules.maxOperand, Math.max(rules.minOperand, Math.trunc(value)));
 
   // Starting a brand-new calculation after an evaluation.
@@ -130,15 +149,23 @@ export function evaluateCalculator(
 
   // If no operator is chosen yet, simply echo the number as the result.
   if (state.operator === null) {
+    const result = state.firstOperand;
+    if (result > rules.maxResult) {
+      return {
+        ...state,
+        result: null,
+        lastEvent: { type: 'max_exceeded', maxResult: rules.maxResult },
+      };
+    }
     return {
       ...state,
-      result: state.firstOperand,
+      result,
       lastEvent: {
         type: 'evaluated',
         first: state.firstOperand,
         operator: '+',
         second: 0,
-        result: state.firstOperand,
+        result,
       },
     };
   }
@@ -185,10 +212,66 @@ export function evaluateCalculator(
   };
 }
 
+/** Safely removes the most recently entered part of the expression without invalid states. */
+export function backspaceCalculator(state: CalculatorState): CalculatorState {
+  if (state.result !== null) {
+    return {
+      ...state,
+      result: null,
+      lastEvent: { type: 'backspace' },
+    };
+  }
+  if (state.secondOperand !== null) {
+    return {
+      ...state,
+      secondOperand: null,
+      lastEvent: { type: 'backspace' },
+    };
+  }
+  if (state.operator !== null) {
+    return {
+      ...state,
+      operator: null,
+      lastEvent: { type: 'backspace' },
+    };
+  }
+  if (state.firstOperand !== null) {
+    return {
+      ...state,
+      firstOperand: null,
+      lastEvent: { type: 'backspace' },
+    };
+  }
+  return state;
+}
+
 export function clearCalculator(): CalculatorState {
   return {
     ...createInitialCalculatorState(),
     lastEvent: { type: 'cleared' },
+  };
+}
+
+/**
+ * Separates calculation logic from visual rendering by returning normalized
+ * non-negative visual parts (0–10) for Visual Counting Mode.
+ */
+export function getVisualEquationParts(state: CalculatorState): VisualEquationParts | null {
+  if (state.firstOperand === null || state.firstOperand < 0 || state.firstOperand > 10) {
+    return null;
+  }
+  const second =
+    state.secondOperand !== null && state.secondOperand >= 0 && state.secondOperand <= 10
+      ? state.secondOperand
+      : null;
+  const result =
+    state.result !== null && state.result >= 0 && state.result <= 10 ? state.result : null;
+
+  return {
+    first: state.firstOperand,
+    operator: state.operator ?? '+',
+    second,
+    result,
   };
 }
 

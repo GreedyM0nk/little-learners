@@ -1,25 +1,47 @@
 import { Howl, Howler } from 'howler';
 import type { AudioReference } from '@/core/assets/manifest';
 
-export type SfxName = 'tap' | 'pop' | 'success' | 'bump' | 'flip' | 'chime';
+export type SfxName = 'tap' | 'pop' | 'success' | 'retry' | 'bump' | 'flip' | 'chime';
 
 const SFX_PATHS: Record<SfxName, string> = {
   tap: '/assets/audio/sfx/tap.wav',
   pop: '/assets/audio/sfx/pop.wav',
   success: '/assets/audio/sfx/success.wav',
+  retry: '/assets/audio/sfx/retry.wav',
   bump: '/assets/audio/sfx/bump.wav',
   flip: '/assets/audio/sfx/flip.wav',
   chime: '/assets/audio/sfx/chime.wav',
 };
 
 export interface AudioConfig {
+  /** Legacy master volume retained for backward compatibility (0.0 to 1.0). */
   volume: number;
+  /** Independent speech pronunciation volume (0.0 to 1.0). */
+  speechVolume: number;
+  /** Independent UI / celebration sound-effect volume (0.0 to 1.0). */
+  sfxVolume: number;
   sfxEnabled: boolean;
   voiceEnabled: boolean;
   locale: string;
 }
 
-type AudioListener = (state: { unlocked: boolean; speaking: boolean }) => void;
+export interface AudioStateSnapshot {
+  unlocked: boolean;
+  speaking: boolean;
+  hasLastSpoken: boolean;
+}
+
+type AudioListener = (state: AudioStateSnapshot) => void;
+
+type ReplayableItem =
+  | { kind: 'ref'; ref: AudioReference; locale?: string }
+  | { kind: 'sequence'; refs: AudioReference[]; locale?: string }
+  | { kind: 'text'; text: string; locale?: string; rate?: number; pitch?: number };
+
+function clampUnit(value: number): number {
+  if (typeof value !== 'number' || Number.isNaN(value)) return 0.85;
+  return Math.min(1, Math.max(0, value));
+}
 
 /**
  * Centralized audio service combining:
@@ -27,11 +49,14 @@ type AudioListener = (state: { unlocked: boolean; speaking: boolean }) => void;
  * 2. Web Audio API synthesized fallback chimes (zero latency, works offline).
  * 3. Offline browser Web Speech API fallback when no recorded voice file exists.
  *
- * Ensures playback only initializes/unlocks after a user interaction.
+ * Supports separate speech and sound-effect volume levels, replay, cancellation,
+ * anti-overlap guards, and browser autoplay unlocking via user interaction.
  */
 export class AudioService {
   private config: AudioConfig = {
     volume: 0.85,
+    speechVolume: 0.85,
+    sfxVolume: 0.7,
     sfxEnabled: true,
     voiceEnabled: true,
     locale: 'en-US',
@@ -44,11 +69,27 @@ export class AudioService {
   private activeVoiceHowl: Howl | null = null;
   private listeners = new Set<AudioListener>();
   private sequenceToken = 0;
+  private lastSpoken: ReplayableItem | null = null;
 
   configure(next: Partial<AudioConfig>): void {
-    this.config = { ...this.config, ...next };
+    const merged: AudioConfig = { ...this.config, ...next };
+    // Preserve backward compatibility when callers only update `volume`.
+    if (next.volume !== undefined) {
+      merged.volume = clampUnit(next.volume);
+      if (next.speechVolume === undefined) merged.speechVolume = merged.volume;
+      if (next.sfxVolume === undefined) merged.sfxVolume = merged.volume;
+    }
+    if (next.speechVolume !== undefined) {
+      merged.speechVolume = clampUnit(next.speechVolume);
+    }
+    if (next.sfxVolume !== undefined) {
+      merged.sfxVolume = clampUnit(next.sfxVolume);
+    }
+    this.config = merged;
+
     try {
-      Howler.volume(this.config.volume);
+      // Keep Howler global gain at 1 so individual SFX & voice Howls respect separate volumes.
+      Howler.volume(1);
     } catch {
       // Ignore in test/headless environments without audio devices.
     }
@@ -66,6 +107,10 @@ export class AudioService {
     return this.speaking;
   }
 
+  hasLastSpoken(): boolean {
+    return this.lastSpoken !== null;
+  }
+
   subscribe(listener: AudioListener): () => void {
     this.listeners.add(listener);
     return () => {
@@ -74,7 +119,11 @@ export class AudioService {
   }
 
   private emit(): void {
-    const snapshot = { unlocked: this.unlocked, speaking: this.speaking };
+    const snapshot: AudioStateSnapshot = {
+      unlocked: this.unlocked,
+      speaking: this.speaking,
+      hasLastSpoken: this.lastSpoken !== null,
+    };
     for (const listener of this.listeners) {
       listener(snapshot);
     }
@@ -103,7 +152,9 @@ export class AudioService {
   private ensureAudioContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
     if (this.audioCtx) return this.audioCtx;
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return null;
     try {
       this.audioCtx = new AudioCtx();
@@ -113,9 +164,20 @@ export class AudioService {
     }
   }
 
+  private getEffectiveSfxVolume(): number {
+    if (!this.config.sfxEnabled) return 0;
+    return clampUnit(this.config.sfxVolume);
+  }
+
+  private getEffectiveSpeechVolume(): number {
+    if (!this.config.voiceEnabled) return 0;
+    return clampUnit(this.config.speechVolume);
+  }
+
   playSfx(name: SfxName): void {
     this.unlock();
-    if (!this.config.sfxEnabled || this.config.volume <= 0) return;
+    const sfxVol = this.getEffectiveSfxVolume();
+    if (sfxVol <= 0) return;
 
     // Try Howler local WAV first; synthesize friendly Web Audio tone as resilient fallback.
     try {
@@ -123,7 +185,7 @@ export class AudioService {
       if (!howl) {
         howl = new Howl({
           src: [SFX_PATHS[name]],
-          volume: Math.min(1, this.config.volume * 0.7),
+          volume: sfxVol,
           preload: true,
           onloaderror: () => {
             this.playSynthTone(name);
@@ -134,16 +196,30 @@ export class AudioService {
         });
         this.sfxCache.set(name, howl);
       }
-      howl.volume(Math.min(1, this.config.volume * 0.7));
+      howl.volume(sfxVol);
       howl.play();
     } catch {
       this.playSynthTone(name);
     }
   }
 
+  /** Semantic UI & feedback helpers so modules stay decoupled from SFX filenames. */
+  playUiTap(): void {
+    this.playSfx('tap');
+  }
+
+  playSuccess(): void {
+    this.playSfx('success');
+  }
+
+  playRetry(): void {
+    this.playSfx('retry');
+  }
+
   private playSynthTone(name: SfxName): void {
     const ctx = this.ensureAudioContext();
-    if (!ctx || this.config.volume <= 0) return;
+    const sfxVol = this.getEffectiveSfxVolume();
+    if (!ctx || sfxVol <= 0) return;
 
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
@@ -151,7 +227,7 @@ export class AudioService {
     osc.connect(gain);
     gain.connect(ctx.destination);
 
-    const vol = Math.min(0.25, this.config.volume * 0.22);
+    const vol = Math.min(0.25, sfxVol * 0.22);
 
     switch (name) {
       case 'tap':
@@ -180,6 +256,15 @@ export class AudioService {
         gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
         osc.start(now);
         osc.stop(now + 0.16);
+        break;
+      case 'retry':
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(329.63, now);
+        osc.frequency.setValueAtTime(392.0, now + 0.11);
+        gain.gain.setValueAtTime(vol * 0.85, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.29);
         break;
       case 'bump':
         osc.type = 'sine';
@@ -212,13 +297,18 @@ export class AudioService {
    */
   async playReference(ref: AudioReference, locale?: string): Promise<void> {
     this.unlock();
-    if (!this.config.voiceEnabled || this.config.volume <= 0) return;
+    this.lastSpoken = { kind: 'ref', ref, locale };
+    const speechVol = this.getEffectiveSpeechVolume();
+    if (speechVol <= 0) {
+      this.emit();
+      return;
+    }
 
     this.stopSpeech();
     const token = ++this.sequenceToken;
 
     if (ref.file) {
-      const played = await this.tryPlayFile(ref.file, token);
+      const played = await this.tryPlayFile(ref.file, token, speechVol);
       if (played || token !== this.sequenceToken) return;
     }
 
@@ -227,15 +317,65 @@ export class AudioService {
       rate: ref.speechRate ?? 0.92,
       pitch: ref.speechPitch ?? 1.1,
       token,
+      recordLast: false,
     });
   }
 
-  private tryPlayFile(src: string, token: number): Promise<boolean> {
+  /** Semantic pronunciation helpers keyed directly to language-pack AudioReferences. */
+  async playLetter(ref: AudioReference, locale?: string): Promise<void> {
+    this.playSfx('pop');
+    await this.playReference(ref, locale);
+  }
+
+  async playWord(ref: AudioReference, locale?: string): Promise<void> {
+    this.playSfx('tap');
+    await this.playReference(ref, locale);
+  }
+
+  async playPhonic(ref: AudioReference, locale?: string): Promise<void> {
+    this.playSfx('chime');
+    await this.playReference(ref, locale);
+  }
+
+  async playNumber(ref: AudioReference, locale?: string): Promise<void> {
+    this.playSfx('pop');
+    await this.playReference(ref, locale);
+  }
+
+  async playOperator(ref: AudioReference, locale?: string): Promise<void> {
+    this.playSfx('tap');
+    await this.playReference(ref, locale);
+  }
+
+  /** Replays the most recently spoken reference, sequence, or text. */
+  async replayLast(): Promise<void> {
+    const item = this.lastSpoken;
+    if (!item) return;
+    if (item.kind === 'ref') {
+      await this.playReference(item.ref, item.locale);
+    } else if (item.kind === 'sequence') {
+      await this.playSequence(item.refs, item.locale);
+    } else {
+      await this.speak(item.text, {
+        locale: item.locale,
+        rate: item.rate,
+        pitch: item.pitch,
+      });
+    }
+  }
+
+  private tryPlayFile(src: string, token: number, volume: number): Promise<boolean> {
     return new Promise((resolve) => {
       try {
+        let settled = false;
+        const done = (ok: boolean) => {
+          if (settled) return;
+          settled = true;
+          resolve(ok);
+        };
         const howl = new Howl({
           src: [src],
-          volume: this.config.volume,
+          volume,
           html5: false,
           onplay: () => {
             if (token === this.sequenceToken) {
@@ -249,15 +389,15 @@ export class AudioService {
               this.speaking = false;
               this.emit();
             }
-            resolve(true);
+            done(true);
           },
           onloaderror: () => {
             if (this.activeVoiceHowl === howl) this.activeVoiceHowl = null;
-            resolve(false);
+            done(false);
           },
           onplayerror: () => {
             if (this.activeVoiceHowl === howl) this.activeVoiceHowl = null;
-            resolve(false);
+            done(false);
           },
         });
         this.activeVoiceHowl = howl;
@@ -270,10 +410,24 @@ export class AudioService {
 
   async speak(
     text: string,
-    options?: { locale?: string; rate?: number; pitch?: number; token?: number }
+    options?: { locale?: string; rate?: number; pitch?: number; token?: number; recordLast?: boolean }
   ): Promise<void> {
     this.unlock();
-    if (!this.config.voiceEnabled || this.config.volume <= 0 || !text.trim()) return;
+    if (options?.recordLast !== false) {
+      this.lastSpoken = {
+        kind: 'text',
+        text,
+        locale: options?.locale,
+        rate: options?.rate,
+        pitch: options?.pitch,
+      };
+    }
+
+    const speechVol = this.getEffectiveSpeechVolume();
+    if (speechVol <= 0 || !text.trim()) {
+      this.emit();
+      return;
+    }
 
     const token = options?.token ?? ++this.sequenceToken;
     if (options?.token === undefined) {
@@ -281,12 +435,32 @@ export class AudioService {
       this.sequenceToken = token;
     }
 
-    if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    if (
+      typeof window === 'undefined' ||
+      !('speechSynthesis' in window) ||
+      typeof SpeechSynthesisUtterance === 'undefined'
+    ) {
       this.playSynthTone('chime');
       return;
     }
 
     await new Promise<void>((resolve) => {
+      let timerId: number | undefined;
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        if (timerId !== undefined) {
+          window.clearTimeout(timerId);
+          timerId = undefined;
+        }
+        if (token === this.sequenceToken) {
+          this.speaking = false;
+          this.emit();
+        }
+        resolve();
+      };
+
       try {
         const synth = window.speechSynthesis;
         synth.cancel();
@@ -295,7 +469,7 @@ export class AudioService {
         utterance.lang = options?.locale ?? this.config.locale;
         utterance.rate = options?.rate ?? 0.92;
         utterance.pitch = options?.pitch ?? 1.1;
-        utterance.volume = this.config.volume;
+        utterance.volume = speechVol;
 
         // Try matching a voice for the requested locale.
         const voices = synth.getVoices?.() ?? [];
@@ -306,14 +480,6 @@ export class AudioService {
         if (matchingVoice) {
           utterance.voice = matchingVoice;
         }
-
-        const finish = () => {
-          if (token === this.sequenceToken) {
-            this.speaking = false;
-            this.emit();
-          }
-          resolve();
-        };
 
         utterance.onstart = () => {
           if (token === this.sequenceToken) {
@@ -326,10 +492,10 @@ export class AudioService {
 
         synth.speak(utterance);
         // Safety resolve timeout in case a browser never fires onend.
-        window.setTimeout(finish, Math.max(2500, text.length * 140));
+        timerId = window.setTimeout(finish, Math.max(2500, text.length * 140));
       } catch {
         this.playSynthTone('chime');
-        resolve();
+        finish();
       }
     });
   }
@@ -337,7 +503,12 @@ export class AudioService {
   /** Plays a sequence of AudioReferences back-to-back, cancelling if user taps something else. */
   async playSequence(refs: AudioReference[], locale?: string): Promise<void> {
     this.unlock();
-    if (!this.config.voiceEnabled || this.config.volume <= 0) return;
+    this.lastSpoken = { kind: 'sequence', refs, locale };
+    const speechVol = this.getEffectiveSpeechVolume();
+    if (speechVol <= 0) {
+      this.emit();
+      return;
+    }
 
     this.stopSpeech();
     const myToken = ++this.sequenceToken;
@@ -345,7 +516,7 @@ export class AudioService {
     for (const ref of refs) {
       if (myToken !== this.sequenceToken) return;
       if (ref.file) {
-        const played = await this.tryPlayFile(ref.file, myToken);
+        const played = await this.tryPlayFile(ref.file, myToken, speechVol);
         if (played) continue;
       }
       if (myToken !== this.sequenceToken) return;
@@ -354,6 +525,7 @@ export class AudioService {
         rate: ref.speechRate ?? 0.92,
         pitch: ref.speechPitch ?? 1.1,
         token: myToken,
+        recordLast: false,
       });
     }
   }

@@ -1,37 +1,75 @@
 export type DifficultyLevel = 'toddler' | 'explorer';
+export type QuizDifficultyLevel = 'beginner' | 'intermediate' | 'advanced';
 
 export interface ParentPreferences {
   version: number;
-  volume: number; // 0.0 to 1.0
+  /** Legacy master volume retained for backward compatibility (0.0 to 1.0). */
+  volume: number;
+  /** Speech pronunciation volume (0.0 to 1.0). */
+  speechVolume: number;
+  /** Sound-effect volume (0.0 to 1.0). */
+  sfxVolume: number;
   sfxEnabled: boolean;
   voiceEnabled: boolean;
+  /** Automatically speak letters/words when opening or switching cards. */
+  autoPronounce: boolean;
+  /** Automatically advance to the next flashcard after a gentle pause. */
+  autoAdvance: boolean;
+  /** Delay between automatic flashcard advances in milliseconds (2000–10000). */
+  autoAdvanceDelayMs: number;
+  /** Calculator & general learning safety mode (toddler = 0–10 safe, explorer = up to 20). */
   difficulty: DifficultyLevel;
+  /** Quiz choice difficulty (beginner = 2, intermediate = 3, advanced = 4). */
+  quizDifficulty: QuizDifficultyLevel;
   language: string;
   themeId: 'sunny' | 'sky' | 'meadow';
+  /** Show counting objects in calculator Learning Mode. */
   showCountingObjects: boolean;
+  /** Enable/disable the dedicated Visual Counting Mode tab in the calculator. */
+  visualCountingMode: boolean;
+  /** Active counting object symbol id (e.g., 'apple', 'ball', 'star'). */
+  countingObjectId: string;
   showBothCases: boolean;
+  /** Parent override to reduce or disable playful motion inside the app. */
+  reducedMotion: boolean;
 }
 
 export const PREFERENCES_STORAGE_KEY = 'little-learners:preferences';
-export const PREFERENCES_VERSION = 1;
+export const PREFERENCES_VERSION = 2;
 
 export const DEFAULT_PREFERENCES: ParentPreferences = {
   version: PREFERENCES_VERSION,
   volume: 0.85,
+  speechVolume: 0.85,
+  sfxVolume: 0.7,
   sfxEnabled: true,
   voiceEnabled: true,
+  autoPronounce: true,
+  autoAdvance: false,
+  autoAdvanceDelayMs: 4000,
   difficulty: 'toddler',
+  quizDifficulty: 'intermediate',
   language: 'en',
   themeId: 'sunny',
   showCountingObjects: true,
+  visualCountingMode: true,
+  countingObjectId: 'apple',
   showBothCases: true,
+  reducedMotion: false,
 };
 
-function clampVolume(value: unknown): number {
+function clampUnit(value: unknown, fallback: number): number {
   if (typeof value !== 'number' || Number.isNaN(value)) {
-    return DEFAULT_PREFERENCES.volume;
+    return fallback;
   }
   return Math.min(1, Math.max(0, value));
+}
+
+function clampDelay(value: unknown): number {
+  if (typeof value !== 'number' || Number.isNaN(value)) {
+    return DEFAULT_PREFERENCES.autoAdvanceDelayMs;
+  }
+  return Math.min(10000, Math.max(2000, Math.round(value)));
 }
 
 function sanitizePreferences(raw: unknown): ParentPreferences {
@@ -47,21 +85,60 @@ function sanitizePreferences(raw: unknown): ParentPreferences {
     obj.difficulty === 'toddler' || obj.difficulty === 'explorer'
       ? obj.difficulty
       : DEFAULT_PREFERENCES.difficulty;
+  const quizDifficulty =
+    obj.quizDifficulty === 'beginner' ||
+    obj.quizDifficulty === 'intermediate' ||
+    obj.quizDifficulty === 'advanced'
+      ? obj.quizDifficulty
+      : DEFAULT_PREFERENCES.quizDifficulty;
+
+  const volume = clampUnit(obj.volume, DEFAULT_PREFERENCES.volume);
+  // Migrate v1 preferences that only stored `volume`.
+  const hasLegacyVolumeOnly =
+    obj.volume !== undefined && obj.speechVolume === undefined && obj.sfxVolume === undefined;
+  const speechVolume = hasLegacyVolumeOnly
+    ? volume
+    : clampUnit(obj.speechVolume, DEFAULT_PREFERENCES.speechVolume);
+  const sfxVolume = hasLegacyVolumeOnly
+    ? volume
+    : clampUnit(obj.sfxVolume, DEFAULT_PREFERENCES.sfxVolume);
 
   return {
     version: PREFERENCES_VERSION,
-    volume: clampVolume(obj.volume),
+    volume,
+    speechVolume,
+    sfxVolume,
     sfxEnabled: typeof obj.sfxEnabled === 'boolean' ? obj.sfxEnabled : DEFAULT_PREFERENCES.sfxEnabled,
-    voiceEnabled: typeof obj.voiceEnabled === 'boolean' ? obj.voiceEnabled : DEFAULT_PREFERENCES.voiceEnabled,
+    voiceEnabled:
+      typeof obj.voiceEnabled === 'boolean' ? obj.voiceEnabled : DEFAULT_PREFERENCES.voiceEnabled,
+    autoPronounce:
+      typeof obj.autoPronounce === 'boolean' ? obj.autoPronounce : DEFAULT_PREFERENCES.autoPronounce,
+    autoAdvance:
+      typeof obj.autoAdvance === 'boolean' ? obj.autoAdvance : DEFAULT_PREFERENCES.autoAdvance,
+    autoAdvanceDelayMs: clampDelay(obj.autoAdvanceDelayMs),
     difficulty,
-    language: typeof obj.language === 'string' && obj.language.trim() ? obj.language : DEFAULT_PREFERENCES.language,
+    quizDifficulty,
+    language:
+      typeof obj.language === 'string' && obj.language.trim()
+        ? obj.language
+        : DEFAULT_PREFERENCES.language,
     themeId,
     showCountingObjects:
       typeof obj.showCountingObjects === 'boolean'
         ? obj.showCountingObjects
         : DEFAULT_PREFERENCES.showCountingObjects,
+    visualCountingMode:
+      typeof obj.visualCountingMode === 'boolean'
+        ? obj.visualCountingMode
+        : DEFAULT_PREFERENCES.visualCountingMode,
+    countingObjectId:
+      typeof obj.countingObjectId === 'string' && obj.countingObjectId.trim()
+        ? obj.countingObjectId
+        : DEFAULT_PREFERENCES.countingObjectId,
     showBothCases:
       typeof obj.showBothCases === 'boolean' ? obj.showBothCases : DEFAULT_PREFERENCES.showBothCases,
+    reducedMotion:
+      typeof obj.reducedMotion === 'boolean' ? obj.reducedMotion : DEFAULT_PREFERENCES.reducedMotion,
   };
 }
 
