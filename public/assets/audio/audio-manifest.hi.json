@@ -1,0 +1,27 @@
+{
+  "language": "hi",
+  "locale": "hi-IN",
+  "status": "draft-unreviewed",
+  "recordedSpeechCount": 0,
+  "fallbackStrategy": "Browser SpeechSynthesis strictly matched to hi-IN/hi voice; if unavailable, plays gentle chime and notifies parent without using an English voice.",
+  "expectedAudioRoot": "/assets/audio/hi/",
+  "sections": {
+    "alphabet": {
+      "lettersCount": 46,
+      "groups": ["vowel (13)", "consonant (33)"],
+      "recorded": 0,
+      "expectedPattern": "/assets/audio/hi/alphabet/{letterId}.mp3"
+    },
+    "numbers": {
+      "range": "0-20",
+      "recorded": 0,
+      "expectedPattern": "/assets/audio/hi/numbers/number-{value}.mp3"
+    },
+    "colors": { "count": 10, "recorded": 0, "expectedPattern": "/assets/audio/hi/colors/{id}.mp3" },
+    "shapes": { "count": 8, "recorded": 0, "expectedPattern": "/assets/audio/hi/shapes/{id}.mp3" },
+    "vocabulary": { "count": 44, "recorded": 0, "expectedPattern": "/assets/audio/hi/{module}/{id}.mp3" },
+    "stories": { "books": 3, "pages": 12, "recorded": 0, "expectedPattern": "/assets/audio/hi/stories/{pageId}.mp3" },
+    "calculator": { "operators": 5, "messages": 3, "recorded": 0 }
+  },
+  "reviewNotes": "Awaiting native Hindi speaker verification of spelling, tone, phonics, and recorded voice clips."
+}

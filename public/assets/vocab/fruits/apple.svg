@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Smiling red apple">
+  <rect width="200" height="200" rx="36" fill="#FFE8E8"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <path d="M100 58 C100 40 112 30 124 28" stroke="#6B4423" stroke-width="8" stroke-linecap="round" fill="none"/>
+        <path d="M104 46 C122 24 148 30 144 50 C128 58 112 56 104 46Z" fill="#4ADE80"/>
+        <path d="M100 66 C76 48 44 68 48 112 C52 152 80 172 100 162 C120 172 148 152 152 112 C156 68 124 48 100 66Z" fill="#FF5A5F"/>
+        <ellipse cx="74" cy="92" rx="10" ry="18" transform="rotate(-18 74 92)" fill="#fff" opacity="0.3"/>
+        
+  <circle cx="84" cy="112" r="4.8" fill="#2A2D43"/>
+  <circle cx="116" cy="112" r="4.8" fill="#2A2D43"/>
+  <circle cx="82.5" cy="110.5" r="1.68" fill="#fff"/>
+  <circle cx="114.5" cy="110.5" r="1.68" fill="#fff"/><path d="M88 128 Q100 138 112 128" stroke="#2A2D43" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>

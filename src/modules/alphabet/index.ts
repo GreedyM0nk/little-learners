@@ -10,9 +10,9 @@ export const alphabetModule: LearningModuleDefinition = {
   shortTitleKey: 'modules.alphabet.shortTitle',
   descriptionKey: 'modules.alphabet.description',
   icon: BookOpen,
-  accentColor: '#FF6B6B',
-  accentDark: '#D94343',
-  accentTint: '#FFF1F1',
+  accentColor: '#F28B70',
+  accentDark: '#CF6045',
+  accentTint: '#FFF5D9',
   badgeText: 'Aa',
   component: AlphabetPage,
 };

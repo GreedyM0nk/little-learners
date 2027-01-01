@@ -12,23 +12,23 @@ export const THEMES: readonly ThemeDefinition[] = [
   {
     id: 'sunny',
     nameKey: 'settings.themes.sunny',
-    swatchPrimary: '#FF9F1C',
-    swatchSecondary: '#2EC4B6',
-    swatchBg: '#FFF8EB',
+    swatchPrimary: '#8E83C8',
+    swatchSecondary: '#83C9D3',
+    swatchBg: '#FFF9EF',
   },
   {
     id: 'sky',
     nameKey: 'settings.themes.sky',
-    swatchPrimary: '#3B82F6',
-    swatchSecondary: '#14B8A6',
-    swatchBg: '#F0F9FF',
+    swatchPrimary: '#4B9AA6',
+    swatchSecondary: '#8E83C8',
+    swatchBg: '#EAF8FA',
   },
   {
     id: 'meadow',
     nameKey: 'settings.themes.meadow',
-    swatchPrimary: '#22C55E',
-    swatchSecondary: '#F97316',
-    swatchBg: '#F3FBF4',
+    swatchPrimary: '#4DA692',
+    swatchSecondary: '#F28B70',
+    swatchBg: '#EAF8F0',
   },
 ] as const;
 

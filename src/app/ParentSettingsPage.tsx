@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { RotateCcw, ShieldCheck, Volume2, Palette, Sparkles, Check, LayoutGrid } from 'lucide-react';
+import { BarChart3, Lock, RotateCcw, ShieldCheck, Volume2, Palette, Sparkles, Check, LayoutGrid } from 'lucide-react';
 import { useApp } from './AppContext';
 import { THEMES } from '@/core/theme/themes';
 import { audioService } from '@/core/audio/audioService';
@@ -9,6 +10,7 @@ import { isModuleEnabled, type QuizDifficultyLevel } from '@/core/storage/prefer
 import { CountingObjectIcon } from '@/shared/components/CountingObjectIcon';
 import { PlayCard } from '@/shared/components/PlayCard';
 import { BigButton } from '@/shared/components/BigButton';
+import { ParentGate } from './ParentGate';
 
 function ToggleRow({
   label,
@@ -93,13 +95,57 @@ export function ParentSettingsPage() {
     preferences,
     updatePreferences,
     resetPreferences,
-    availableLanguages,
+    availableLanguages: _availableLanguages,
+    allLanguageMetadata,
+    selectLanguage,
     activeLanguage,
     isOnline,
+    parentUnlocked,
+    unlockParent,
+    lockParent,
   } = useApp();
+  void _availableLanguages;
+  const [confirmReset, setConfirmReset] = useState(false);
   const [resetMessage, setResetMessage] = useState(false);
+  const confirmTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (confirmTimerRef.current !== null) {
+        window.clearTimeout(confirmTimerRef.current);
+      }
+    };
+  }, []);
+
+  if (!parentUnlocked) {
+    return (
+      <div className="py-4">
+        <ParentGate
+          title={t('dashboard.gateTitle')}
+          description={t('settings.parentLockedHint')}
+          promptLabel={t('dashboard.gatePrompt')}
+          submitLabel={t('dashboard.gateSubmit')}
+          errorLabel={t('dashboard.gateError')}
+          onUnlock={unlockParent}
+        />
+      </div>
+    );
+  }
 
   const handleReset = () => {
+    if (!confirmReset) {
+      setConfirmReset(true);
+      if (confirmTimerRef.current !== null) {
+        window.clearTimeout(confirmTimerRef.current);
+      }
+      confirmTimerRef.current = window.setTimeout(() => setConfirmReset(false), 5000);
+      return;
+    }
+    if (confirmTimerRef.current !== null) {
+      window.clearTimeout(confirmTimerRef.current);
+      confirmTimerRef.current = null;
+    }
+    setConfirmReset(false);
     resetPreferences();
     setResetMessage(true);
     window.setTimeout(() => setResetMessage(false), 2500);
@@ -122,13 +168,34 @@ export function ParentSettingsPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
-      <div className="text-center sm:text-start">
-        <h1 className="font-display text-3xl font-extrabold text-[var(--ll-ink)] sm:text-4xl">
-          {t('settings.title')}
-        </h1>
-        <p className="mt-1 text-base font-semibold text-[var(--ll-ink-muted)]">
-          {t('settings.subtitle')}
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-3 text-center sm:text-start">
+        <div>
+          <h1 className="font-display text-3xl font-extrabold text-[var(--ll-ink)] sm:text-4xl">
+            {t('settings.title')}
+          </h1>
+          <p className="mt-1 text-base font-semibold text-[var(--ll-ink-muted)]">
+            {t('settings.subtitle')}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Link
+            to="/dashboard"
+            data-testid="open-parent-dashboard"
+            className="toy-press inline-flex min-h-11 items-center gap-2 rounded-2xl border-2 border-[var(--ll-grape)] bg-[var(--ll-surface)] px-4 py-2 font-display text-sm font-bold text-[var(--ll-grape-dark)]"
+          >
+            <BarChart3 className="h-4 w-4" aria-hidden="true" />
+            {t('dashboard.openDashboard')}
+          </Link>
+          <button
+            type="button"
+            onClick={lockParent}
+            data-testid="settings-lock-btn"
+            className="toy-press inline-flex min-h-11 items-center gap-1.5 rounded-2xl border-2 border-[var(--ll-grape)] bg-[var(--ll-surface)] px-3.5 py-2 font-display text-sm font-bold text-[var(--ll-grape-dark)] cursor-pointer"
+          >
+            <Lock className="h-4 w-4" aria-hidden="true" />
+            {t('app.lockParentLabel')}
+          </button>
+        </div>
       </div>
 
       {/* Audio & Voice */}
@@ -181,6 +248,13 @@ export function ParentSettingsPage() {
           checked={preferences.autoAdvance}
           onChange={(autoAdvance) => updatePreferences({ autoAdvance })}
           testId="toggle-auto-advance"
+        />
+        <ToggleRow
+          label={t('settings.hapticsTitle')}
+          description={t('settings.hapticsDesc')}
+          checked={preferences.hapticsEnabled}
+          onChange={(hapticsEnabled) => updatePreferences({ hapticsEnabled })}
+          testId="toggle-haptics"
         />
 
         <div className="mt-4">
@@ -392,16 +466,47 @@ export function ParentSettingsPage() {
           </label>
           <select
             id="language-select"
+            data-testid="settings-language-select"
             value={preferences.language}
-            onChange={(e) => updatePreferences({ language: e.target.value })}
+            onChange={(e) => void selectLanguage(e.target.value)}
             className="w-full min-h-12 rounded-2xl border-2 border-[var(--ll-border)] bg-white px-4 text-base font-bold text-[var(--ll-ink)] cursor-pointer"
           >
-            {availableLanguages.map((pack) => (
-              <option key={pack.code} value={pack.code}>
-                {pack.nativeName} ({pack.script.scriptName})
+            {allLanguageMetadata.map((meta) => (
+              <option key={meta.code} value={meta.code}>
+                {meta.nativeName} ({meta.scriptName})
               </option>
             ))}
           </select>
+        </div>
+
+        <div className="mb-5 border-t border-[var(--ll-border)] pt-4">
+          <div className="font-display text-lg font-bold text-[var(--ll-ink)]">
+            {t('settings.enabledLanguagesTitle')}
+          </div>
+          <p className="mb-2 text-sm font-semibold text-[var(--ll-ink-muted)]">
+            {t('settings.enabledLanguagesDesc')}
+          </p>
+          {allLanguageMetadata.map((meta) => {
+            const enabled = preferences.enabledLanguages.includes(meta.code);
+            return (
+              <ToggleRow
+                key={meta.code}
+                label={meta.nativeName}
+                description={meta.scriptName}
+                checked={enabled}
+                onChange={(nextEnabled) => {
+                  if (nextEnabled) {
+                    const updated = Array.from(new Set([...preferences.enabledLanguages, meta.code]));
+                    updatePreferences({ enabledLanguages: updated });
+                  } else if (preferences.enabledLanguages.length > 1) {
+                    const updated = preferences.enabledLanguages.filter((c) => c !== meta.code);
+                    updatePreferences({ enabledLanguages: updated });
+                  }
+                }}
+                testId={`toggle-language-${meta.code}`}
+              />
+            );
+          })}
         </div>
 
         <div>
@@ -465,17 +570,17 @@ export function ParentSettingsPage() {
           <BigButton
             type="button"
             size="sm"
-            color="var(--ll-surface-soft)"
-            shadowColor="var(--ll-border)"
-            textColor="var(--ll-ink)"
+            color={confirmReset ? '#EF4444' : 'var(--ll-surface-soft)'}
+            shadowColor={confirmReset ? '#B91C1C' : 'var(--ll-border)'}
+            textColor={confirmReset ? '#ffffff' : 'var(--ll-ink)'}
             onClick={handleReset}
             data-testid="reset-settings"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
-            {t('settings.reset')}
+            {confirmReset ? t('settings.confirmReset') : t('settings.reset')}
           </BigButton>
           {resetMessage && (
-            <span className="text-sm font-extrabold text-[var(--ll-mint-dark)]">
+            <span className="text-sm font-extrabold text-[var(--ll-mint-dark)]" role="status">
               {t('settings.resetDone')}
             </span>
           )}

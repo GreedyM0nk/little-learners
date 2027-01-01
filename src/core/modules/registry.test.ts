@@ -8,21 +8,33 @@ describe('ModuleRegistry', () => {
     moduleRegistry.clear();
   });
 
-  it('registers all 6 built-in modules in order', () => {
+  it('registers all 11 built-in modules in order', () => {
     registerBuiltInModules();
     const ids = moduleRegistry.getAll().map((m) => m.id);
-    expect(ids).toEqual(['alphabet', 'numbers', 'calculator', 'colors', 'shapes', 'animals']);
+    expect(ids).toEqual([
+      'alphabet',
+      'numbers',
+      'calculator',
+      'colors',
+      'shapes',
+      'animals',
+      'fruits',
+      'vegetables',
+      'vehicles',
+      'objects',
+      'stories',
+    ]);
   });
 
   it('allows dynamically registering a new module without modifying core code', () => {
     registerBuiltInModules();
     moduleRegistry.register({
-      id: 'stories',
-      route: '/stories',
-      order: 7,
-      titleKey: 'modules.stories.title',
-      shortTitleKey: 'modules.stories.short',
-      descriptionKey: 'modules.stories.desc',
+      id: 'music',
+      route: '/music',
+      order: 12,
+      titleKey: 'modules.music.title',
+      shortTitleKey: 'modules.music.short',
+      descriptionKey: 'modules.music.desc',
       icon: BookOpen,
       accentColor: '#6366F1',
       accentDark: '#4338CA',
@@ -30,15 +42,8 @@ describe('ModuleRegistry', () => {
       component: () => null,
     });
 
-    expect(moduleRegistry.getAll().map((m) => m.id)).toEqual([
-      'alphabet',
-      'numbers',
-      'calculator',
-      'colors',
-      'shapes',
-      'animals',
-      'stories',
-    ]);
+    expect(moduleRegistry.getAll()).toHaveLength(12);
+    expect(moduleRegistry.getAll()[11].id).toBe('music');
   });
 
   it('hides disabled modules by default', () => {
@@ -47,13 +52,7 @@ describe('ModuleRegistry', () => {
       ...moduleRegistry.get('alphabet')!,
       enabled: false,
     });
-    expect(moduleRegistry.getAll().map((m) => m.id)).toEqual([
-      'numbers',
-      'calculator',
-      'colors',
-      'shapes',
-      'animals',
-    ]);
-    expect(moduleRegistry.getAll({ includeDisabled: true })).toHaveLength(6);
+    expect(moduleRegistry.getAll()).toHaveLength(10);
+    expect(moduleRegistry.getAll({ includeDisabled: true })).toHaveLength(11);
   });
 });

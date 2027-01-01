@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="A cheerful yellow duck waking up under the bright morning sun">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#FEF9C3"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" rx="28" fill="url(#g)"/>
+  
+    <circle cx="292" cy="56" r="30" fill="#FACC15"/>
+    <ellipse cx="180" cy="200" rx="210" ry="52" fill="#86EFAC"/>
+    <ellipse cx="136" cy="146" rx="38" ry="26" fill="#FFD166"/>
+    <circle cx="116" cy="116" r="22" fill="#FFD166"/>
+    <path d="M94 118 Q80 122 96 128 Z" fill="#F97316"/>
+    <circle cx="110" cy="112" r="3.5" fill="#2A2D43"/>
+    <circle cx="240" cy="158" r="14" fill="#EC4899"/>
+    <circle cx="240" cy="158" r="10" fill="#EC4899"/>
+    <rect x="237" y="166" width="6" height="20" fill="#16A34A"/>
+    <circle cx="240" cy="158" r="4" fill="#FACC15"/>
+  
+</svg>

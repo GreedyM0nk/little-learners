@@ -10,9 +10,9 @@ export const numbersModule: LearningModuleDefinition = {
   shortTitleKey: 'modules.numbers.shortTitle',
   descriptionKey: 'modules.numbers.description',
   icon: Hash,
-  accentColor: '#FF9F1C',
-  accentDark: '#CC7600',
-  accentTint: '#FFF5E6',
+  accentColor: '#E5A520',
+  accentDark: '#B97D0C',
+  accentTint: '#FFF5D9',
   badgeText: '123',
   component: NumbersPage,
 };

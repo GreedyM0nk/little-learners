@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T13:18:31.601Z",
+  "generatedAt": "2026-12-31T13:34:07.731Z",
   "assets": [
     {
       "id": "alphabet-en-a",
@@ -380,6 +380,454 @@
       "mimeType": "image/svg+xml",
       "module": "animals",
       "alt": "Wise cute purple owl"
+    },
+    {
+      "id": "vocab-fruits-apple",
+      "kind": "image",
+      "path": "/assets/vocab/fruits/apple.svg",
+      "mimeType": "image/svg+xml",
+      "module": "fruits",
+      "alt": "Smiling red apple"
+    },
+    {
+      "id": "vocab-fruits-banana",
+      "kind": "image",
+      "path": "/assets/vocab/fruits/banana.svg",
+      "mimeType": "image/svg+xml",
+      "module": "fruits",
+      "alt": "Yellow smiling banana"
+    },
+    {
+      "id": "vocab-fruits-orange",
+      "kind": "image",
+      "path": "/assets/vocab/fruits/orange.svg",
+      "mimeType": "image/svg+xml",
+      "module": "fruits",
+      "alt": "Juicy orange fruit"
+    },
+    {
+      "id": "vocab-fruits-grapes",
+      "kind": "image",
+      "path": "/assets/vocab/fruits/grapes.svg",
+      "mimeType": "image/svg+xml",
+      "module": "fruits",
+      "alt": "Bunch of purple grapes"
+    },
+    {
+      "id": "vocab-fruits-strawberry",
+      "kind": "image",
+      "path": "/assets/vocab/fruits/strawberry.svg",
+      "mimeType": "image/svg+xml",
+      "module": "fruits",
+      "alt": "Sweet red strawberry"
+    },
+    {
+      "id": "vocab-fruits-watermelon",
+      "kind": "image",
+      "path": "/assets/vocab/fruits/watermelon.svg",
+      "mimeType": "image/svg+xml",
+      "module": "fruits",
+      "alt": "Watermelon slice"
+    },
+    {
+      "id": "vocab-fruits-mango",
+      "kind": "image",
+      "path": "/assets/vocab/fruits/mango.svg",
+      "mimeType": "image/svg+xml",
+      "module": "fruits",
+      "alt": "Golden sweet mango"
+    },
+    {
+      "id": "vocab-fruits-pineapple",
+      "kind": "image",
+      "path": "/assets/vocab/fruits/pineapple.svg",
+      "mimeType": "image/svg+xml",
+      "module": "fruits",
+      "alt": "Tropical pineapple"
+    },
+    {
+      "id": "vocab-vegetables-carrot",
+      "kind": "image",
+      "path": "/assets/vocab/vegetables/carrot.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vegetables",
+      "alt": "Crunchy orange carrot"
+    },
+    {
+      "id": "vocab-vegetables-tomato",
+      "kind": "image",
+      "path": "/assets/vocab/vegetables/tomato.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vegetables",
+      "alt": "Bright red tomato"
+    },
+    {
+      "id": "vocab-vegetables-potato",
+      "kind": "image",
+      "path": "/assets/vocab/vegetables/potato.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vegetables",
+      "alt": "Friendly brown potato"
+    },
+    {
+      "id": "vocab-vegetables-broccoli",
+      "kind": "image",
+      "path": "/assets/vocab/vegetables/broccoli.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vegetables",
+      "alt": "Little green broccoli tree"
+    },
+    {
+      "id": "vocab-vegetables-corn",
+      "kind": "image",
+      "path": "/assets/vocab/vegetables/corn.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vegetables",
+      "alt": "Sunny yellow corn cob"
+    },
+    {
+      "id": "vocab-vegetables-pea",
+      "kind": "image",
+      "path": "/assets/vocab/vegetables/pea.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vegetables",
+      "alt": "Happy green pea pod"
+    },
+    {
+      "id": "vocab-vegetables-cucumber",
+      "kind": "image",
+      "path": "/assets/vocab/vegetables/cucumber.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vegetables",
+      "alt": "Crisp green cucumber"
+    },
+    {
+      "id": "vocab-vegetables-pumpkin",
+      "kind": "image",
+      "path": "/assets/vocab/vegetables/pumpkin.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vegetables",
+      "alt": "Round orange pumpkin"
+    },
+    {
+      "id": "vocab-vehicles-car",
+      "kind": "image",
+      "path": "/assets/vocab/vehicles/car.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vehicles",
+      "alt": "Red toy car"
+    },
+    {
+      "id": "vocab-vehicles-bus",
+      "kind": "image",
+      "path": "/assets/vocab/vehicles/bus.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vehicles",
+      "alt": "Yellow school bus"
+    },
+    {
+      "id": "vocab-vehicles-train",
+      "kind": "image",
+      "path": "/assets/vocab/vehicles/train.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vehicles",
+      "alt": "Colorful choo-choo train"
+    },
+    {
+      "id": "vocab-vehicles-airplane",
+      "kind": "image",
+      "path": "/assets/vocab/vehicles/airplane.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vehicles",
+      "alt": "Blue flying airplane"
+    },
+    {
+      "id": "vocab-vehicles-boat",
+      "kind": "image",
+      "path": "/assets/vocab/vehicles/boat.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vehicles",
+      "alt": "Sailboat on blue water"
+    },
+    {
+      "id": "vocab-vehicles-bicycle",
+      "kind": "image",
+      "path": "/assets/vocab/vehicles/bicycle.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vehicles",
+      "alt": "Green kid bicycle"
+    },
+    {
+      "id": "vocab-vehicles-truck",
+      "kind": "image",
+      "path": "/assets/vocab/vehicles/truck.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vehicles",
+      "alt": "Orange dump truck"
+    },
+    {
+      "id": "vocab-vehicles-helicopter",
+      "kind": "image",
+      "path": "/assets/vocab/vehicles/helicopter.svg",
+      "mimeType": "image/svg+xml",
+      "module": "vehicles",
+      "alt": "Purple toy helicopter"
+    },
+    {
+      "id": "vocab-objects-cup",
+      "kind": "image",
+      "path": "/assets/vocab/objects/cup.svg",
+      "mimeType": "image/svg+xml",
+      "module": "objects",
+      "alt": "Blue drinking cup"
+    },
+    {
+      "id": "vocab-objects-book",
+      "kind": "image",
+      "path": "/assets/vocab/objects/book.svg",
+      "mimeType": "image/svg+xml",
+      "module": "objects",
+      "alt": "Open picture book"
+    },
+    {
+      "id": "vocab-objects-chair",
+      "kind": "image",
+      "path": "/assets/vocab/objects/chair.svg",
+      "mimeType": "image/svg+xml",
+      "module": "objects",
+      "alt": "Wooden little chair"
+    },
+    {
+      "id": "vocab-objects-ball",
+      "kind": "image",
+      "path": "/assets/vocab/objects/ball.svg",
+      "mimeType": "image/svg+xml",
+      "module": "objects",
+      "alt": "Colorful bouncy ball"
+    },
+    {
+      "id": "vocab-objects-spoon",
+      "kind": "image",
+      "path": "/assets/vocab/objects/spoon.svg",
+      "mimeType": "image/svg+xml",
+      "module": "objects",
+      "alt": "Shiny silver spoon"
+    },
+    {
+      "id": "vocab-objects-clock",
+      "kind": "image",
+      "path": "/assets/vocab/objects/clock.svg",
+      "mimeType": "image/svg+xml",
+      "module": "objects",
+      "alt": "Smiling wall clock"
+    },
+    {
+      "id": "vocab-objects-umbrella",
+      "kind": "image",
+      "path": "/assets/vocab/objects/umbrella.svg",
+      "mimeType": "image/svg+xml",
+      "module": "objects",
+      "alt": "Purple striped umbrella"
+    },
+    {
+      "id": "vocab-objects-shoe",
+      "kind": "image",
+      "path": "/assets/vocab/objects/shoe.svg",
+      "mimeType": "image/svg+xml",
+      "module": "objects",
+      "alt": "Pink little sneaker"
+    },
+    {
+      "id": "audio-animal-dog",
+      "kind": "audio",
+      "path": "/assets/audio/animals/dog.wav",
+      "mimeType": "audio/wav",
+      "module": "animals",
+      "fallbackText": "dog"
+    },
+    {
+      "id": "audio-animal-cat",
+      "kind": "audio",
+      "path": "/assets/audio/animals/cat.wav",
+      "mimeType": "audio/wav",
+      "module": "animals",
+      "fallbackText": "cat"
+    },
+    {
+      "id": "audio-animal-cow",
+      "kind": "audio",
+      "path": "/assets/audio/animals/cow.wav",
+      "mimeType": "audio/wav",
+      "module": "animals",
+      "fallbackText": "cow"
+    },
+    {
+      "id": "audio-animal-goat",
+      "kind": "audio",
+      "path": "/assets/audio/animals/goat.wav",
+      "mimeType": "audio/wav",
+      "module": "animals",
+      "fallbackText": "goat"
+    },
+    {
+      "id": "audio-animal-horse",
+      "kind": "audio",
+      "path": "/assets/audio/animals/horse.wav",
+      "mimeType": "audio/wav",
+      "module": "animals",
+      "fallbackText": "horse"
+    },
+    {
+      "id": "audio-animal-lion",
+      "kind": "audio",
+      "path": "/assets/audio/animals/lion.wav",
+      "mimeType": "audio/wav",
+      "module": "animals",
+      "fallbackText": "lion"
+    },
+    {
+      "id": "audio-animal-elephant",
+      "kind": "audio",
+      "path": "/assets/audio/animals/elephant.wav",
+      "mimeType": "audio/wav",
+      "module": "animals",
+      "fallbackText": "elephant"
+    },
+    {
+      "id": "audio-animal-tiger",
+      "kind": "audio",
+      "path": "/assets/audio/animals/tiger.wav",
+      "mimeType": "audio/wav",
+      "module": "animals",
+      "fallbackText": "tiger"
+    },
+    {
+      "id": "audio-animal-monkey",
+      "kind": "audio",
+      "path": "/assets/audio/animals/monkey.wav",
+      "mimeType": "audio/wav",
+      "module": "animals",
+      "fallbackText": "monkey"
+    },
+    {
+      "id": "audio-animal-duck",
+      "kind": "audio",
+      "path": "/assets/audio/animals/duck.wav",
+      "mimeType": "audio/wav",
+      "module": "animals",
+      "fallbackText": "duck"
+    },
+    {
+      "id": "audio-animal-parrot",
+      "kind": "audio",
+      "path": "/assets/audio/animals/parrot.wav",
+      "mimeType": "audio/wav",
+      "module": "animals",
+      "fallbackText": "parrot"
+    },
+    {
+      "id": "audio-animal-owl",
+      "kind": "audio",
+      "path": "/assets/audio/animals/owl.wav",
+      "mimeType": "audio/wav",
+      "module": "animals",
+      "fallbackText": "owl"
+    },
+    {
+      "id": "story-sunny-garden-1",
+      "kind": "image",
+      "path": "/assets/stories/sunny-garden-1.svg",
+      "mimeType": "image/svg+xml",
+      "module": "stories",
+      "alt": "sunny garden 1"
+    },
+    {
+      "id": "story-sunny-garden-2",
+      "kind": "image",
+      "path": "/assets/stories/sunny-garden-2.svg",
+      "mimeType": "image/svg+xml",
+      "module": "stories",
+      "alt": "sunny garden 2"
+    },
+    {
+      "id": "story-sunny-garden-3",
+      "kind": "image",
+      "path": "/assets/stories/sunny-garden-3.svg",
+      "mimeType": "image/svg+xml",
+      "module": "stories",
+      "alt": "sunny garden 3"
+    },
+    {
+      "id": "story-sunny-garden-4",
+      "kind": "image",
+      "path": "/assets/stories/sunny-garden-4.svg",
+      "mimeType": "image/svg+xml",
+      "module": "stories",
+      "alt": "sunny garden 4"
+    },
+    {
+      "id": "story-pip-blue-bus-1",
+      "kind": "image",
+      "path": "/assets/stories/pip-blue-bus-1.svg",
+      "mimeType": "image/svg+xml",
+      "module": "stories",
+      "alt": "pip blue bus 1"
+    },
+    {
+      "id": "story-pip-blue-bus-2",
+      "kind": "image",
+      "path": "/assets/stories/pip-blue-bus-2.svg",
+      "mimeType": "image/svg+xml",
+      "module": "stories",
+      "alt": "pip blue bus 2"
+    },
+    {
+      "id": "story-pip-blue-bus-3",
+      "kind": "image",
+      "path": "/assets/stories/pip-blue-bus-3.svg",
+      "mimeType": "image/svg+xml",
+      "module": "stories",
+      "alt": "pip blue bus 3"
+    },
+    {
+      "id": "story-pip-blue-bus-4",
+      "kind": "image",
+      "path": "/assets/stories/pip-blue-bus-4.svg",
+      "mimeType": "image/svg+xml",
+      "module": "stories",
+      "alt": "pip blue bus 4"
+    },
+    {
+      "id": "story-sleepy-owl-1",
+      "kind": "image",
+      "path": "/assets/stories/sleepy-owl-1.svg",
+      "mimeType": "image/svg+xml",
+      "module": "stories",
+      "alt": "sleepy owl 1"
+    },
+    {
+      "id": "story-sleepy-owl-2",
+      "kind": "image",
+      "path": "/assets/stories/sleepy-owl-2.svg",
+      "mimeType": "image/svg+xml",
+      "module": "stories",
+      "alt": "sleepy owl 2"
+    },
+    {
+      "id": "story-sleepy-owl-3",
+      "kind": "image",
+      "path": "/assets/stories/sleepy-owl-3.svg",
+      "mimeType": "image/svg+xml",
+      "module": "stories",
+      "alt": "sleepy owl 3"
+    },
+    {
+      "id": "story-sleepy-owl-4",
+      "kind": "image",
+      "path": "/assets/stories/sleepy-owl-4.svg",
+      "mimeType": "image/svg+xml",
+      "module": "stories",
+      "alt": "sleepy owl 4"
     }
   ]
 }

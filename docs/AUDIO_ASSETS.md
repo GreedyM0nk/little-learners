@@ -1,27 +1,29 @@
-# Audio Assets Guide (Phase 3)
+# Audio Assets & Multilingual Speech Guide (Phase 5)
 
-Little Learners uses a centralized, offline-friendly audio service (`src/core/audio/audioService.ts`) with three playback tiers:
+Little Learners uses a centralized, offline-friendly audio service (`src/core/audio/audioService.ts`) with strict language-aware playback priority:
 
-1. **Local Recorded Audio Files** (Howler.js) — when `AudioReference.file` is set and present.
-2. **Offline Browser Speech Synthesis** (`window.speechSynthesis`) — fallback using the active language pack's BCP-47 `locale`.
-3. **Synthesized Web Audio Chime** — gentle fallback if speech synthesis is unavailable.
+1. **Verified Local Prerecorded Audio** (Howler.js) — when `AudioReference.file` is set and present.
+2. **Browser Speech Synthesis** (`window.speechSynthesis`) — matched to the active language pack's BCP-47 `locale` (`en-US`, `bn-IN`, `hi-IN`). **For non-English locales, English/mismatched voices are strictly blocked** so Bengali or Hindi text is never read aloud with an English voice.
+3. **Graceful Chime Fallback** — gentle synthesized Web Audio chime + subtle `voiceUnavailableHint` status banner when no matching voice is installed.
 
-## Bundled Core Sound Effects
+Switching languages immediately stops any ongoing speech playback.
 
-Verified automatically by `npm run verify:assets`:
+## Bundled Local Audio (Verified by `npm run verify:assets`)
 
-`tap.wav`, `pop.wav`, `flip.wav`, `bump.wav`, `retry.wav`, `chime.wav`, `success.wav` in `/assets/audio/sfx/`.
+- **Core SFX (`7` WAVs)** in `/assets/audio/sfx/`: `tap.wav`, `pop.wav`, `flip.wav`, `bump.wav`, `retry.wav`, `chime.wav`, `success.wav`.
+  - License: Original procedural audio generated in-repo (CC0-equivalent / MIT).
+- **Animal Calls (`12` WAVs)** in `/assets/audio/animals/`: `dog.wav`, `cat.wav`, `cow.wav`, `goat.wav`, `horse.wav`, `lion.wav`, `elephant.wav`, `tiger.wav`, `monkey.wav`, `duck.wav`, `parrot.wav`, `owl.wav`.
+  - Audit status: Synthesized placeholders (`secondaryAudioVerified: false`); the `match-sound` quiz tab remains disabled until verified authentic CC0/CC-BY recordings replace them.
+  - License: Original procedural audio generated via `scripts/generate-animal-audio.mjs`.
 
-## Optional Recorded Speech Manifest (`public/assets/audio/audio-manifest.json`)
+## Per-Language Speech Coverage & Manifests
 
-Tracks **136 optional English pronunciation clips**:
+| Language | Manifest | Recorded Speech | Browser Speech Fallback | Native Review |
+| --- | --- | --- | --- | --- |
+| English (`en`) | [`audio-manifest.json`](../public/assets/audio/audio-manifest.json) | 0 MP3s (19 shared WAVs bundled) | `en-US` Web Speech | Baseline complete |
+| Bengali (`bn`) | [`audio-manifest.bn.json`](../public/assets/audio/audio-manifest.bn.json) | 0 MP3s (uses shared SFX/animal WAVs) | Strict `bn-IN`/`bn` voice match only | **Pending native review** |
+| Hindi (`hi`) | [`audio-manifest.hi.json`](../public/assets/audio/audio-manifest.hi.json) | 0 MP3s (uses shared SFX/animal WAVs) | Strict `hi-IN`/`hi` voice match only | **Pending native review** |
 
-- **Alphabet** (`78` clips): letters (`a–z`), words, phonics.
-- **Colors** (`10` clips): `/assets/audio/en/colors/color-*.mp3`
-- **Shapes** (`8` clips): `/assets/audio/en/shapes/shape-*.mp3`
-- **Numbers** (`21` clips): `/assets/audio/en/numbers/number-0.mp3` … `number-20.mp3`
-- **Calculator Operators & Messages** (`8` clips): `add`, `subtract`, `equals`, `clear`, `backspace`, `negative-blocked`, `max-exceeded`, `cleared`.
-- **Quiz Prompts** (`6` clips): `count-instruction`, `find-letter`, `find-color`, `find-shape`, `find-number`, `sequence-next`.
-- **Encouragement Phrases** (`5` clips): `yay-did-it`, `wonderful-job`, `hooray-found-it`, `good-try`, `almost-look`.
-
-> **Important for New Language Packs**: Browser `speechSynthesis` is useful for development, but **verified native-speaker recorded pronunciations** should be supplied before releasing Bengali, Hindi, or any additional language pack in production.
+### Device Limitations for Speech Synthesis
+- Desktop Linux/headless browsers and some iOS/Android devices do not ship `bn-IN` or `hi-IN` system voices by default. On those devices, Little Learners plays a gentle chime and shows a friendly status note rather than mispronouncing text with an English voice.
+- Supply verified, native-speaker prerecorded MP3/OGG clips under `/assets/audio/{en,bn,hi}/` before declaring native-quality pronunciation complete.

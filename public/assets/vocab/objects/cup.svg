@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Blue drinking cup">
+  <rect width="200" height="200" rx="36" fill="#E6F9FF"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <path d="M134 86 C164 86 164 130 134 130" fill="none" stroke="#0EA5E9" stroke-width="12" stroke-linecap="round"/>
+        <path d="M56 72 H138 L128 152 Q126 164 112 164 H82 Q68 164 66 152 Z" fill="#38BDF8"/>
+        <ellipse cx="97" cy="72" rx="41" ry="10" fill="#0284C7"/>
+        
+  <circle cx="84" cy="114" r="4.5" fill="#2A2D43"/>
+  <circle cx="110" cy="114" r="4.5" fill="#2A2D43"/>
+  <circle cx="82.5" cy="112.5" r="1.575" fill="#fff"/>
+  <circle cx="108.5" cy="112.5" r="1.575" fill="#fff"/><path d="M88 128 Q97 136 106 128" stroke="#0C4A6E" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

@@ -10,8 +10,8 @@ export const shapesModule: LearningModuleDefinition = {
   shortTitleKey: 'modules.shapes.shortTitle',
   descriptionKey: 'modules.shapes.description',
   icon: Shapes,
-  accentColor: '#3B82F6',
-  accentDark: '#1D4ED8',
-  accentTint: '#EFF6FF',
+  accentColor: '#5B9FB3',
+  accentDark: '#3E7A8C',
+  accentTint: '#EAF8FA',
   component: ShapesPage,
 };

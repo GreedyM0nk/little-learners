@@ -52,9 +52,11 @@ if (typeof window.SpeechSynthesisUtterance === 'undefined') {
 // Mock Howler to avoid audio context errors in jsdom.
 vi.mock('howler', () => ({
   Howler: { volume: vi.fn(), ctx: null },
-  Howl: vi.fn().mockImplementation(() => ({
-    play: vi.fn(),
-    stop: vi.fn(),
-    volume: vi.fn(),
-  })),
+  Howl: vi.fn(function MockHowl() {
+    return {
+      play: vi.fn(),
+      stop: vi.fn(),
+      volume: vi.fn(),
+    };
+  }),
 }));

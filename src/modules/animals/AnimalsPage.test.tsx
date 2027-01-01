@@ -21,7 +21,7 @@ describe('AnimalsPage (Generic Vocabulary Engine)', () => {
     vi.clearAllMocks();
   });
 
-  it('displays all 12 animals across domestic, wild, and birds with category filters', () => {
+  it('displays all 12 animals across domestic, wild, and birds with category filters and synthesized sound preview', () => {
     const playRefSpy = vi.spyOn(audioService, 'playReference');
     renderAnimals();
 
@@ -38,18 +38,22 @@ describe('AnimalsPage (Generic Vocabulary Engine)', () => {
 
     fireEvent.click(screen.getByTestId('animals-card-owl'));
     expect(screen.getByTestId('animals-detail-card')).toHaveTextContent(/Owl/i);
+    expect(screen.getByTestId('animals-sound-preview-note')).toHaveTextContent(/synthesized preview/i);
     expect(playRefSpy).toHaveBeenCalled();
 
     fireEvent.click(screen.getByTestId('animals-btn-hear-sound'));
     expect(playRefSpy).toHaveBeenCalledTimes(2);
   });
 
-  it('supports listen, match-name, match-sound, and quiz activities with gentle retry', () => {
+  it('disables match-sound quiz while animal audio is unverified and keeps listen, match-name, and quiz working', () => {
     window.localStorage.setItem(
       'little-learners:preferences',
       JSON.stringify({ quizDifficulty: 'intermediate' })
     );
     renderAnimals();
+
+    // Match Sound tab must stay hidden until authentic recordings are verified
+    expect(screen.queryByTestId('animals-mode-match-sound')).not.toBeInTheDocument();
 
     // Listen & Identify
     fireEvent.click(screen.getByTestId('animals-mode-listen'));
@@ -69,10 +73,6 @@ describe('AnimalsPage (Generic Vocabulary Engine)', () => {
     // Match Image to Name
     fireEvent.click(screen.getByTestId('animals-mode-match-name'));
     expect(screen.getByTestId('animals-match-name')).toBeInTheDocument();
-
-    // Match Sound to Image
-    fireEvent.click(screen.getByTestId('animals-mode-match-sound'));
-    expect(screen.getByTestId('animals-match-sound')).toBeInTheDocument();
 
     // Recognition Quiz
     fireEvent.click(screen.getByTestId('animals-mode-quiz'));

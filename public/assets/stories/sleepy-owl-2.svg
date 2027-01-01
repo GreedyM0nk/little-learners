@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Little purple owl waving hello to the glowing crescent moon">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" rx="28" fill="url(#g)"/>
+  
+    <circle cx="274" cy="62" r="34" fill="#FEF08A"/>
+    <circle cx="288" cy="54" r="28" fill="#312E81"/>
+    <circle cx="72" cy="54" r="4.5" fill="#FDE047"/><circle cx="136" cy="36" r="3.5" fill="#fff"/>
+    <circle cx="188" cy="78" r="4" fill="#FDE047"/><circle cx="96" cy="108" r="3.5" fill="#fff"/>
+    <ellipse cx="180" cy="152" rx="40" ry="44" fill="#8B5CF6"/>
+    <ellipse cx="180" cy="166" rx="26" ry="22" fill="#EDE9FE"/>
+    <circle cx="164" cy="136" r="12" fill="#fff"/><circle cx="196" cy="136" r="12" fill="#fff"/>
+    <circle cx="164" cy="136" r="4.5" fill="#1E1B4B"/><circle cx="196" cy="136" r="4.5" fill="#1E1B4B"/>
+  
+</svg>

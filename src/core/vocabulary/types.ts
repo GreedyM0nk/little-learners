@@ -30,6 +30,8 @@ export interface VocabularyItem {
   audio: AudioReference;
   /** Optional secondary sound (e.g., animal call, vehicle horn, chime). */
   secondaryAudio?: AudioReference;
+  /** True only when secondaryAudio is a verified authentic recording suitable for sound-matching quizzes. */
+  secondaryAudioVerified?: boolean;
   /** Optional short display label for the secondary sound (e.g., "Woof! Woof!"). */
   secondarySoundLabel?: string;
   /** Primary card accent color. */
@@ -75,6 +77,7 @@ export interface VocabularyModuleLabels {
   quizMode: string;
   sayName: string;
   hearSound: string;
+  soundPreviewNote?: string;
   hearAgain: string;
   nextQuestion: string;
   tryAgain: string;

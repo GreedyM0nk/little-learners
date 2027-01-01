@@ -1,5 +1,6 @@
 import type { AudioReference } from '@/core/assets/manifest';
 import type { VocabularyModuleLabels, VocabularyPackData } from '@/core/vocabulary/types';
+import type { StoriesModuleLabels, StoriesPackData } from '@/core/stories/types';
 
 export type TextDirection = 'ltr' | 'rtl';
 
@@ -29,6 +30,8 @@ export interface LetterAudioSet {
   phonic: AudioReference;
 }
 
+export type LetterGroup = 'vowel' | 'consonant' | 'conjunct' | 'other';
+
 export interface LetterEntry {
   /** Unique identifier within the language pack (e.g., "a", "alif", "ka"). */
   id: string;
@@ -36,6 +39,8 @@ export interface LetterEntry {
   displayPrimary: string;
   /** Optional secondary glyph (lowercase for cased scripts). */
   displaySecondary?: string;
+  /** Optional script group (vowel / consonant / conjunct) for filtering & future advanced script concepts. */
+  group?: LetterGroup;
   /** Optional transliteration or romanization hint for multi-language learners. */
   transliteration?: string;
   /** Friendly example word starting with or featuring this letter. */
@@ -191,6 +196,7 @@ export interface CalculatorSpeechPack {
 export interface LanguageTranslations {
   app: {
     title: string;
+    subtitle: string;
     tagline: string;
     home: string;
     settings: string;
@@ -203,11 +209,30 @@ export interface LanguageTranslations {
     noAdsBadge: string;
     activitiesNavLabel: string;
     loadingModule: string;
+    learnNavLabel: string;
+    storiesNavLabel: string;
+    parentNavLabel: string;
+    lockParentLabel: string;
+    languageSelectorLabel: string;
+    voiceUnavailableHint: string;
   };
   home: {
     greeting: string;
     chooseActivity: string;
     playNow: string;
+    openLearn: string;
+    openLearnDesc: string;
+    openStories: string;
+    openStoriesDesc: string;
+    favoritesHeading: string;
+    seeAllModules: string;
+  };
+  learn: {
+    title: string;
+    subtitle: string;
+    coreHeading: string;
+    worldHeading: string;
+    emptyMessage: string;
   };
   modules: {
     alphabet: {
@@ -240,6 +265,31 @@ export interface LanguageTranslations {
       shortTitle: string;
       description: string;
     };
+    fruits: {
+      title: string;
+      shortTitle: string;
+      description: string;
+    };
+    vegetables: {
+      title: string;
+      shortTitle: string;
+      description: string;
+    };
+    vehicles: {
+      title: string;
+      shortTitle: string;
+      description: string;
+    };
+    objects: {
+      title: string;
+      shortTitle: string;
+      description: string;
+    };
+    stories: {
+      title: string;
+      shortTitle: string;
+      description: string;
+    };
   };
   alphabet: {
     viewModeLabel: string;
@@ -257,6 +307,10 @@ export interface LanguageTranslations {
     playAll: string;
     autoAdvancePlaying: string;
     autoAdvancePaused: string;
+    groupFilterLabel: string;
+    allGroupsLabel: string;
+    vowelsLabel: string;
+    consonantsLabel: string;
     quiz: {
       title: string;
       prompt: string;
@@ -328,6 +382,42 @@ export interface LanguageTranslations {
     scoreLabel: string;
   };
   animals: VocabularyModuleLabels;
+  fruits: VocabularyModuleLabels;
+  vegetables: VocabularyModuleLabels;
+  vehicles: VocabularyModuleLabels;
+  objects: VocabularyModuleLabels;
+  stories: StoriesModuleLabels;
+  dashboard: {
+    title: string;
+    subtitle: string;
+    openSettings: string;
+    openDashboard: string;
+    gateTitle: string;
+    gateDesc: string;
+    gatePrompt: string;
+    gateSubmit: string;
+    gateError: string;
+    sessionsLabel: string;
+    completedLabel: string;
+    vocabLabel: string;
+    storiesLabel: string;
+    modulesHeading: string;
+    moduleSessions: string;
+    moduleExplored: string;
+    moduleBestScore: string;
+    recentHeading: string;
+    noActivity: string;
+    exportBtn: string;
+    exportDone: string;
+    resetBtn: string;
+    confirmResetBtn: string;
+    resetDone: string;
+    activeLanguageLabel: string;
+    languageBreakdownHeading: string;
+    lettersLabel: string;
+    quizAttemptsLabel: string;
+    manageLanguagesBtn: string;
+  };
   calculator: {
     title: string;
     modeLabel: string;
@@ -393,8 +483,12 @@ export interface LanguageTranslations {
     showBothCasesDesc: string;
     reducedMotion: string;
     reducedMotionDesc: string;
+    hapticsTitle: string;
+    hapticsDesc: string;
     appearanceSection: string;
     language: string;
+    enabledLanguagesTitle: string;
+    enabledLanguagesDesc: string;
     theme: string;
     themes: {
       sunny: string;
@@ -405,8 +499,22 @@ export interface LanguageTranslations {
     privacyText: string;
     offlineStatus: string;
     reset: string;
+    confirmReset: string;
     resetDone: string;
+    parentLockedHint: string;
   };
+}
+
+export type LanguageReviewStatus = 'reviewed' | 'draft-unreviewed';
+
+export interface LanguageMetadata {
+  code: string;
+  locale: string;
+  nativeName: string;
+  scriptName: string;
+  direction: TextDirection;
+  hasCase: boolean;
+  reviewStatus: LanguageReviewStatus;
 }
 
 export interface LanguagePack {
@@ -416,6 +524,8 @@ export interface LanguagePack {
   locale: string;
   /** Native display name shown in the language selector. */
   nativeName: string;
+  /** Documentation status for native-speaker review (never displayed in child UI). */
+  reviewStatus?: LanguageReviewStatus;
   /** Script layout rules so UI adapts to RTL, non-cased, localized numerals, or longer alphabets. */
   script: ScriptLayoutConfig;
   /** UI translation strings for i18next. */
@@ -430,6 +540,11 @@ export interface LanguagePack {
   numbers: NumbersPackData;
   /** Animals vocabulary category powered by the generic VocabularyModuleView. */
   animals: VocabularyPackData;
+  fruits: VocabularyPackData;
+  vegetables: VocabularyPackData;
+  vehicles: VocabularyPackData;
+  objects: VocabularyPackData;
+  stories: StoriesPackData;
   /** Spoken number/operator definitions and counting objects for the talking calculator. */
   calculator: CalculatorSpeechPack;
 }

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Crunchy orange carrot">
+  <rect width="200" height="200" rx="36" fill="#FFF4E6"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <path d="M100 58 L78 26 L98 46 L100 20 L102 46 L122 26 Z" fill="#22C55E"/>
+        <path d="M68 62 Q100 44 132 62 L106 168 Q100 180 94 168 Z" fill="#F97316"/>
+        <path d="M82 96 H98 M104 118 H118 M88 138 H100" stroke="#EA580C" stroke-width="4" stroke-linecap="round"/>
+        
+  <circle cx="88" cy="82" r="4.4" fill="#2A2D43"/>
+  <circle cx="112" cy="82" r="4.4" fill="#2A2D43"/>
+  <circle cx="86.5" cy="80.5" r="1.54" fill="#fff"/>
+  <circle cx="110.5" cy="80.5" r="1.54" fill="#fff"/>
+</svg>

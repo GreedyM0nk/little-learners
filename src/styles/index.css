@@ -4,6 +4,24 @@
   --font-display: "Fredoka", "Nunito", "Quicksand", ui-rounded, "Segoe UI Rounded", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", system-ui, -apple-system, sans-serif;
   --font-body: "Nunito", "Quicksand", ui-rounded, "Segoe UI", "Hiragino Maru Gothic ProN", system-ui, -apple-system, sans-serif;
 
+  /* Official Kalpika Brand Tokens */
+  --color-kp-lavender: var(--kp-lavender);
+  --color-kp-lavender-dark: var(--kp-lavender-dark);
+  --color-kp-sky: var(--kp-sky);
+  --color-kp-sky-dark: var(--kp-sky-dark);
+  --color-kp-aqua: var(--kp-aqua);
+  --color-kp-aqua-dark: var(--kp-aqua-dark);
+  --color-kp-yellow: var(--kp-yellow);
+  --color-kp-yellow-dark: var(--kp-yellow-dark);
+  --color-kp-coral: var(--kp-coral);
+  --color-kp-coral-dark: var(--kp-coral-dark);
+  --color-kp-cream: var(--kp-cream);
+  --color-kp-twilight: var(--kp-twilight);
+  --color-kp-pale-lavender: var(--kp-pale-lavender);
+  --color-kp-pale-blue: var(--kp-pale-blue);
+  --color-kp-pale-green: var(--kp-pale-green);
+
+  /* Semantic aliases preserved for all existing modules */
   --color-cream: var(--ll-bg);
   --color-surface: var(--ll-surface);
   --color-surface-soft: var(--ll-surface-soft);
@@ -27,71 +45,96 @@
   --radius-pill: 9999px;
 }
 
+/* Official Kalpika Colour System */
+:root {
+  --kp-lavender: #8e83c8;
+  --kp-lavender-dark: #685ca6;
+  --kp-sky: #83c9d3;
+  --kp-sky-dark: #4b9aa6;
+  --kp-aqua: #8ed8c7;
+  --kp-aqua-dark: #4da692;
+  --kp-yellow: #ffc94a;
+  --kp-yellow-dark: #d99714;
+  --kp-coral: #f28b70;
+  --kp-coral-dark: #cf6045;
+  --kp-cream: #fff5d9;
+  --kp-twilight: #34365f;
+  --kp-muted: #5a5d82;
+  --kp-white: #ffffff;
+  --kp-pale-lavender: #f0eafb;
+  --kp-pale-blue: #eaf8fa;
+  --kp-pale-green: #eaf8f0;
+  --kp-warm-bg: #fff9ef;
+}
+
+/* Default theme: Kalpika Magical Sky */
 :root,
 [data-theme="sunny"] {
-  --ll-bg: #fff8eb;
-  --ll-surface: #ffffff;
-  --ll-surface-soft: #fff1d6;
-  --ll-ink: #2a2d43;
-  --ll-ink-muted: #5d627d;
-  --ll-primary: #ff9f1c;
-  --ll-primary-dark: #d97706;
-  --ll-secondary: #2ec4b6;
-  --ll-secondary-dark: #159488;
-  --ll-accent: #ffbf69;
-  --ll-accent-dark: #e09124;
-  --ll-mint: #52d1a0;
-  --ll-mint-dark: #25a574;
-  --ll-coral: #ff6b6b;
-  --ll-coral-dark: #e04545;
-  --ll-grape: #8b7cff;
-  --ll-grape-dark: #6353db;
-  --ll-border: #f3e2c3;
-  --ll-ring: #ff9f1c;
+  --ll-bg: var(--kp-warm-bg);
+  --ll-surface: var(--kp-white);
+  --ll-surface-soft: var(--kp-pale-lavender);
+  --ll-ink: var(--kp-twilight);
+  --ll-ink-muted: var(--kp-muted);
+  --ll-primary: var(--kp-lavender);
+  --ll-primary-dark: var(--kp-lavender-dark);
+  --ll-secondary: var(--kp-sky);
+  --ll-secondary-dark: var(--kp-sky-dark);
+  --ll-accent: var(--kp-yellow);
+  --ll-accent-dark: var(--kp-yellow-dark);
+  --ll-mint: var(--kp-aqua);
+  --ll-mint-dark: var(--kp-aqua-dark);
+  --ll-coral: var(--kp-coral);
+  --ll-coral-dark: var(--kp-coral-dark);
+  --ll-grape: var(--kp-lavender);
+  --ll-grape-dark: var(--kp-lavender-dark);
+  --ll-border: #e3ddf2;
+  --ll-ring: var(--kp-lavender);
 }
 
+/* Alternate theme: Sky Island */
 [data-theme="sky"] {
-  --ll-bg: #f0f9ff;
-  --ll-surface: #ffffff;
-  --ll-surface-soft: #dff2ff;
-  --ll-ink: #1e2f4a;
-  --ll-ink-muted: #526885;
-  --ll-primary: #3b82f6;
-  --ll-primary-dark: #1d4ed8;
-  --ll-secondary: #14b8a6;
-  --ll-secondary-dark: #0f766e;
-  --ll-accent: #f59e0b;
-  --ll-accent-dark: #b45309;
-  --ll-mint: #34d399;
-  --ll-mint-dark: #059669;
-  --ll-coral: #fb7185;
-  --ll-coral-dark: #e11d48;
-  --ll-grape: #8b5cf6;
-  --ll-grape-dark: #6d28d9;
-  --ll-border: #cfe6fa;
-  --ll-ring: #3b82f6;
+  --ll-bg: var(--kp-pale-blue);
+  --ll-surface: var(--kp-white);
+  --ll-surface-soft: #dcf1f6;
+  --ll-ink: var(--kp-twilight);
+  --ll-ink-muted: #4f6478;
+  --ll-primary: var(--kp-sky-dark);
+  --ll-primary-dark: #387c87;
+  --ll-secondary: var(--kp-lavender);
+  --ll-secondary-dark: var(--kp-lavender-dark);
+  --ll-accent: var(--kp-yellow);
+  --ll-accent-dark: var(--kp-yellow-dark);
+  --ll-mint: var(--kp-aqua);
+  --ll-mint-dark: var(--kp-aqua-dark);
+  --ll-coral: var(--kp-coral);
+  --ll-coral-dark: var(--kp-coral-dark);
+  --ll-grape: var(--kp-lavender);
+  --ll-grape-dark: var(--kp-lavender-dark);
+  --ll-border: #cae5eb;
+  --ll-ring: var(--kp-sky-dark);
 }
 
+/* Alternate theme: Whispering Meadow */
 [data-theme="meadow"] {
-  --ll-bg: #f3fbf4;
-  --ll-surface: #ffffff;
-  --ll-surface-soft: #e0f5e3;
-  --ll-ink: #233829;
-  --ll-ink-muted: #4f6b57;
-  --ll-primary: #22c55e;
-  --ll-primary-dark: #15803d;
-  --ll-secondary: #f97316;
-  --ll-secondary-dark: #c2410c;
-  --ll-accent: #eab308;
-  --ll-accent-dark: #a16207;
-  --ll-mint: #14b8a6;
-  --ll-mint-dark: #0f766e;
-  --ll-coral: #f43f5e;
-  --ll-coral-dark: #be123c;
-  --ll-grape: #a855f7;
-  --ll-grape-dark: #7e22ce;
-  --ll-border: #c9ebd0;
-  --ll-ring: #22c55e;
+  --ll-bg: var(--kp-pale-green);
+  --ll-surface: var(--kp-white);
+  --ll-surface-soft: #dcf2e5;
+  --ll-ink: #2c3e44;
+  --ll-ink-muted: #4f6865;
+  --ll-primary: var(--kp-aqua-dark);
+  --ll-primary-dark: #378371;
+  --ll-secondary: var(--kp-coral);
+  --ll-secondary-dark: var(--kp-coral-dark);
+  --ll-accent: var(--kp-yellow);
+  --ll-accent-dark: var(--kp-yellow-dark);
+  --ll-mint: var(--kp-aqua);
+  --ll-mint-dark: var(--kp-aqua-dark);
+  --ll-coral: var(--kp-coral);
+  --ll-coral-dark: var(--kp-coral-dark);
+  --ll-grape: var(--kp-lavender);
+  --ll-grape-dark: var(--kp-lavender-dark);
+  --ll-border: #c9e6d8;
+  --ll-ring: var(--kp-aqua-dark);
 }
 
 @layer base {
@@ -103,20 +146,45 @@
     scroll-behavior: smooth;
   }
 
+  html[lang="bn"],
+  html[lang="hi"] {
+    line-height: 1.55;
+  }
+
   body {
     margin: 0;
     min-height: 100dvh;
     background-color: var(--ll-bg);
     background-image:
-      radial-gradient(circle at 12% 14%, color-mix(in srgb, var(--ll-accent) 22%, transparent) 0, transparent 28%),
-      radial-gradient(circle at 88% 82%, color-mix(in srgb, var(--ll-secondary) 18%, transparent) 0, transparent 30%),
-      radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--ll-grape) 12%, transparent) 0, transparent 22%);
+      radial-gradient(circle at 10% 8%, color-mix(in srgb, var(--kp-lavender) 14%, transparent) 0, transparent 34%),
+      radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--kp-sky) 16%, transparent) 0, transparent 34%),
+      radial-gradient(circle at 86% 88%, color-mix(in srgb, var(--kp-aqua) 15%, transparent) 0, transparent 32%),
+      radial-gradient(circle at 12% 86%, color-mix(in srgb, var(--kp-cream) 72%, transparent) 0, transparent 32%);
     background-attachment: fixed;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
+    font-family: var(--ll-script-font, var(--font-display)), var(--font-display);
+  }
+
+  .font-display {
+    font-family: var(--ll-script-font, var(--font-display)), var(--font-display);
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="hi"] h1,
+  html[lang="hi"] h2 {
+    line-height: 1.32;
+  }
+
+  [lang="bn"] {
+    font-family: "Noto Sans Bengali", "Fredoka", "Nunito", system-ui, sans-serif;
+  }
+
+  [lang="hi"] {
+    font-family: "Noto Sans Devanagari", "Fredoka", "Nunito", system-ui, sans-serif;
   }
 
   button,
@@ -131,10 +199,28 @@
   }
 }
 
+/* Kalpika playful tactile surfaces */
+.kp-wordmark {
+  color: var(--kp-yellow);
+  text-shadow: 0 2px 0 var(--kp-coral-dark);
+  -webkit-text-stroke: 2px var(--kp-coral-dark);
+  paint-order: stroke fill;
+  letter-spacing: 0.015em;
+}
+
+.kp-hero-sky {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--kp-lavender) 24%, var(--kp-white)) 0%,
+    var(--kp-pale-blue) 52%,
+    var(--kp-cream) 100%
+  );
+}
+
 .toy-shadow {
   box-shadow:
     0 6px 0 var(--ll-border),
-    0 12px 24px -10px rgba(42, 45, 67, 0.12);
+    0 14px 26px -12px rgba(52, 54, 95, 0.14);
 }
 
 .toy-press {
@@ -145,8 +231,54 @@
   transform: translateY(4px);
 }
 
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-x {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+
 .safe-bottom {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Gentle, GPU-light Kalpika ambient motion */
+@keyframes kp-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes kp-twinkle {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.kp-float {
+  animation: kp-float 5.2s ease-in-out infinite;
+}
+
+.kp-float-slow {
+  animation: kp-float 6.8s ease-in-out infinite;
+}
+
+.kp-twinkle {
+  animation: kp-twinkle 3.8s ease-in-out infinite;
+}
+
+.kp-twinkle-delayed {
+  animation: kp-twinkle 4.6s ease-in-out 1.4s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -158,6 +290,12 @@
     transition: none;
     transform: none;
   }
+  .kp-float,
+  .kp-float-slow,
+  .kp-twinkle,
+  .kp-twinkle-delayed {
+    animation: none;
+  }
 }
 
 html[data-reduced-motion="true"] {
@@ -168,4 +306,11 @@ html[data-reduced-motion="true"] .toy-press,
 html[data-reduced-motion="true"] .toy-press:active {
   transition: none;
   transform: none;
+}
+
+html[data-reduced-motion="true"] .kp-float,
+html[data-reduced-motion="true"] .kp-float-slow,
+html[data-reduced-motion="true"] .kp-twinkle,
+html[data-reduced-motion="true"] .kp-twinkle-delayed {
+  animation: none;
 }

@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Gamepad2, Grid2X2, RectangleHorizontal } from 'lucide-react';
 import { useApp } from '@/app/AppContext';
 import { audioService } from '@/core/audio/audioService';
 import { progressTracker } from '@/core/progress/types';
+import { formatNumberForLanguage } from '@/languages/formatters';
+import type { LetterGroup } from '@/languages/types';
 import { AlphabetGrid } from './components/AlphabetGrid';
 import { LetterFlashcard } from './components/LetterFlashcard';
 import { LetterQuizGame } from './components/LetterQuizGame';
@@ -13,13 +15,30 @@ type AlphabetMode = 'grid' | 'card' | 'quiz';
 export function AlphabetPage() {
   const { t } = useTranslation();
   const { activeLanguage, preferences, updatePreferences } = useApp();
-  const letters = activeLanguage.alphabet.letters;
+  const allLetters = activeLanguage.alphabet.letters;
   const script = activeLanguage.script;
 
   const [mode, setMode] = useState<AlphabetMode>('grid');
+  const [selectedGroup, setSelectedGroup] = useState<'all' | LetterGroup>('all');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [celebrateKey, setCelebrateKey] = useState(0);
   const [autoAdvancePaused, setAutoAdvancePaused] = useState(false);
+
+  const availableGroups = useMemo(() => {
+    const groups = new Set<LetterGroup>();
+    for (const entry of allLetters) {
+      if (entry.group) groups.add(entry.group);
+    }
+    return Array.from(groups);
+  }, [allLetters]);
+
+  const letters = useMemo(
+    () =>
+      selectedGroup === 'all' || availableGroups.length < 2
+        ? allLetters
+        : allLetters.filter((l) => l.group === selectedGroup),
+    [allLetters, availableGroups.length, selectedGroup]
+  );
 
   // Guard index when switching to a language pack with a different script length.
   const safeIndex = letters.length > 0 ? Math.min(selectedIndex, letters.length - 1) : 0;
@@ -27,6 +46,7 @@ export function AlphabetPage() {
 
   useEffect(() => {
     setSelectedIndex(0);
+    setSelectedGroup('all');
   }, [activeLanguage.code]);
 
   const speakLetter = useCallback(
@@ -159,14 +179,17 @@ export function AlphabetPage() {
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5" lang={activeLanguage.code}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-extrabold text-[var(--ll-ink)] sm:text-4xl">
             {t('modules.alphabet.title')}
           </h1>
           <p className="text-sm font-bold text-[var(--ll-ink-muted)]">
-            {script.scriptName} · {t('alphabet.letterCount', { count: letters.length })}
+            {script.scriptName} ·{' '}
+            {t('alphabet.letterCount', {
+              count: formatNumberForLanguage(letters.length, activeLanguage) as unknown as number,
+            })}
           </p>
         </div>
 
@@ -230,10 +253,54 @@ export function AlphabetPage() {
         </div>
       </div>
 
+      {/* Script group filters (e.g. Bengali স্বরবর্ণ/ব্যঞ্জনবর্ণ, Hindi स्वर/व्यंजन) */}
+      {availableGroups.length >= 2 && mode !== 'quiz' && (
+        <div
+          className="flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label={t('alphabet.groupFilterLabel')}
+          data-testid="alphabet-group-filters"
+        >
+          {(['all', ...availableGroups] as Array<'all' | LetterGroup>).map((grp) => {
+            const active = selectedGroup === grp;
+            const label =
+              grp === 'all'
+                ? t('alphabet.allGroupsLabel')
+                : grp === 'vowel'
+                  ? t('alphabet.vowelsLabel')
+                  : grp === 'consonant'
+                    ? t('alphabet.consonantsLabel')
+                    : grp;
+            return (
+              <button
+                key={grp}
+                type="button"
+                data-testid={`alphabet-group-${grp}`}
+                aria-pressed={active}
+                onClick={() => {
+                  audioService.playUiTap();
+                  setSelectedGroup(grp);
+                  setSelectedIndex(0);
+                }}
+                className="toy-press min-h-10 rounded-full border-2 px-4 py-1.5 font-display text-sm font-bold cursor-pointer"
+                style={{
+                  backgroundColor: active ? 'var(--ll-secondary)' : 'var(--ll-surface)',
+                  borderColor: active ? 'var(--ll-secondary-dark)' : 'var(--ll-border)',
+                  color: active ? '#ffffff' : 'var(--ll-ink)',
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
       {mode === 'grid' && (
         <AlphabetGrid
           letters={letters}
           script={script}
+          scriptCode={activeLanguage.code}
           selectedIndex={safeIndex}
           showBothCases={preferences.showBothCases}
           onSelect={handleSelectTile}
@@ -244,6 +311,7 @@ export function AlphabetPage() {
         <LetterFlashcard
           letter={currentLetter}
           script={script}
+          scriptCode={activeLanguage.code}
           index={safeIndex}
           total={letters.length}
           showBothCases={preferences.showBothCases}

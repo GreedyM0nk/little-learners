@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Happy green pea pod">
+  <rect width="200" height="200" rx="36" fill="#F0FDF4"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <path d="M32 124 Q100 184 168 92 Q132 112 100 112 Q62 112 32 124Z" fill="#16A34A"/>
+        <circle cx="68" cy="116" r="18" fill="#4ADE80" stroke="#15803D" stroke-width="2.5"/>
+        <circle cx="104" cy="110" r="18" fill="#4ADE80" stroke="#15803D" stroke-width="2.5"/>
+        <circle cx="136" cy="94" r="16" fill="#4ADE80" stroke="#15803D" stroke-width="2.5"/>
+        
+  <circle cx="98" cy="108" r="3" fill="#2A2D43"/>
+  <circle cx="110" cy="108" r="3" fill="#2A2D43"/>
+  <circle cx="96.5" cy="106.5" r="1.0499999999999998" fill="#fff"/>
+  <circle cx="108.5" cy="106.5" r="1.0499999999999998" fill="#fff"/>
+</svg>

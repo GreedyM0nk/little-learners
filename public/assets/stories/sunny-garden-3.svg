@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Three big colorful flowers blooming in the garden">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" rx="28" fill="url(#g)"/>
+  
+    <ellipse cx="180" cy="205" rx="220" ry="52" fill="#86EFAC"/>
+    <circle cx="96" cy="136" r="28" fill="#22C55E"/>
+    <circle cx="180" cy="126" r="28" fill="#F472B6"/>
+    <circle cx="264" cy="138" r="28" fill="#A78BFA"/>
+    <rect x="92" y="156" width="8" height="32" fill="#15803D"/>
+    <rect x="176" y="148" width="8" height="38" fill="#15803D"/>
+    <rect x="260" y="158" width="8" height="30" fill="#15803D"/>
+    <circle cx="96" cy="136" r="9" fill="#FACC15"/>
+    <circle cx="180" cy="126" r="9" fill="#FEF08A"/>
+    <circle cx="264" cy="138" r="9" fill="#FDE047"/>
+  
+</svg>

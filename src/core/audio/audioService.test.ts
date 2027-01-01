@@ -58,11 +58,13 @@ describe('AudioService', () => {
 
   it('falls back gracefully to speechSynthesis when a local audio file fails to load', async () => {
     const mockedHowl = Howl as unknown as ReturnType<typeof vi.fn>;
-    mockedHowl.mockImplementationOnce((opts: { onloaderror?: () => void }) => ({
-      play: vi.fn(() => opts.onloaderror?.()),
-      stop: vi.fn(),
-      volume: vi.fn(),
-    }));
+    mockedHowl.mockImplementationOnce(function MockFailHowl(opts: { onloaderror?: () => void }) {
+      return {
+        play: vi.fn(() => opts.onloaderror?.()),
+        stop: vi.fn(),
+        volume: vi.fn(),
+      };
+    });
 
     const p = service.playReference(
       { file: '/assets/audio/missing/letter-a.mp3', speechText: 'A' },

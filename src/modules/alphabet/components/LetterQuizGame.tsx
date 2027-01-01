@@ -105,7 +105,8 @@ export function LetterQuizGame({
       setRound(updated);
 
       if (updated.status === 'correct') {
-        setStars((s) => s + 1);
+        const nextStars = stars + 1;
+        setStars(nextStars);
         setCelebrateKey((k) => k + 1);
         setLastWrongId(null);
         audioService.playSuccess();
@@ -126,7 +127,7 @@ export function LetterQuizGame({
           languageCode: language.code,
           type: 'activity_completed',
           itemId: `quiz:${chosen.id}`,
-          metadata: { difficulty, attempts: updated.attempts },
+          metadata: { difficulty, score: nextStars, attempts: updated.attempts },
         });
       } else {
         setLastWrongId(chosen.id);
@@ -142,9 +143,16 @@ export function LetterQuizGame({
             rate: 0.9,
           });
         }
+
+        void progressTracker.recordEvent({
+          moduleId: 'alphabet',
+          languageCode: language.code,
+          type: 'quiz_attempt',
+          itemId: `quiz:${chosen.id}`,
+        });
       }
     },
-    [celebrateKey, difficulty, language.code, language.locale, quizConfig, round, t]
+    [celebrateKey, difficulty, language.code, language.locale, quizConfig, round, stars, t]
   );
 
   if (!round) return null;
@@ -168,7 +176,7 @@ export function LetterQuizGame({
         : 'grid-cols-2 sm:grid-cols-4';
 
   return (
-    <div className="flex flex-col items-center gap-5" dir={script.direction} data-testid="letter-quiz">
+    <div className="flex flex-col items-center gap-5" dir={script.direction} lang={language.code} data-testid="letter-quiz">
       {/* Compact quiz top bar: stars + difficulty selector */}
       <div className="flex w-full max-w-2xl flex-wrap items-center justify-between gap-3">
         <div

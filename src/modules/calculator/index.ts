@@ -10,9 +10,9 @@ export const calculatorModule: LearningModuleDefinition = {
   shortTitleKey: 'modules.calculator.shortTitle',
   descriptionKey: 'modules.calculator.description',
   icon: Calculator,
-  accentColor: '#2EC4B6',
-  accentDark: '#159488',
-  accentTint: '#E9FAF8',
+  accentColor: '#4B9AA6',
+  accentDark: '#357680',
+  accentTint: '#EAF8FA',
   badgeText: '+−=',
   component: CalculatorPage,
 };

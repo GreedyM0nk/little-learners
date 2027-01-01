@@ -275,11 +275,19 @@ export function getVisualEquationParts(state: CalculatorState): VisualEquationPa
   };
 }
 
-export function formatExpression(state: CalculatorState): string {
+function formatDigits(value: number, numerals?: readonly string[]): string {
+  const raw = String(value);
+  if (!numerals || numerals.length !== 10) return raw;
+  return raw.replace(/\d/g, (ch) => numerals[Number(ch)] ?? ch);
+}
+
+export function formatExpression(state: CalculatorState, numerals?: readonly string[]): string {
   if (state.firstOperand === null) return '';
-  if (state.operator === null) return String(state.firstOperand);
+  const first = formatDigits(state.firstOperand, numerals);
+  if (state.operator === null) return first;
   const opGlyph = state.operator === '-' ? '−' : '+';
-  if (state.secondOperand === null) return `${state.firstOperand} ${opGlyph}`;
-  if (state.result === null) return `${state.firstOperand} ${opGlyph} ${state.secondOperand}`;
-  return `${state.firstOperand} ${opGlyph} ${state.secondOperand} = ${state.result}`;
+  if (state.secondOperand === null) return `${first} ${opGlyph}`;
+  const second = formatDigits(state.secondOperand, numerals);
+  if (state.result === null) return `${first} ${opGlyph} ${second}`;
+  return `${first} ${opGlyph} ${second} = ${formatDigits(state.result, numerals)}`;
 }
