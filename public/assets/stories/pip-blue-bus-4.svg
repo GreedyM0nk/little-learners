@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="The happy friends playing with a ball in the sunny green park">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#BBF7D0"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" rx="28" fill="url(#g)"/>
+  
+    <ellipse cx="180" cy="204" rx="220" ry="52" fill="#22C55E"/>
+    <circle cx="70" cy="116" r="32" fill="#16A34A"/><rect x="62" y="138" width="16" height="42" fill="#78350F"/>
+    <circle cx="290" cy="116" r="32" fill="#16A34A"/><rect x="282" y="138" width="16" height="42" fill="#78350F"/>
+    <circle cx="180" cy="144" r="22" fill="#EC4899"/>
+    <circle cx="140" cy="152" r="16" fill="#FACC15"/>
+    <circle cx="220" cy="152" r="16" fill="#3B82F6"/>
+  
+</svg>

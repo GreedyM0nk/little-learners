@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Sailboat on blue water">
+  <rect width="200" height="200" rx="36" fill="#E6FAFF"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <rect x="96" y="34" width="8" height="90" rx="4" fill="#78350F"/>
+        <polygon points="104,40 158,112 104,112" fill="#EF4444"/>
+        <polygon points="96,52 54,112 96,112" fill="#FFFFFF"/>
+        <path d="M32 120 H168 L150 152 H50 Z" fill="#D97706"/>
+        <path d="M20 156 Q56 142 96 156 Q136 170 180 156" stroke="#0EA5E9" stroke-width="10" stroke-linecap="round" fill="none"/>
+</svg>

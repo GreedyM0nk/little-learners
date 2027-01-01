@@ -19,6 +19,7 @@ const NUMBER_PALETTE: Record<number, { bg: string; dark: string }> = {
 
 interface CalculatorKeypadProps {
   activeOperator: CalculatorOperator | null;
+  numerals?: readonly string[];
   onNumber: (value: number) => void;
   onOperator: (operator: CalculatorOperator) => void;
   onEquals: () => void;
@@ -26,8 +27,15 @@ interface CalculatorKeypadProps {
   onBackspace: () => void;
 }
 
+function fmtDigit(value: number, numerals?: readonly string[]): string {
+  const raw = String(value);
+  if (!numerals || numerals.length !== 10) return raw;
+  return raw.replace(/\d/g, (ch) => numerals[Number(ch)] ?? ch);
+}
+
 export function CalculatorKeypad({
   activeOperator,
+  numerals,
   onNumber,
   onOperator,
   onEquals,
@@ -42,6 +50,7 @@ export function CalculatorKeypad({
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => {
           const palette = NUMBER_PALETTE[num];
+          const label = fmtDigit(num, numerals);
           return (
             <BigButton
               key={num}
@@ -51,10 +60,10 @@ export function CalculatorKeypad({
               shadowColor={palette.dark}
               onClick={() => onNumber(num)}
               data-testid={`calc-num-${num}`}
-              aria-label={String(num)}
+              aria-label={label}
               className="min-h-14 !py-2 text-3xl sm:min-h-15 sm:text-4xl"
             >
-              {num}
+              {label}
             </BigButton>
           );
         })}
@@ -67,10 +76,10 @@ export function CalculatorKeypad({
           shadowColor={NUMBER_PALETTE[0].dark}
           onClick={() => onNumber(0)}
           data-testid="calc-num-0"
-          aria-label="0"
+          aria-label={fmtDigit(0, numerals)}
           className="min-h-14 !py-2 text-3xl sm:min-h-15 sm:text-4xl"
         >
-          0
+          {fmtDigit(0, numerals)}
         </BigButton>
         <BigButton
           type="button"
@@ -79,10 +88,10 @@ export function CalculatorKeypad({
           shadowColor={NUMBER_PALETTE[10].dark}
           onClick={() => onNumber(10)}
           data-testid="calc-num-10"
-          aria-label="10"
+          aria-label={fmtDigit(10, numerals)}
           className="min-h-14 !py-2 text-3xl sm:min-h-15 sm:text-4xl"
         >
-          10
+          {fmtDigit(10, numerals)}
         </BigButton>
         <BigButton
           type="button"

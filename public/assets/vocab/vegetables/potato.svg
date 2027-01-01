@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Friendly brown potato">
+  <rect width="200" height="200" rx="36" fill="#FAF2E6"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <ellipse cx="100" cy="110" rx="56" ry="48" transform="rotate(-10 100 110)" fill="#C69C6D" stroke="#9C7348" stroke-width="3"/>
+        <circle cx="68" cy="98" r="4" fill="#9C7348"/><circle cx="132" cy="126" r="5" fill="#9C7348"/><circle cx="116" cy="78" r="3.5" fill="#9C7348"/>
+        
+  <circle cx="84" cy="106" r="4.8" fill="#2A2D43"/>
+  <circle cx="116" cy="106" r="4.8" fill="#2A2D43"/>
+  <circle cx="82.5" cy="104.5" r="1.68" fill="#fff"/>
+  <circle cx="114.5" cy="104.5" r="1.68" fill="#fff"/><path d="M88 124 Q100 134 112 124" stroke="#5C3A21" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+</svg>

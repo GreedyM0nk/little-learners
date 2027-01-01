@@ -65,7 +65,10 @@ export function VocabularyModuleView({
   const [lastWrongId, setLastWrongId] = useState<string | null>(null);
 
   const itemsWithSound = useMemo(
-    () => data.items.filter((item) => Boolean(item.secondaryAudio)),
+    () =>
+      data.items.filter(
+        (item) => Boolean(item.secondaryAudio) && item.secondaryAudioVerified === true
+      ),
     [data.items]
   );
   const hasSoundMode = itemsWithSound.length >= 2;
@@ -169,7 +172,8 @@ export function VocabularyModuleView({
     setRound(updated);
 
     if (updated.status === 'correct') {
-      setStars((s) => s + 1);
+      const nextStars = stars + 1;
+      setStars(nextStars);
       setCelebrateKey((k) => k + 1);
       setLastWrongId(null);
       audioService.playSuccess();
@@ -184,6 +188,7 @@ export function VocabularyModuleView({
         languageCode: activeLanguage.code,
         type: 'activity_completed',
         itemId: `${mode}:${chosen.id}`,
+        metadata: { score: nextStars, attempts: updated.attempts },
       });
     } else {
       setLastWrongId(chosen.id);
@@ -193,6 +198,12 @@ export function VocabularyModuleView({
       if (phrase) {
         void audioService.playReference(phrase, activeLanguage.locale);
       }
+      void progressTracker.recordEvent({
+        moduleId,
+        languageCode: activeLanguage.code,
+        type: 'quiz_attempt',
+        itemId: `${mode}:${chosen.id}`,
+      });
     }
   };
 
@@ -252,7 +263,7 @@ export function VocabularyModuleView({
     data.categories.find((c) => c.id === catId)?.label ?? catId;
 
   return (
-    <div className="flex flex-col gap-5" dir={activeLanguage.script.direction}>
+    <div className="flex flex-col gap-5" dir={activeLanguage.script.direction} lang={activeLanguage.code}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-extrabold text-[var(--ll-ink)] sm:text-4xl">
@@ -404,6 +415,17 @@ export function VocabularyModuleView({
                       </BigButton>
                     )}
                   </div>
+
+                  {selectedItem.secondaryAudio &&
+                    selectedItem.secondaryAudioVerified !== true &&
+                    labels.soundPreviewNote && (
+                      <p
+                        className="text-xs font-semibold text-[var(--ll-ink-muted)]"
+                        data-testid={`${moduleId}-sound-preview-note`}
+                      >
+                        {labels.soundPreviewNote}
+                      </p>
+                    )}
                 </div>
               </div>
             </motion.div>

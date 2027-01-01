@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Sweet red strawberry">
+  <rect width="200" height="200" rx="36" fill="#FFF0F3"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <path d="M100 62 C60 54 46 88 60 128 C72 158 92 172 100 172 C108 172 128 158 140 128 C154 88 140 54 100 62Z" fill="#EF4444"/>
+        <path d="M62 64 L82 74 L100 50 L118 74 L138 64 L126 48 L100 56 L74 48Z" fill="#22C55E"/>
+        <ellipse cx="76" cy="102" rx="3.2" ry="5" fill="#FDE047"/><ellipse cx="124" cy="102" rx="3.2" ry="5" fill="#FDE047"/><ellipse cx="82" cy="134" rx="3.2" ry="5" fill="#FDE047"/><ellipse cx="118" cy="134" rx="3.2" ry="5" fill="#FDE047"/><ellipse cx="100" cy="152" rx="3.2" ry="5" fill="#FDE047"/>
+        
+  <circle cx="86" cy="112" r="4.5" fill="#2A2D43"/>
+  <circle cx="114" cy="112" r="4.5" fill="#2A2D43"/>
+  <circle cx="84.5" cy="110.5" r="1.575" fill="#fff"/>
+  <circle cx="112.5" cy="110.5" r="1.575" fill="#fff"/><path d="M90 126 Q100 134 110 126" stroke="#2A2D43" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

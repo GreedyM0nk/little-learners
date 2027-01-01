@@ -143,7 +143,8 @@ export function NumbersPage() {
     setRound(updated);
 
     if (updated.status === 'correct') {
-      setStars((s) => s + 1);
+      const nextStars = stars + 1;
+      setStars(nextStars);
       setCelebrateKey((k) => k + 1);
       setLastWrongId(null);
       audioService.playSuccess();
@@ -158,6 +159,7 @@ export function NumbersPage() {
         languageCode: activeLanguage.code,
         type: 'activity_completed',
         itemId: `${mode}:${entry.value}`,
+        metadata: { score: nextStars, attempts: updated.attempts },
       });
     } else {
       setLastWrongId(String(entry.value));
@@ -167,6 +169,12 @@ export function NumbersPage() {
       if (phrase) {
         void audioService.playReference(phrase, activeLanguage.locale);
       }
+      void progressTracker.recordEvent({
+        moduleId: 'numbers',
+        languageCode: activeLanguage.code,
+        type: 'quiz_attempt',
+        itemId: `${mode}:${entry.value}`,
+      });
     }
   };
 
@@ -183,7 +191,7 @@ export function NumbersPage() {
     : [];
 
   return (
-    <div className="flex flex-col gap-5" dir={activeLanguage.script.direction}>
+    <div className="flex flex-col gap-5" dir={activeLanguage.script.direction} lang={activeLanguage.code}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-extrabold text-[var(--ll-ink)] sm:text-4xl">

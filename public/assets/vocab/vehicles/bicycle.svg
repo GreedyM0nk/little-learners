@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Green kid bicycle">
+  <rect width="200" height="200" rx="36" fill="#ECFDF5"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <circle cx="58" cy="128" r="28" fill="none" stroke="#1E293B" stroke-width="7"/>
+        <circle cx="142" cy="128" r="28" fill="none" stroke="#1E293B" stroke-width="7"/>
+        <path d="M58 128 L94 82 H126 L142 128 M94 82 L102 128 H58 M126 82 L134 62 H148" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M80 76 H102" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -10,8 +10,8 @@ export const animalsModule: LearningModuleDefinition = {
   shortTitleKey: 'modules.animals.shortTitle',
   descriptionKey: 'modules.animals.description',
   icon: PawPrint,
-  accentColor: '#10B981',
-  accentDark: '#047857',
-  accentTint: '#ECFDF5',
+  accentColor: '#4DA692',
+  accentDark: '#357F6E',
+  accentTint: '#EAF8F0',
   component: AnimalsPage,
 };

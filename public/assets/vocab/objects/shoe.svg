@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Pink little sneaker">
+  <rect width="200" height="200" rx="36" fill="#FDF2F8"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <path d="M40 124 V74 L82 96 L124 98 Q166 102 166 132 H40 Z" fill="#EC4899"/>
+        <rect x="34" y="130" width="136" height="18" rx="9" fill="#FFFFFF" stroke="#BE185D" stroke-width="3"/>
+        <line x1="88" y1="90" x2="100" y2="104" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <line x1="106" y1="92" x2="118" y2="106" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg>

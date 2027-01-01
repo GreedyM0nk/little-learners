@@ -17,6 +17,15 @@ function renderSettings() {
   );
 }
 
+function unlockParentGate() {
+  const prompt = screen.getByTestId('parent-gate-question').textContent ?? '';
+  const match = prompt.match(/(\d+)\s*\+\s*(\d+)/);
+  expect(match).not.toBeNull();
+  const answer = Number(match![1]) + Number(match![2]);
+  fireEvent.change(screen.getByTestId('parent-gate-input'), { target: { value: String(answer) } });
+  fireEvent.click(screen.getByTestId('parent-gate-submit'));
+}
+
 describe('ParentSettingsPage', () => {
   beforeEach(() => {
     window.localStorage.clear();
@@ -25,8 +34,21 @@ describe('ParentSettingsPage', () => {
     document.documentElement.removeAttribute('data-reduced-motion');
   });
 
+  it('requires ParentGate unlock before exposing settings and can re-lock', () => {
+    renderSettings();
+    expect(screen.getByTestId('parent-gate')).toBeInTheDocument();
+    expect(screen.queryByTestId('reset-settings')).not.toBeInTheDocument();
+
+    unlockParentGate();
+    expect(screen.getByTestId('reset-settings')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('settings-lock-btn'));
+    expect(screen.getByTestId('parent-gate')).toBeInTheDocument();
+  });
+
   it('persists audio, difficulty, visual mode, counting object, module toggles, and reduced motion', () => {
     renderSettings();
+    unlockParentGate();
 
     fireEvent.change(screen.getByTestId('speech-volume'), { target: { value: '60' } });
     fireEvent.change(screen.getByTestId('sfx-volume'), { target: { value: '40' } });
@@ -52,13 +74,20 @@ describe('ParentSettingsPage', () => {
     expect(document.documentElement.getAttribute('data-reduced-motion')).toBe('true');
   });
 
-  it('resets settings back to defaults cleanly', () => {
+  it('requires double-tap confirmation to reset settings back to defaults cleanly', () => {
     renderSettings();
+    unlockParentGate();
     fireEvent.click(screen.getByTestId('toggle-reduced-motion'));
     fireEvent.click(screen.getByTestId('toggle-module-shapes'));
     expect(loadPreferences().reducedMotion).toBe(true);
     expect(isModuleEnabled(loadPreferences(), 'shapes')).toBe(false);
 
+    // First tap arms confirmation without resetting
+    fireEvent.click(screen.getByTestId('reset-settings'));
+    expect(loadPreferences().reducedMotion).toBe(true);
+    expect(screen.getByTestId('reset-settings')).toHaveTextContent(/Tap Again/i);
+
+    // Second tap resets defaults
     fireEvent.click(screen.getByTestId('reset-settings'));
     expect(loadPreferences().reducedMotion).toBe(false);
     expect(isModuleEnabled(loadPreferences(), 'shapes')).toBe(true);

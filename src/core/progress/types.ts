@@ -1,8 +1,6 @@
 /**
- * Future-ready progress tracking interfaces.
- * Version 1 ships with a privacy-safe NoopProgressTracker and zero backend calls.
- * Later versions can swap in an IndexedDB or opted-in cloud implementation
- * without modifying learning modules.
+ * Privacy-first local progress tracking interfaces.
+ * Zero backend, zero accounts, zero analytics — persisted locally in IndexedDB.
  */
 
 export type ProgressEventType =
@@ -10,6 +8,8 @@ export type ProgressEventType =
   | 'item_viewed'
   | 'audio_played'
   | 'equation_solved'
+  | 'quiz_attempt'
+  | 'language_selected'
   | 'activity_completed';
 
 export interface ProgressEvent {
@@ -26,20 +26,55 @@ export interface ModuleProgress {
   languageCode: string;
   sessionsCount: number;
   itemsExplored: string[];
+  quizAttempts: number;
+  bestQuizScore: number;
+  completedCount: number;
   lastVisitedAt: number | null;
+}
+
+export interface ProgressSnapshot {
+  version: number;
+  activeLanguage: string | null;
+  lastVisitedModule: string | null;
+  lastVisitedAt: number | null;
+  modules: Record<string, ModuleProgress>;
+  learnedVocabulary: string[];
+  completedStories: string[];
+  learnedLettersByLanguage: Record<string, string[]>;
+  learnedVocabularyByLanguage: Record<string, string[]>;
+  completedStoriesByLanguage: Record<string, string[]>;
+  recentActivity: ProgressEvent[];
 }
 
 export interface ProgressTracker {
   recordEvent(event: Omit<ProgressEvent, 'timestamp'>): Promise<void>;
   getModuleProgress(moduleId: string, languageCode: string): Promise<ModuleProgress>;
   getAllProgress(): Promise<ModuleProgress[]>;
+  getSnapshot(): Promise<ProgressSnapshot>;
+  exportJson(): Promise<string>;
   clear(): Promise<void>;
 }
 
+export const PROGRESS_SCHEMA_VERSION = 2;
+
+export function createEmptySnapshot(): ProgressSnapshot {
+  return {
+    version: PROGRESS_SCHEMA_VERSION,
+    activeLanguage: 'en',
+    lastVisitedModule: null,
+    lastVisitedAt: null,
+    modules: {},
+    learnedVocabulary: [],
+    completedStories: [],
+    learnedLettersByLanguage: {},
+    learnedVocabularyByLanguage: {},
+    completedStoriesByLanguage: {},
+    recentActivity: [],
+  };
+}
+
 export class NoopProgressTracker implements ProgressTracker {
-  async recordEvent(_event: Omit<ProgressEvent, 'timestamp'>): Promise<void> {
-    // Intentionally empty in v1: no backend, no personal data tracking.
-  }
+  async recordEvent(_event: Omit<ProgressEvent, 'timestamp'>): Promise<void> {}
 
   async getModuleProgress(moduleId: string, languageCode: string): Promise<ModuleProgress> {
     return {
@@ -47,6 +82,9 @@ export class NoopProgressTracker implements ProgressTracker {
       languageCode,
       sessionsCount: 0,
       itemsExplored: [],
+      quizAttempts: 0,
+      bestQuizScore: 0,
+      completedCount: 0,
       lastVisitedAt: null,
     };
   }
@@ -55,9 +93,15 @@ export class NoopProgressTracker implements ProgressTracker {
     return [];
   }
 
-  async clear(): Promise<void> {
-    // Intentionally empty in v1.
+  async getSnapshot(): Promise<ProgressSnapshot> {
+    return createEmptySnapshot();
   }
+
+  async exportJson(): Promise<string> {
+    return JSON.stringify(createEmptySnapshot(), null, 2);
+  }
+
+  async clear(): Promise<void> {}
 }
 
-export const progressTracker: ProgressTracker = new NoopProgressTracker();
+export { IndexedDbProgressTracker, migrateProgressSnapshot, progressTracker } from './indexedDbTracker';

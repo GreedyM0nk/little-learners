@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Pip the cheerful little blue bus driving along the road">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" rx="28" fill="url(#g)"/>
+  
+    <rect x="0" y="168" width="360" height="52" fill="#64748B"/>
+    <rect x="28" y="190" width="54" height="8" rx="4" fill="#FDE047"/>
+    <rect x="148" y="190" width="54" height="8" rx="4" fill="#FDE047"/>
+    <rect x="268" y="190" width="54" height="8" rx="4" fill="#FDE047"/>
+    <rect x="92" y="92" width="176" height="72" rx="18" fill="#3B82F6"/>
+    <rect x="112" y="106" width="36" height="28" rx="6" fill="#E0F2FE"/>
+    <rect x="160" y="106" width="36" height="28" rx="6" fill="#E0F2FE"/>
+    <rect x="208" y="106" width="36" height="28" rx="6" fill="#E0F2FE"/>
+    <circle cx="132" cy="166" r="18" fill="#1E293B"/><circle cx="132" cy="166" r="7" fill="#CBD5E1"/>
+    <circle cx="228" cy="166" r="18" fill="#1E293B"/><circle cx="228" cy="166" r="7" fill="#CBD5E1"/>
+  
+</svg>

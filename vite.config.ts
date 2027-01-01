@@ -15,21 +15,16 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: [
-        'favicon.svg',
-        'icons/*.png',
-        'icons/*.svg',
-        'assets/manifest.json',
-        'assets/alphabet/**/*.svg',
-        'assets/animals/**/*.svg',
-        'assets/audio/sfx/*.wav',
-      ],
+      // All static assets in dist/ (icons, SVGs, WAVs, JSON) are hashed and precached via workbox.globPatterns below.
+      // Listing them again in includeAssets emits duplicate entries with conflicting revisions (null vs MD5),
+      // causing Workbox precacheAndRoute() to abort and leave Cache Storage empty.
+      includeAssets: [],
       manifest: {
-        name: 'Little Learners',
-        short_name: 'LittleLearners',
-        description: 'A playful, ad-free alphabet and talking calculator app for little learners aged 2–5.',
-        theme_color: '#FFF8EB',
-        background_color: '#FFF8EB',
+        name: 'Kalpika Console – Little Learners’',
+        short_name: 'Kalpika',
+        description: 'A magical, ad-free, offline-ready learning world for little learners aged 2–5.',
+        theme_color: '#8E83C8',
+        background_color: '#FFF9EF',
         display: 'standalone',
         orientation: 'any',
         start_url: '/',
@@ -55,7 +50,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,wav,mp3,ogg,webp,json}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,wav,mp3,ogg,webp,json,woff2}'],
         cleanupOutdatedCaches: true,
         navigateFallback: '/index.html',
       },

@@ -52,8 +52,27 @@ describe('LanguageRegistry & Multi-Script Support', () => {
     for (const animal of en.animals.items) {
       expect(animal.imagePath).toMatch(/^\/assets\/animals\/[a-z]+\.svg$/);
       expect(animal.audio.speechText).toBeTruthy();
+      expect(animal.secondaryAudio?.file).toMatch(/^\/assets\/audio\/animals\/[a-z]+\.wav$/);
       expect(animal.secondaryAudio?.speechText).toBeTruthy();
       expect(animal.description?.length).toBeGreaterThan(5);
+    }
+
+    for (const pack of [en.fruits, en.vegetables, en.vehicles, en.objects]) {
+      expect(pack.items).toHaveLength(8);
+      expect(new Set(pack.items.map((i) => i.id)).size).toBe(8);
+      for (const item of pack.items) {
+        expect(item.imagePath).toMatch(/^\/assets\/vocab\/[a-z]+\/[a-z]+\.svg$/);
+        expect(item.audio.speechText).toBeTruthy();
+      }
+    }
+
+    expect(en.stories.books).toHaveLength(3);
+    for (const book of en.stories.books) {
+      expect(book.pages).toHaveLength(4);
+      for (const p of book.pages) {
+        expect(p.imagePath).toMatch(/^\/assets\/stories\/[a-z0-9-]+\.svg$/);
+        expect(p.vocabulary.length).toBeGreaterThanOrEqual(2);
+      }
     }
 
     expect(en.calculator.countingSymbols.map((s) => s.id)).toContain('apple');

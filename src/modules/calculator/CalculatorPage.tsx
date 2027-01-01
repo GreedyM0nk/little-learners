@@ -268,6 +268,7 @@ export function CalculatorPage() {
         celebrateKey={celebrateKey}
         feedbackMessage={feedback}
         countingSymbol={currentSymbol}
+        numerals={activeLanguage.script.numerals}
         reducedMotion={preferences.reducedMotion}
         onReplayResult={handleReplayResult}
       />
@@ -277,6 +278,7 @@ export function CalculatorPage() {
           parts={visualParts}
           symbol={currentSymbol}
           symbols={symbols}
+          numerals={activeLanguage.script.numerals}
           onSelectSymbol={(countingObjectId) => {
             audioService.playUiTap();
             updatePreferences({ countingObjectId });
@@ -287,6 +289,7 @@ export function CalculatorPage() {
 
       <CalculatorKeypad
         activeOperator={state.operator}
+        numerals={activeLanguage.script.numerals}
         onNumber={handleNumber}
         onOperator={handleOperator}
         onEquals={handleEquals}

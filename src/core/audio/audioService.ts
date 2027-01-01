@@ -1,5 +1,7 @@
 import { Howl, Howler } from 'howler';
 import type { AudioReference } from '@/core/assets/manifest';
+import { hapticsService } from '@/core/platform/hapticsService';
+import { nativeTtsAdapter } from '@/core/platform/nativeTtsAdapter';
 
 export type SfxName = 'tap' | 'pop' | 'success' | 'retry' | 'bump' | 'flip' | 'chime';
 
@@ -29,6 +31,7 @@ export interface AudioStateSnapshot {
   unlocked: boolean;
   speaking: boolean;
   hasLastSpoken: boolean;
+  voiceUnavailableLocale: string | null;
 }
 
 type AudioListener = (state: AudioStateSnapshot) => void;
@@ -70,6 +73,7 @@ export class AudioService {
   private listeners = new Set<AudioListener>();
   private sequenceToken = 0;
   private lastSpoken: ReplayableItem | null = null;
+  private voiceUnavailableLocale: string | null = null;
 
   configure(next: Partial<AudioConfig>): void {
     const merged: AudioConfig = { ...this.config, ...next };
@@ -84,6 +88,11 @@ export class AudioService {
     }
     if (next.sfxVolume !== undefined) {
       merged.sfxVolume = clampUnit(next.sfxVolume);
+    }
+    if (next.locale !== undefined && next.locale !== this.config.locale) {
+      this.stopSpeech();
+      this.voiceUnavailableLocale = null;
+      this.emit();
     }
     this.config = merged;
 
@@ -111,6 +120,25 @@ export class AudioService {
     return this.lastSpoken !== null;
   }
 
+  getVoiceUnavailableLocale(): string | null {
+    return this.voiceUnavailableLocale;
+  }
+
+  /**
+   * Checks whether browser SpeechSynthesis provides a voice matching the requested BCP-47 locale.
+   * Used to prevent English voices from attempting to read Bengali or Hindi text.
+   */
+  hasVoiceForLocale(locale: string): boolean {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false;
+    const voices = window.speechSynthesis.getVoices?.() ?? [];
+    if (voices.length === 0) return false;
+    const target = locale.toLowerCase();
+    const prefix = target.split('-')[0];
+    return voices.some(
+      (v) => v.lang.toLowerCase() === target || v.lang.toLowerCase().startsWith(prefix)
+    );
+  }
+
   subscribe(listener: AudioListener): () => void {
     this.listeners.add(listener);
     return () => {
@@ -123,6 +151,7 @@ export class AudioService {
       unlocked: this.unlocked,
       speaking: this.speaking,
       hasLastSpoken: this.lastSpoken !== null,
+      voiceUnavailableLocale: this.voiceUnavailableLocale,
     };
     for (const listener of this.listeners) {
       listener(snapshot);
@@ -206,14 +235,17 @@ export class AudioService {
   /** Semantic UI & feedback helpers so modules stay decoupled from SFX filenames. */
   playUiTap(): void {
     this.playSfx('tap');
+    void hapticsService.tap();
   }
 
   playSuccess(): void {
     this.playSfx('success');
+    void hapticsService.success();
   }
 
   playRetry(): void {
     this.playSfx('retry');
+    void hapticsService.retry();
   }
 
   private playSynthTone(name: SfxName): void {
@@ -435,6 +467,35 @@ export class AudioService {
       this.sequenceToken = token;
     }
 
+    const targetLocale = options?.locale ?? this.config.locale;
+    if (nativeTtsAdapter.isAvailable()) {
+      this.speaking = true;
+      this.emit();
+      const nativeResult = await nativeTtsAdapter.speak(text, {
+        locale: targetLocale,
+        rate: options?.rate ?? 0.92,
+        pitch: options?.pitch ?? 1.05,
+        volume: speechVol,
+      });
+      if (token === this.sequenceToken) {
+        this.speaking = false;
+      }
+      if (nativeResult.status === 'spoken') {
+        if (this.voiceUnavailableLocale !== null) {
+          this.voiceUnavailableLocale = null;
+        }
+        this.emit();
+        return;
+      }
+      if (nativeResult.status === 'voice-unavailable') {
+        this.voiceUnavailableLocale = targetLocale;
+        this.playSynthTone('chime');
+        this.emit();
+        return;
+      }
+      this.emit();
+    }
+
     if (
       typeof window === 'undefined' ||
       !('speechSynthesis' in window) ||
@@ -477,6 +538,21 @@ export class AudioService {
         const matchingVoice =
           voices.find((v) => v.lang.toLowerCase() === utterance.lang.toLowerCase()) ??
           voices.find((v) => v.lang.toLowerCase().startsWith(langPrefix));
+
+        // Strictly prevent English (or unknown) voices from reading Bengali/Hindi text.
+        if (langPrefix !== 'en' && !matchingVoice) {
+          this.voiceUnavailableLocale = utterance.lang;
+          this.playSynthTone('chime');
+          this.emit();
+          finish();
+          return;
+        }
+
+        if (this.voiceUnavailableLocale !== null) {
+          this.voiceUnavailableLocale = null;
+          this.emit();
+        }
+
         if (matchingVoice) {
           utterance.voice = matchingVoice;
         }
@@ -532,6 +608,9 @@ export class AudioService {
 
   stopSpeech(): void {
     this.sequenceToken++;
+    if (nativeTtsAdapter.isAvailable()) {
+      void nativeTtsAdapter.stop();
+    }
     if (this.activeVoiceHowl) {
       try {
         this.activeVoiceHowl.stop();

@@ -4,6 +4,7 @@ import { assetResolver } from '@/core/assets/manifest';
 interface AlphabetGridProps {
   letters: LetterEntry[];
   script: ScriptLayoutConfig;
+  scriptCode?: string;
   selectedIndex: number;
   showBothCases: boolean;
   onSelect: (index: number) => void;
@@ -41,6 +42,7 @@ const LG_GRID_CLASS: Record<number, string> = {
 export function AlphabetGrid({
   letters,
   script,
+  scriptCode,
   selectedIndex,
   showBothCases,
   onSelect,
@@ -58,6 +60,7 @@ export function AlphabetGrid({
     <div
       className={gridClass}
       dir={script.direction}
+      lang={scriptCode}
       style={script.fontFamily ? { fontFamily: script.fontFamily } : undefined}
       role="list"
       aria-label={script.scriptName}
@@ -85,7 +88,7 @@ export function AlphabetGrid({
               boxShadow: `0 6px 0 ${entry.colorDark}, 0 10px 18px -10px rgba(42, 45, 67, 0.2)`,
             }}
           >
-            <div className="flex items-baseline justify-center gap-1 leading-none">
+            <div className="flex items-baseline justify-center gap-1 leading-normal">
               <span
                 className="font-display text-3xl font-extrabold sm:text-4xl"
                 style={{ color: entry.color }}

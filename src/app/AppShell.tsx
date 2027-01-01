@@ -1,53 +1,131 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Home, Settings, Volume2, VolumeX, WifiOff } from 'lucide-react';
+import { BookOpen, Compass, Home, Lock, ShieldCheck, Volume2, VolumeX, WifiOff } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useApp } from './AppContext';
 import { moduleRegistry } from '@/core/modules/registry';
 import { isModuleEnabled } from '@/core/storage/preferences';
 import { audioService } from '@/core/audio/audioService';
+import { progressTracker } from '@/core/progress/types';
 import { PAGE_TRANSITION } from '@/core/animation/presets';
-import { MascotFace } from '@/shared/components/MascotFace';
+import { KalpikaLogo } from '@/shared/components/kalpika';
+import { LanguageSelector } from '@/shared/components/LanguageSelector';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const location = useLocation();
-  const { preferences, toggleMute, isOnline, isSpeaking } = useApp();
+  const {
+    activeLanguage,
+    preferences,
+    toggleMute,
+    isOnline,
+    isSpeaking,
+    voiceUnavailableLocale,
+    parentUnlocked,
+  } = useApp();
 
   const soundOn = preferences.sfxEnabled || preferences.voiceEnabled;
-  const modules = moduleRegistry
+  const enabledModules = moduleRegistry
     .getAll()
     .filter((mod) => isModuleEnabled(preferences, mod.id));
+
+  const lastTrackedPathRef = useRef<string | null>(null);
+
+  // Track module_opened on EVERY navigation into a learning module (direct URL, Learn hub, quick picks, nav bar)
+  useEffect(() => {
+    const matched = enabledModules.find(
+      (mod) => location.pathname === mod.route || location.pathname.startsWith(`${mod.route}/`)
+    );
+    if (!matched) {
+      lastTrackedPathRef.current = null;
+      return;
+    }
+    const visitKey = `${activeLanguage.code}:${matched.id}`;
+    if (lastTrackedPathRef.current === visitKey) return;
+    lastTrackedPathRef.current = visitKey;
+    void progressTracker.recordEvent({
+      moduleId: matched.id,
+      languageCode: activeLanguage.code,
+      type: 'module_opened',
+    });
+  }, [activeLanguage.code, enabledModules, location.pathname]);
+
   const isHome = location.pathname === '/';
+  const isStories = location.pathname.startsWith('/stories');
+  const isParent =
+    location.pathname.startsWith('/dashboard') || location.pathname.startsWith('/settings');
+  const isLearn =
+    location.pathname.startsWith('/learn') ||
+    enabledModules.some(
+      (mod) =>
+        mod.id !== 'stories' &&
+        (location.pathname === mod.route || location.pathname.startsWith(`${mod.route}/`))
+    );
+
+  const navItems = [
+    {
+      id: 'home',
+      to: '/',
+      label: t('app.home'),
+      icon: Home,
+      active: isHome,
+      activeBg: 'var(--kp-pale-lavender)',
+      activeColor: 'var(--kp-lavender-dark)',
+    },
+    {
+      id: 'learn',
+      to: '/learn',
+      label: t('app.learnNavLabel'),
+      icon: Compass,
+      active: isLearn,
+      activeBg: 'var(--kp-pale-blue)',
+      activeColor: 'var(--kp-sky-dark)',
+    },
+    {
+      id: 'stories',
+      to: '/stories',
+      label: t('app.storiesNavLabel'),
+      icon: BookOpen,
+      active: isStories,
+      activeBg: 'var(--kp-cream)',
+      activeColor: 'var(--kp-coral-dark)',
+    },
+    {
+      id: 'parent',
+      to: '/dashboard',
+      label: t('app.parentNavLabel'),
+      icon: parentUnlocked ? ShieldCheck : Lock,
+      active: isParent,
+      activeBg: 'var(--kp-pale-green)',
+      activeColor: 'var(--kp-aqua-dark)',
+    },
+  ];
 
   return (
     <div className="min-h-dvh flex flex-col">
-      {/* Top friendly header */}
-      <header className="sticky top-0 z-30 backdrop-blur-md bg-[color-mix(in_srgb,var(--ll-bg)_88%,transparent)] border-b-2 border-[var(--ll-border)]">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6">
+      {/* Top branded Kalpika header */}
+      <header className="safe-top sticky top-0 z-30 backdrop-blur-md bg-[color-mix(in_srgb,var(--ll-bg)_90%,transparent)] border-b-2 border-[var(--ll-border)]">
+        <div className="safe-x mx-auto flex w-full max-w-5xl items-center justify-between gap-2 py-2 sm:px-6">
           <Link
             to="/"
             onClick={() => audioService.playSfx('tap')}
-            className="toy-press flex items-center gap-2.5 rounded-2xl pr-2"
-            aria-label={t('app.home')}
+            className="toy-press flex min-w-0 items-center rounded-2xl pr-1"
+            aria-label={`${t('app.title')} ${t('app.subtitle')}`}
           >
-            <MascotFace size={46} className="shrink-0 drop-shadow-sm" />
-            <div className="leading-tight">
-              <span className="block font-display text-lg font-extrabold text-[var(--ll-ink)] sm:text-2xl">
-                {t('app.title')}
-              </span>
-              <span className="hidden text-xs font-semibold text-[var(--ll-ink-muted)] sm:block">
-                {t('app.noAdsBadge')}
-              </span>
-            </div>
+            <KalpikaLogo compact />
           </Link>
 
           <div className="flex items-center gap-2">
+            <div className="hidden md:flex">
+              <LanguageSelector compact />
+            </div>
+
             {!isOnline && (
               <span
                 className="inline-flex items-center gap-1 rounded-full bg-[var(--ll-surface-soft)] px-3 py-1.5 text-xs font-bold text-[var(--ll-ink-muted)]"
                 title={t('app.offlineReady')}
+                data-testid="offline-badge"
               >
                 <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">{t('app.offlineReady')}</span>
@@ -80,20 +158,33 @@ export function AppShell({ children }: { children: ReactNode }) {
               to="/settings"
               onClick={() => audioService.playSfx('tap')}
               aria-label={t('app.settings')}
+              data-testid="header-parent-settings"
               className="toy-press flex h-12 w-12 items-center justify-center rounded-2xl border-2 cursor-pointer"
               style={{
-                backgroundColor:
-                  location.pathname === '/settings' ? 'var(--ll-grape)' : 'var(--ll-surface)',
-                borderColor:
-                  location.pathname === '/settings' ? 'var(--ll-grape-dark)' : 'var(--ll-border)',
-                color: location.pathname === '/settings' ? '#ffffff' : 'var(--ll-ink)',
-                boxShadow: `0 4px 0 ${location.pathname === '/settings' ? 'var(--ll-grape-dark)' : 'var(--ll-border)'}`,
+                backgroundColor: isParent ? 'var(--ll-grape)' : 'var(--ll-surface)',
+                borderColor: isParent ? 'var(--ll-grape-dark)' : 'var(--ll-border)',
+                color: isParent ? '#ffffff' : 'var(--ll-ink)',
+                boxShadow: `0 4px 0 ${isParent ? 'var(--ll-grape-dark)' : 'var(--ll-border)'}`,
               }}
             >
-              <Settings className="h-6 w-6" />
+              {parentUnlocked ? (
+                <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+              ) : (
+                <Lock className="h-6 w-6" aria-hidden="true" />
+              )}
             </Link>
           </div>
         </div>
+        {voiceUnavailableLocale && soundOn && (
+          <div
+            role="status"
+            aria-live="polite"
+            data-testid="voice-unavailable-banner"
+            className="border-t border-[var(--ll-border)] bg-[#FFFBEB] px-3 py-1 text-center text-xs font-bold text-[#92400E]"
+          >
+            {t('app.voiceUnavailableHint')}
+          </div>
+        )}
       </header>
 
       {/* Main content area */}
@@ -108,43 +199,30 @@ export function AppShell({ children }: { children: ReactNode }) {
         </motion.div>
       </main>
 
-      {/* Mobile-first icon navigation dock */}
+      {/* Clean 4-item toddler-friendly navigation bar (no horizontal scroll) */}
       <nav
         aria-label={t('app.activitiesNavLabel')}
-        className="safe-bottom fixed bottom-0 left-0 right-0 z-30 border-t-2 border-[var(--ll-border)] bg-[color-mix(in_srgb,var(--ll-surface)_95%,transparent)] backdrop-blur-md sm:static sm:border-t-0 sm:bg-transparent sm:backdrop-blur-none sm:pb-5"
+        data-testid="bottom-nav"
+        className="safe-bottom fixed bottom-0 left-0 right-0 z-30 border-t-2 border-[var(--ll-border)] bg-[color-mix(in_srgb,var(--ll-surface)_96%,transparent)] backdrop-blur-md sm:static sm:border-t-0 sm:bg-transparent sm:backdrop-blur-none sm:pb-5"
       >
-        <div className="mx-auto flex max-w-3xl items-center justify-around gap-0.5 px-1 py-2 sm:gap-2 sm:rounded-full sm:border-2 sm:border-[var(--ll-border)] sm:bg-[var(--ll-surface)] sm:px-3 sm:shadow-sm">
-          <Link
-            to="/"
-            onClick={() => audioService.playSfx('tap')}
-            className="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 py-1.5 text-[9px] font-extrabold transition-colors sm:px-2.5 sm:text-xs"
-            style={{
-              backgroundColor: isHome ? 'var(--ll-surface-soft)' : 'transparent',
-              color: isHome ? 'var(--ll-primary-dark)' : 'var(--ll-ink-muted)',
-            }}
-            aria-current={isHome ? 'page' : undefined}
-          >
-            <Home className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
-            <span className="truncate max-w-full">{t('app.home')}</span>
-          </Link>
-
-          {modules.map((mod) => {
-            const active = location.pathname.startsWith(mod.route);
-            const Icon = mod.icon;
+        <div className="mx-auto grid max-w-lg grid-cols-4 gap-1.5 px-2.5 py-2 sm:rounded-full sm:border-2 sm:border-[var(--ll-border)] sm:bg-[var(--ll-surface)] sm:px-3 sm:shadow-sm">
+          {navItems.map((item) => {
+            const Icon = item.icon;
             return (
               <Link
-                key={mod.id}
-                to={mod.route}
+                key={item.id}
+                to={item.to}
+                data-testid={`nav-${item.id}`}
                 onClick={() => audioService.playSfx('tap')}
-                className="flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 py-1.5 text-[9px] font-extrabold transition-colors sm:px-2.5 sm:text-xs"
+                className="toy-press flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-xs font-extrabold transition-colors sm:min-h-12 sm:flex-row sm:gap-2 sm:px-3 sm:text-sm"
                 style={{
-                  backgroundColor: active ? mod.accentTint : 'transparent',
-                  color: active ? mod.accentDark : 'var(--ll-ink-muted)',
+                  backgroundColor: item.active ? item.activeBg : 'transparent',
+                  color: item.active ? item.activeColor : 'var(--ll-ink-muted)',
                 }}
-                aria-current={active ? 'page' : undefined}
+                aria-current={item.active ? 'page' : undefined}
               >
-                <Icon className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
-                <span className="truncate max-w-full">{t(mod.shortTitleKey)}</span>
+                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span className="truncate max-w-full">{item.label}</span>
               </Link>
             );
           })}

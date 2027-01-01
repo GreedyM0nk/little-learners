@@ -10,8 +10,8 @@ export const colorsModule: LearningModuleDefinition = {
   shortTitleKey: 'modules.colors.shortTitle',
   descriptionKey: 'modules.colors.description',
   icon: Palette,
-  accentColor: '#EC4899',
-  accentDark: '#BE185D',
-  accentTint: '#FDF2F8',
+  accentColor: '#8E83C8',
+  accentDark: '#685CA6',
+  accentTint: '#F0EAFB',
   component: ColorsPage,
 };

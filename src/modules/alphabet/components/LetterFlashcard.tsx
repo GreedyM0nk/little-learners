@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Ear, MessageCircle, Pause, Play, RotateCcw, Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { LetterEntry, ScriptLayoutConfig } from '@/languages/types';
+import { formatNumberForLanguage } from '@/languages/formatters';
 import { assetResolver } from '@/core/assets/manifest';
 import { CARD_TRANSITION_VARIANTS, CELEBRATE_POP_VARIANTS } from '@/core/animation/presets';
 import { BigButton } from '@/shared/components/BigButton';
@@ -10,6 +11,7 @@ import { CelebrateBurst } from '@/shared/components/CelebrateBurst';
 interface LetterFlashcardProps {
   letter: LetterEntry;
   script: ScriptLayoutConfig;
+  scriptCode?: string;
   index: number;
   total: number;
   showBothCases: boolean;
@@ -29,6 +31,7 @@ interface LetterFlashcardProps {
 export function LetterFlashcard({
   letter,
   script,
+  scriptCode,
   index,
   total,
   showBothCases,
@@ -49,7 +52,7 @@ export function LetterFlashcard({
   const isRtl = script.direction === 'rtl';
 
   return (
-    <div className="flex flex-col items-center gap-5" dir={script.direction}>
+    <div className="flex flex-col items-center gap-5" dir={script.direction} lang={scriptCode}>
       <div className="relative w-full max-w-2xl">
         <CelebrateBurst triggerKey={celebrateKey} reducedMotion={reducedMotion} />
 
@@ -73,7 +76,7 @@ export function LetterFlashcard({
                 style={{ backgroundColor: letter.color }}
                 data-testid="flashcard-counter"
               >
-                {index + 1} / {total}
+                {formatNumberForLanguage(index + 1, { script })} / {formatNumberForLanguage(total, { script })}
               </span>
               {autoAdvanceEnabled && onToggleAutoAdvancePause && (
                 <button
@@ -128,7 +131,7 @@ export function LetterFlashcard({
                 fontFamily: script.fontFamily,
               }}
             >
-              <div className="flex items-baseline justify-center gap-2 sm:gap-3 leading-none">
+              <div className="flex items-baseline justify-center gap-2 sm:gap-3 leading-normal">
                 <span
                   data-testid="flashcard-primary"
                   className="font-display text-7xl font-extrabold sm:text-9xl"

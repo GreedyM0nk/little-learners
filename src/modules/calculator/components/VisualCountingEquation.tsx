@@ -11,8 +11,15 @@ interface VisualCountingEquationProps {
   parts: VisualEquationParts | null;
   symbol: CountingSymbolDefinition;
   symbols: CountingSymbolDefinition[];
+  numerals?: readonly string[];
   onSelectSymbol: (symbolId: string) => void;
   onQuickExample: (first: number, operator: '+' | '-', second: number) => void;
+}
+
+function fmtNum(value: number, numerals?: readonly string[]): string {
+  const raw = String(value);
+  if (!numerals || numerals.length !== 10) return raw;
+  return raw.replace(/\d/g, (ch) => numerals[Number(ch)] ?? ch);
 }
 
 const QUICK_EXAMPLES: Array<{ first: number; operator: '+' | '-'; second: number }> = [
@@ -26,6 +33,7 @@ export function VisualCountingEquation({
   parts,
   symbol,
   symbols,
+  numerals,
   onSelectSymbol,
   onQuickExample,
 }: VisualCountingEquationProps) {
@@ -87,7 +95,7 @@ export function VisualCountingEquation({
                     onClick={() => onQuickExample(ex.first, ex.operator, ex.second)}
                     className="toy-press min-h-10 rounded-full border-2 border-[var(--ll-secondary)] bg-[#E9FAF8] px-3.5 py-1 font-display text-sm font-extrabold text-[var(--ll-secondary-dark)] cursor-pointer"
                   >
-                    {ex.first} {opGlyph} {ex.second}
+                    {fmtNum(ex.first, numerals)} {opGlyph} {fmtNum(ex.second, numerals)}
                   </button>
                 );
               })}
@@ -99,7 +107,7 @@ export function VisualCountingEquation({
               {/* First operand group */}
               <div className="flex min-w-24 flex-1 flex-col items-center gap-1">
                 <span className="font-display text-xl font-extrabold text-[var(--ll-ink)]">
-                  {parts.first} {labelFor(parts.first)}
+                  {fmtNum(parts.first, numerals)} {labelFor(parts.first)}
                 </span>
                 <CountingObjects
                   count={parts.first}
@@ -133,7 +141,7 @@ export function VisualCountingEquation({
               {parts.second !== null && (
                 <div className="flex min-w-24 flex-1 flex-col items-center gap-1">
                   <span className="font-display text-xl font-extrabold text-[var(--ll-ink)]">
-                    {parts.second} {labelFor(parts.second)}
+                    {fmtNum(parts.second, numerals)} {labelFor(parts.second)}
                   </span>
                   <CountingObjects
                     count={parts.second}
@@ -160,7 +168,7 @@ export function VisualCountingEquation({
                 <div className="flex items-center gap-2 font-display text-2xl font-extrabold text-[#0F6A4A]">
                   <Equal className="h-6 w-6 stroke-[3]" aria-hidden="true" />
                   <span>
-                    {parts.result} {labelFor(parts.result)}
+                    {fmtNum(parts.result, numerals)} {labelFor(parts.result)}
                   </span>
                 </div>
                 <CountingObjects

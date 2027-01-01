@@ -99,7 +99,8 @@ export function ShapesPage() {
     setRound(updated);
 
     if (updated.status === 'correct') {
-      setStars((s) => s + 1);
+      const nextStars = stars + 1;
+      setStars(nextStars);
       setCelebrateKey((k) => k + 1);
       setLastWrongId(null);
       audioService.playSuccess();
@@ -113,6 +114,7 @@ export function ShapesPage() {
         languageCode: activeLanguage.code,
         type: 'activity_completed',
         itemId: `${mode}:${entry.id}`,
+        metadata: { score: nextStars, attempts: updated.attempts },
       });
     } else {
       setLastWrongId(entry.id);
@@ -121,6 +123,12 @@ export function ShapesPage() {
       if (phrase) {
         void audioService.playReference(phrase, activeLanguage.locale);
       }
+      void progressTracker.recordEvent({
+        moduleId: 'shapes',
+        languageCode: activeLanguage.code,
+        type: 'quiz_attempt',
+        itemId: `${mode}:${entry.id}`,
+      });
     }
   };
 
@@ -134,7 +142,7 @@ export function ShapesPage() {
         : 'grid-cols-2 sm:grid-cols-4';
 
   return (
-    <div className="flex flex-col gap-5" dir={activeLanguage.script.direction}>
+    <div className="flex flex-col gap-5" dir={activeLanguage.script.direction} lang={activeLanguage.code}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-extrabold text-[var(--ll-ink)] sm:text-4xl">

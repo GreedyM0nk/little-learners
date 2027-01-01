@@ -1,0 +1,27 @@
+{
+  "language": "bn",
+  "locale": "bn-IN",
+  "status": "draft-unreviewed",
+  "recordedSpeechCount": 0,
+  "fallbackStrategy": "Browser SpeechSynthesis strictly matched to bn-IN/bn voice; if unavailable, plays gentle chime and notifies parent without using an English voice.",
+  "expectedAudioRoot": "/assets/audio/bn/",
+  "sections": {
+    "alphabet": {
+      "lettersCount": 50,
+      "groups": ["vowel (11)", "consonant (39)"],
+      "recorded": 0,
+      "expectedPattern": "/assets/audio/bn/alphabet/{letterId}.mp3"
+    },
+    "numbers": {
+      "range": "0-20",
+      "recorded": 0,
+      "expectedPattern": "/assets/audio/bn/numbers/number-{value}.mp3"
+    },
+    "colors": { "count": 10, "recorded": 0, "expectedPattern": "/assets/audio/bn/colors/{id}.mp3" },
+    "shapes": { "count": 8, "recorded": 0, "expectedPattern": "/assets/audio/bn/shapes/{id}.mp3" },
+    "vocabulary": { "count": 44, "recorded": 0, "expectedPattern": "/assets/audio/bn/{module}/{id}.mp3" },
+    "stories": { "books": 3, "pages": 12, "recorded": 0, "expectedPattern": "/assets/audio/bn/stories/{pageId}.mp3" },
+    "calculator": { "operators": 5, "messages": 3, "recorded": 0 }
+  },
+  "reviewNotes": "Awaiting native Bengali speaker verification of spelling, tone, phonics, and recorded voice clips."
+}

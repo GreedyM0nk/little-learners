@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "note": "Optional recorded speech audio manifest for Phase 3. Verified studio-recorded audio files should be supplied before releasing new language packs (Hindi, Bengali, etc.). Core SFX WAVs live in /assets/audio/sfx/*.wav and are verified in public/assets/manifest.json.",
+  "version": 5,
+  "note": "Phase 4 release audit audio manifest. Core SFX WAVs (7) and original synthesized animal call WAVs (12, unverified placeholders — match-sound quiz disabled until licensed authentic recordings are supplied) are bundled locally and verified by scripts/verify-assets.mjs. Optional human-recorded speech clips remain fallback-assisted via Web Speech API.",
   "sfxBundled": [
     "/assets/audio/sfx/tap.wav",
     "/assets/audio/sfx/pop.wav",
@@ -971,24 +971,10 @@
       "required": false
     },
     {
-      "key": "animals.dog.sound",
-      "language": "en",
-      "expectedPath": "/assets/audio/animals/sound-dog.mp3",
-      "fallback": "dog sound",
-      "required": false
-    },
-    {
       "key": "animals.cat.name",
       "language": "en",
       "expectedPath": "/assets/audio/en/animals/name-cat.mp3",
       "fallback": "cat",
-      "required": false
-    },
-    {
-      "key": "animals.cat.sound",
-      "language": "en",
-      "expectedPath": "/assets/audio/animals/sound-cat.mp3",
-      "fallback": "cat sound",
       "required": false
     },
     {
@@ -999,24 +985,10 @@
       "required": false
     },
     {
-      "key": "animals.cow.sound",
-      "language": "en",
-      "expectedPath": "/assets/audio/animals/sound-cow.mp3",
-      "fallback": "cow sound",
-      "required": false
-    },
-    {
       "key": "animals.goat.name",
       "language": "en",
       "expectedPath": "/assets/audio/en/animals/name-goat.mp3",
       "fallback": "goat",
-      "required": false
-    },
-    {
-      "key": "animals.goat.sound",
-      "language": "en",
-      "expectedPath": "/assets/audio/animals/sound-goat.mp3",
-      "fallback": "goat sound",
       "required": false
     },
     {
@@ -1027,24 +999,10 @@
       "required": false
     },
     {
-      "key": "animals.horse.sound",
-      "language": "en",
-      "expectedPath": "/assets/audio/animals/sound-horse.mp3",
-      "fallback": "horse sound",
-      "required": false
-    },
-    {
       "key": "animals.lion.name",
       "language": "en",
       "expectedPath": "/assets/audio/en/animals/name-lion.mp3",
       "fallback": "lion",
-      "required": false
-    },
-    {
-      "key": "animals.lion.sound",
-      "language": "en",
-      "expectedPath": "/assets/audio/animals/sound-lion.mp3",
-      "fallback": "lion sound",
       "required": false
     },
     {
@@ -1055,24 +1013,10 @@
       "required": false
     },
     {
-      "key": "animals.elephant.sound",
-      "language": "en",
-      "expectedPath": "/assets/audio/animals/sound-elephant.mp3",
-      "fallback": "elephant sound",
-      "required": false
-    },
-    {
       "key": "animals.tiger.name",
       "language": "en",
       "expectedPath": "/assets/audio/en/animals/name-tiger.mp3",
       "fallback": "tiger",
-      "required": false
-    },
-    {
-      "key": "animals.tiger.sound",
-      "language": "en",
-      "expectedPath": "/assets/audio/animals/sound-tiger.mp3",
-      "fallback": "tiger sound",
       "required": false
     },
     {
@@ -1083,24 +1027,10 @@
       "required": false
     },
     {
-      "key": "animals.monkey.sound",
-      "language": "en",
-      "expectedPath": "/assets/audio/animals/sound-monkey.mp3",
-      "fallback": "monkey sound",
-      "required": false
-    },
-    {
       "key": "animals.duck.name",
       "language": "en",
       "expectedPath": "/assets/audio/en/animals/name-duck.mp3",
       "fallback": "duck",
-      "required": false
-    },
-    {
-      "key": "animals.duck.sound",
-      "language": "en",
-      "expectedPath": "/assets/audio/animals/sound-duck.mp3",
-      "fallback": "duck sound",
       "required": false
     },
     {
@@ -1111,25 +1041,133 @@
       "required": false
     },
     {
-      "key": "animals.parrot.sound",
-      "language": "en",
-      "expectedPath": "/assets/audio/animals/sound-parrot.mp3",
-      "fallback": "parrot sound",
-      "required": false
-    },
-    {
       "key": "animals.owl.name",
       "language": "en",
       "expectedPath": "/assets/audio/en/animals/name-owl.mp3",
       "fallback": "owl",
       "required": false
+    }
+  ],
+  "animalAudioBundled": [
+    {
+      "id": "audio-animal-dog",
+      "path": "/assets/audio/animals/dog.wav",
+      "type": "original-synthesized-wav",
+      "license": "original-repo-generated (CC0-equivalent)",
+      "authenticVerified": false,
+      "quizEnabled": false,
+      "normalizedPeakDb": -3,
+      "fallbackSpeech": "dog"
     },
     {
-      "key": "animals.owl.sound",
-      "language": "en",
-      "expectedPath": "/assets/audio/animals/sound-owl.mp3",
-      "fallback": "owl sound",
-      "required": false
+      "id": "audio-animal-cat",
+      "path": "/assets/audio/animals/cat.wav",
+      "type": "original-synthesized-wav",
+      "license": "original-repo-generated (CC0-equivalent)",
+      "authenticVerified": false,
+      "quizEnabled": false,
+      "normalizedPeakDb": -3,
+      "fallbackSpeech": "cat"
+    },
+    {
+      "id": "audio-animal-cow",
+      "path": "/assets/audio/animals/cow.wav",
+      "type": "original-synthesized-wav",
+      "license": "original-repo-generated (CC0-equivalent)",
+      "authenticVerified": false,
+      "quizEnabled": false,
+      "normalizedPeakDb": -3,
+      "fallbackSpeech": "cow"
+    },
+    {
+      "id": "audio-animal-goat",
+      "path": "/assets/audio/animals/goat.wav",
+      "type": "original-synthesized-wav",
+      "license": "original-repo-generated (CC0-equivalent)",
+      "authenticVerified": false,
+      "quizEnabled": false,
+      "normalizedPeakDb": -3,
+      "fallbackSpeech": "goat"
+    },
+    {
+      "id": "audio-animal-horse",
+      "path": "/assets/audio/animals/horse.wav",
+      "type": "original-synthesized-wav",
+      "license": "original-repo-generated (CC0-equivalent)",
+      "authenticVerified": false,
+      "quizEnabled": false,
+      "normalizedPeakDb": -3,
+      "fallbackSpeech": "horse"
+    },
+    {
+      "id": "audio-animal-lion",
+      "path": "/assets/audio/animals/lion.wav",
+      "type": "original-synthesized-wav",
+      "license": "original-repo-generated (CC0-equivalent)",
+      "authenticVerified": false,
+      "quizEnabled": false,
+      "normalizedPeakDb": -3,
+      "fallbackSpeech": "lion"
+    },
+    {
+      "id": "audio-animal-elephant",
+      "path": "/assets/audio/animals/elephant.wav",
+      "type": "original-synthesized-wav",
+      "license": "original-repo-generated (CC0-equivalent)",
+      "authenticVerified": false,
+      "quizEnabled": false,
+      "normalizedPeakDb": -3,
+      "fallbackSpeech": "elephant"
+    },
+    {
+      "id": "audio-animal-tiger",
+      "path": "/assets/audio/animals/tiger.wav",
+      "type": "original-synthesized-wav",
+      "license": "original-repo-generated (CC0-equivalent)",
+      "authenticVerified": false,
+      "quizEnabled": false,
+      "normalizedPeakDb": -3,
+      "fallbackSpeech": "tiger"
+    },
+    {
+      "id": "audio-animal-monkey",
+      "path": "/assets/audio/animals/monkey.wav",
+      "type": "original-synthesized-wav",
+      "license": "original-repo-generated (CC0-equivalent)",
+      "authenticVerified": false,
+      "quizEnabled": false,
+      "normalizedPeakDb": -3,
+      "fallbackSpeech": "monkey"
+    },
+    {
+      "id": "audio-animal-duck",
+      "path": "/assets/audio/animals/duck.wav",
+      "type": "original-synthesized-wav",
+      "license": "original-repo-generated (CC0-equivalent)",
+      "authenticVerified": false,
+      "quizEnabled": false,
+      "normalizedPeakDb": -3,
+      "fallbackSpeech": "duck"
+    },
+    {
+      "id": "audio-animal-parrot",
+      "path": "/assets/audio/animals/parrot.wav",
+      "type": "original-synthesized-wav",
+      "license": "original-repo-generated (CC0-equivalent)",
+      "authenticVerified": false,
+      "quizEnabled": false,
+      "normalizedPeakDb": -3,
+      "fallbackSpeech": "parrot"
+    },
+    {
+      "id": "audio-animal-owl",
+      "path": "/assets/audio/animals/owl.wav",
+      "type": "original-synthesized-wav",
+      "license": "original-repo-generated (CC0-equivalent)",
+      "authenticVerified": false,
+      "quizEnabled": false,
+      "normalizedPeakDb": -3,
+      "fallbackSpeech": "owl"
     }
   ]
 }

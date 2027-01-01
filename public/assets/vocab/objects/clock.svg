@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Smiling wall clock">
+  <rect width="200" height="200" rx="36" fill="#FEF2F2"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <circle cx="100" cy="100" r="62" fill="#EF4444"/>
+        <circle cx="100" cy="100" r="50" fill="#FFFFFF"/>
+        <line x1="100" y1="100" x2="100" y2="66" stroke="#2A2D43" stroke-width="6" stroke-linecap="round"/>
+        <line x1="100" y1="100" x2="128" y2="112" stroke="#2A2D43" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="6" fill="#EF4444"/>
+</svg>

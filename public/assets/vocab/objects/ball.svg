@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Colorful bouncy ball">
+  <rect width="200" height="200" rx="36" fill="#EFF6FF"/>
+  <circle cx="32" cy="34" r="9" fill="#fff" opacity="0.55"/>
+  <circle cx="170" cy="38" r="6" fill="#fff" opacity="0.55"/>
+  <circle cx="164" cy="166" r="8" fill="#fff" opacity="0.45"/>
+  <circle cx="100" cy="100" r="62" fill="#3B82F6"/>
+        <path d="M40 84 Q100 50 160 84" stroke="#FACC15" stroke-width="14" fill="none"/>
+        <path d="M42 122 Q100 156 158 122" stroke="#EF4444" stroke-width="14" fill="none"/>
+        <circle cx="76" cy="64" r="10" fill="#fff" opacity="0.45"/>
+</svg>

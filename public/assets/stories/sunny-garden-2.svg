@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Little duck discovering bright red strawberries in the green garden">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" rx="28" fill="url(#g)"/>
+  
+    <ellipse cx="180" cy="205" rx="210" ry="55" fill="#4ADE80"/>
+    <circle cx="106" cy="140" r="22" fill="#EF4444"/><circle cx="152" cy="152" r="18" fill="#EF4444"/>
+    <path d="M100 120 L106 106 L114 120Z" fill="#16A34A"/>
+    <ellipse cx="246" cy="142" rx="34" ry="24" fill="#FFD166"/>
+    <circle cx="228" cy="114" r="20" fill="#FFD166"/>
+    <path d="M208 116 Q196 120 210 126 Z" fill="#F97316"/>
+    <circle cx="224" cy="110" r="3.2" fill="#2A2D43"/>
+  
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Little owl sleeping peacefully inside her cozy wooden nest">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#312E81"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" rx="28" fill="url(#g)"/>
+  
+    <ellipse cx="180" cy="168" rx="64" ry="22" fill="#92400E"/>
+    <ellipse cx="180" cy="136" rx="38" ry="34" fill="#8B5CF6"/>
+    <path d="M160 132 Q168 140 176 132" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M184 132 Q192 140 200 132" stroke="#1E1B4B" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <text x="234" y="96" font-family="sans-serif" font-weight="bold" font-size="22" fill="#FEF08A">Z</text>
+    <text x="256" y="74" font-family="sans-serif" font-weight="bold" font-size="16" fill="#FDE047">z</text>
+  
+</svg>

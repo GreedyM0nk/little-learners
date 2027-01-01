@@ -1,35 +1,44 @@
-# Security & Dependency Baseline (Phase 4)
+# Security & Dependency Status (Phase 4 Release Audit)
 
-## Audit Execution
+## Audit Results After Compatible Upgrades
 
-- `npm audit` and `npm audit --omit=dev` were executed on branch `feat/phase-4-vocabulary-animals`.
-- GitHub Dependabot API (`gh api repos/GreedyM0nk/little-learners/dependabot/alerts`) returned `403 Resource not accessible by integration` because the environment token does not carry `security_events` scope; advisories were therefore analyzed locally via `npm audit`.
-- Safe non-breaking updates were applied using `npm audit fix` (without `--force`).
+Upgraded deliberately without `npm audit fix --force`:
 
-## Resolved via Safe Update
+- `i18next`: `25.x` → `27.2.17` + `react-i18next`: `15.x` → `18.0.5`
+- `vitest`: `3.x` → `5.1.2`
+- `jsdom`: `26.x` → `31.3.0`
+- `vite-plugin-pwa`: `1.x` → `2.0.0`
 
-- Upgraded `vite-plugin-pwa` / `workbox-build` transitive `glob` and `minimatch` advisories without breaking changes.
+### Verification
 
-## Remaining Vulnerabilities Requiring Explicit Major Upgrades
+- `npm audit --omit=dev`: **0 vulnerabilities** (`found 0 vulnerabilities` — production runtime dependencies shipped to browsers are completely clean).
+- `npm audit` (all deps including dev/build tools): **4 moderate vulnerabilities** (0 critical, 0 high, 0 low).
 
-None of these were forced with `npm audit fix --force` to avoid unapproved breaking changes:
+## Remaining Build-Time Advisories & Override Analysis
 
-### Production Dependencies (`--omit=dev`)
+All 4 remaining moderate advisories trace through a single build-time dependency chain:
 
-| Package | Severity | Advisory | Notes / Mitigation |
-| --- | --- | --- | --- |
-| `i18next` (`<26.3.4`) | Moderate | `GHSA-6jcc-5g8w-32mx` (`deepExtend` recursion on inherited built-ins) | Little Learners loads only static, trusted, build-time bundled language packs — no untrusted user JSON is ever passed to `i18next`. Fix requires major upgrade to `i18next@27.x`. |
+```text
+vite-plugin-pwa@2.0.0
+└── workbox-build@7.4.1
+    └── glob@11.1.0
+        └── minimatch@10.2.6
+```
 
-### Development / Build-Time Dependencies (`devDependencies` — Not Shipped to Users)
+*(Note: `eslint@10.17.0` and `typescript-eslint@8.79.0` already resolve to patched `minimatch@11.0.31`.)*
 
-| Package | Severity | Advisory | Fix Path |
-| --- | --- | --- | --- |
-| `vitest` / `tinypool` / `@vitest/mocker` | Critical / Moderate | `GHSA-5gmw-xhrv-c9v3`, `GHSA-85c8-ppgw-ccpr`, `GHSA-82fw-gwwq-j7x9`, `GHSA-qxg6-89mg-rqv8` | Major upgrade to `vitest@5.x` (plan in dedicated upgrade PR with full test verification). |
-| `jsdom` / `parse5` | High | `GHSA-wp8c-jm64-5g84` | Major upgrade to `jsdom@31.x`. |
-| `workbox-build` → `@rollup/plugin-terser` → `serialize-javascript` | High | `GHSA-5c6j-r48x-rmvq`, `GHSA-qj8w-gfj5-8c6v`, `GHSA-m5mm-p8h7-m29v` | Build-time only; tracked upstream in `workbox-build`. |
+| Package | Installed | Vulnerable Range | Advisory Scope | Why Not Overridden / Patched |
+| --- | --- | --- | --- | --- |
+| `glob` | `11.1.0` | `9.0.0 – 15.0.13` | Build-time only | First patched release is `15.0.14+` (**4 major versions** ahead). Cross-major `npm` overrides risk breaking Workbox globbing APIs. |
+| `minimatch` | `10.2.6` | `7.0.0 – 11.0.7` | Build-time only (via `glob`) | First patched release is `11.0.8+` (**1 major version** ahead). Wait for upstream `workbox-build` upgrade. |
+| `workbox-build` | `7.4.1` | `>=7.4.0` | Build-time only (transitive `glob`) | `7.4.1` is the latest upstream release. |
+| `vite-plugin-pwa` | `2.0.0` | `>=1.2.0` | Build-time only (transitive `workbox-build`) | `npm audit fix --force` downgrades to `vite-plugin-pwa@1.1.0`, which reintroduces high-severity `serialize-javascript` vulnerabilities. Retaining `2.0.0` is safer. |
 
-## Runtime Privacy & Safety Guarantees
+**Risk Assessment:** None of these packages run in the browser or process untrusted user input; they only execute during `vite build` over trusted static repository assets.
 
-- Zero backend, zero user accounts, zero analytics/ads/tracking scripts.
-- Zero paid runtime APIs or exposed API keys in frontend bundles.
-- All user preferences remain strictly in local browser storage.
+## Privacy & Child Safety
+
+- Zero backend, zero user accounts, zero ads, zero analytics/tracking scripts, zero paid APIs.
+- All preferences (`localStorage`) and learning progress (`IndexedDB`) remain strictly local on the device.
+- Accessible adult verification gate (`ParentGate`) protects **both** the Parent Dashboard (`/dashboard`) and Parent Settings (`/settings`) with a shared in-memory session lock (re-locks on reload or explicit Lock button).
+- Both **Reset Progress** and **Reset Defaults** require an explicit double-tap confirmation with a 5-second auto-cancel timeout to prevent accidental toddler resets.

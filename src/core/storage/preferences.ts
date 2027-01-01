@@ -34,10 +34,14 @@ export interface ParentPreferences {
   reducedMotion: boolean;
   /** Per-module enable/disable overrides keyed by module id (missing key = enabled). */
   enabledModules: Record<string, boolean>;
+  /** Languages parents allow in the child-facing language selector (always keeps at least one). */
+  enabledLanguages: string[];
+  /** Subtle haptic vibration feedback on supported native mobile devices. */
+  hapticsEnabled: boolean;
 }
 
 export const PREFERENCES_STORAGE_KEY = 'little-learners:preferences';
-export const PREFERENCES_VERSION = 3;
+export const PREFERENCES_VERSION = 5;
 
 export const DEFAULT_PREFERENCES: ParentPreferences = {
   version: PREFERENCES_VERSION,
@@ -59,6 +63,8 @@ export const DEFAULT_PREFERENCES: ParentPreferences = {
   showBothCases: true,
   reducedMotion: false,
   enabledModules: {},
+  enabledLanguages: ['en', 'bn', 'hi'],
+  hapticsEnabled: true,
 };
 
 export function isModuleEnabled(preferences: Pick<ParentPreferences, 'enabledModules'>, moduleId: string): boolean {
@@ -90,9 +96,23 @@ function sanitizeEnabledModules(raw: unknown): Record<string, boolean> {
   return result;
 }
 
+function sanitizeEnabledLanguages(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [...DEFAULT_PREFERENCES.enabledLanguages];
+  const valid = Array.from(
+    new Set(
+      raw.filter((item): item is string => typeof item === 'string' && item.trim().length > 0)
+    )
+  );
+  return valid.length > 0 ? valid : [...DEFAULT_PREFERENCES.enabledLanguages];
+}
+
 function sanitizePreferences(raw: unknown): ParentPreferences {
   if (!raw || typeof raw !== 'object') {
-    return { ...DEFAULT_PREFERENCES, enabledModules: {} };
+    return {
+      ...DEFAULT_PREFERENCES,
+      enabledModules: {},
+      enabledLanguages: [...DEFAULT_PREFERENCES.enabledLanguages],
+    };
   }
   const obj = raw as Partial<ParentPreferences>;
   const themeId =
@@ -157,18 +177,39 @@ function sanitizePreferences(raw: unknown): ParentPreferences {
     reducedMotion:
       typeof obj.reducedMotion === 'boolean' ? obj.reducedMotion : DEFAULT_PREFERENCES.reducedMotion,
     enabledModules: sanitizeEnabledModules(obj.enabledModules),
+    enabledLanguages: sanitizeEnabledLanguages(obj.enabledLanguages),
+    hapticsEnabled:
+      typeof obj.hapticsEnabled === 'boolean'
+        ? obj.hapticsEnabled
+        : DEFAULT_PREFERENCES.hapticsEnabled,
   };
 }
 
 export function loadPreferences(storage?: Storage): ParentPreferences {
   try {
     const target = storage ?? (typeof window !== 'undefined' ? window.localStorage : undefined);
-    if (!target) return { ...DEFAULT_PREFERENCES, enabledModules: {} };
+    if (!target) {
+      return {
+        ...DEFAULT_PREFERENCES,
+        enabledModules: {},
+        enabledLanguages: [...DEFAULT_PREFERENCES.enabledLanguages],
+      };
+    }
     const raw = target.getItem(PREFERENCES_STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_PREFERENCES, enabledModules: {} };
+    if (!raw) {
+      return {
+        ...DEFAULT_PREFERENCES,
+        enabledModules: {},
+        enabledLanguages: [...DEFAULT_PREFERENCES.enabledLanguages],
+      };
+    }
     return sanitizePreferences(JSON.parse(raw));
   } catch {
-    return { ...DEFAULT_PREFERENCES, enabledModules: {} };
+    return {
+      ...DEFAULT_PREFERENCES,
+      enabledModules: {},
+      enabledLanguages: [...DEFAULT_PREFERENCES.enabledLanguages],
+    };
   }
 }
 
@@ -189,5 +230,9 @@ export function clearPreferences(storage?: Storage): ParentPreferences {
   } catch {
     // Ignore storage errors gracefully.
   }
-  return { ...DEFAULT_PREFERENCES, enabledModules: {} };
+  return {
+    ...DEFAULT_PREFERENCES,
+    enabledModules: {},
+    enabledLanguages: [...DEFAULT_PREFERENCES.enabledLanguages],
+  };
 }

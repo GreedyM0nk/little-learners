@@ -13,6 +13,7 @@ interface CalculatorDisplayProps {
   celebrateKey: number;
   feedbackMessage: string | null;
   countingSymbol: { id: string; label: string; singularLabel?: string; color: string };
+  numerals?: readonly string[];
   reducedMotion?: boolean;
   onReplayResult: () => void;
 }
@@ -23,11 +24,12 @@ export function CalculatorDisplay({
   celebrateKey,
   feedbackMessage,
   countingSymbol,
+  numerals,
   reducedMotion = false,
   onReplayResult,
 }: CalculatorDisplayProps) {
   const { t } = useTranslation();
-  const expression = formatExpression(state);
+  const expression = formatExpression(state, numerals);
   const activeCount =
     state.result !== null
       ? state.result

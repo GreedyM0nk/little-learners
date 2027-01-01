@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Friendly brown bear waving to hop onto the blue bus">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="220" rx="28" fill="url(#g)"/>
+  
+    <rect x="0" y="168" width="360" height="52" fill="#64748B"/>
+    <rect x="52" y="92" width="152" height="72" rx="18" fill="#3B82F6"/>
+    <circle cx="256" cy="136" r="24" fill="#B07D56"/>
+    <circle cx="238" cy="116" r="9" fill="#9C6644"/><circle cx="274" cy="116" r="9" fill="#9C6644"/>
+    <circle cx="248" cy="132" r="3" fill="#2A2D43"/><circle cx="264" cy="132" r="3" fill="#2A2D43"/>
+    <circle cx="94" cy="166" r="17" fill="#1E293B"/>
+    <circle cx="172" cy="166" r="17" fill="#1E293B"/>
+  
+</svg>
